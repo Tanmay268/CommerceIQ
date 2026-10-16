@@ -15,7 +15,7 @@ Regenerate the CSVs any time with `python src/export_powerbi_star_schema.py`
 ## 1. Import the data
 
 1. Power BI Desktop → **Get Data → Folder** → point at `powerbi/star_schema_export/`.
-2. **Combine & Transform** → select all 7 CSVs.
+2. **Combine & Transform** → select all 8 CSVs (7 star-schema tables + `FactReturns`).
 3. In Power Query, set data types explicitly (Power BI's auto-detect is usually
    right, but double check): all `*_date`/`date` columns → Date, `revenue`/
    `cost`/`profit`/`spend`/`amount`-type columns → Decimal Number.
@@ -38,6 +38,7 @@ Relationships to create (all single-direction, 1-to-many, dimension → fact):
 | DimCustomer[customer_id] | FactSales[customer_id] | 1:* |
 | DimProduct[product_id] | FactSales[product_id] | 1:* |
 | DimDate[date] | FactSales[order_date] | 1:* |
+| FactSales[order_id] | FactReturns[order_id] | 1:* |
 | DimChannel[channel] | FactSessions[channel] | 1:* |
 | DimDate[date] | FactSessions[session_date] | 1:* |
 | DimChannel[channel] | FactMarketing[channel] | 1:* |
@@ -56,22 +57,30 @@ order-level attributed revenue — say so in a text box on the Marketing page.
 Create a dedicated measure table (Modeling → New Table → `_Measures = ROW("x", 0)`,
 hide the `x` column) and add these as new measures on it.
 
+> **Definitions match the Streamlit dashboard** (`docs/metrics_definitions.md`): every sales measure
+> counts *completed* orders only (status <> "Cancelled"). `FactSales` contains cancelled orders, so
+> a bare `SUM(FactSales[revenue])` over-states revenue — measured on the generated data it gave
+> 76.21M against the dashboard's 71.43M (+6.7%), 4,987 orders against 4,678, and different CLV /
+> repeat-rate / return-rate figures (see `reports/metrics_validation_report.md` §3).
+
 ### Revenue & Profit
 ```dax
-Total Revenue = SUM(FactSales[revenue])
+Total Revenue =
+CALCULATE(SUM(FactSales[revenue]), FactSales[order_status] <> "Cancelled")
 
-Total Cost = SUM(FactSales[cost])
+Total Cost =
+CALCULATE(SUM(FactSales[cost]), FactSales[order_status] <> "Cancelled")
 
 Total Profit = [Total Revenue] - [Total Cost]
 
 Margin % = DIVIDE([Total Profit], [Total Revenue])
 
-Total Orders = DISTINCTCOUNT(FactSales[order_id])
+Total Orders =
+CALCULATE(DISTINCTCOUNT(FactSales[order_id]), FactSales[order_status] <> "Cancelled")
 
 AOV = DIVIDE([Total Revenue], [Total Orders])
 
-Revenue (Completed Only) =
-CALCULATE([Total Revenue], FactSales[order_status] <> "Cancelled")
+Revenue incl. Cancelled (reference only) = SUM(FactSales[revenue])
 ```
 
 ### Growth & trend
@@ -89,25 +98,32 @@ CALCULATE([Total Revenue], FILTER(ALLSELECTED(DimDate[date]), DimDate[date] <= M
 
 ### Returns
 ```dax
-Return Count = DISTINCTCOUNT('FactReturns'[return_id])   -- if you also import returns.csv as a fact
-Return Rate % = DIVIDE([Return Count], [Total Orders])
+Returned Orders =
+CALCULATE(DISTINCTCOUNT(FactReturns[order_id]), FactSales[order_status] <> "Cancelled")
+
+Return Rate % = DIVIDE([Returned Orders], [Total Orders])
+
+Refunds =
+CALCULATE(SUM(FactReturns[refund_amount]), FactSales[order_status] <> "Cancelled")
+
+Net Revenue = [Total Revenue] - [Refunds]
 ```
-> Note: `returns` wasn't included in the star export (kept the export to
-> the 7 tables needed for the 4 planned pages). To add a Return Rate tile,
-> import `data/cleaned/returns.csv` as an extra fact table joined to
-> `FactSales[order_id]`, or precompute return rate in `src/export_powerbi_star_schema.py`
-> and add it as a `DimProduct` column instead — either works.
+> `FactReturns.csv` is part of the star-schema export. Count **distinct orders**, not `return_id`s: an
+> order can have several return rows (partial refunds), and counting rows would inflate the rate.
+> `Total Revenue` is gross of returns; `Net Revenue` subtracts refunds.
 
 ### Customer
 ```dax
-Total Customers = DISTINCTCOUNT(DimCustomer[customer_id])
+Registered Customers = DISTINCTCOUNT(DimCustomer[customer_id])     -- includes customers who never ordered
+
+Total Customers =                                                   -- "active": has >= 1 completed order
+CALCULATE(DISTINCTCOUNT(FactSales[customer_id]), FactSales[order_status] <> "Cancelled")
 
 Repeat Customers =
-CALCULATE(
-    DISTINCTCOUNTX(FactSales, FactSales[customer_id]),
+COUNTROWS(
     FILTER(
         VALUES(FactSales[customer_id]),
-        CALCULATE(DISTINCTCOUNT(FactSales[order_id])) > 1
+        CALCULATE(DISTINCTCOUNT(FactSales[order_id]), FactSales[order_status] <> "Cancelled") > 1
     )
 )
 
@@ -115,6 +131,8 @@ Repeat Purchase Rate % = DIVIDE([Repeat Customers], [Total Customers])
 
 Customer Lifetime Value = DIVIDE([Total Revenue], [Total Customers])
 ```
+> Customer measures use customers *with orders* as the denominator (as the dashboard does). Dividing by
+> every registered customer — including those who never bought — understates CLV and the repeat rate.
 
 ### RFM (reads DimCustomer[rfm_segment], already computed by src/rfm.py)
 ```dax
@@ -147,7 +165,9 @@ Campaign Conversion Rate % = DIVIDE(SUM(FactMarketing[conversions]), SUM(FactMar
 ```dax
 Total Sessions = COUNTROWS(FactSessions)
 
-Product Views = CALCULATE(COUNTROWS(FactSessions), FactSessions[pages_viewed] > 1)
+Product Views =        -- nested: adding to cart implies a product was viewed
+CALCULATE(COUNTROWS(FactSessions),
+          FILTER(FactSessions, FactSessions[pages_viewed] > 1 || FactSessions[added_to_cart] = TRUE))
 
 Add to Cart Count = CALCULATE(COUNTROWS(FactSessions), FactSessions[added_to_cart] = TRUE)
 
@@ -160,7 +180,7 @@ Session Conversion Rate % = DIVIDE([Purchase Count], [Total Sessions])
 
 ### Page 1 — Executive Dashboard
 - Card visuals: `[Total Revenue]`, `[Total Orders]`, `[Total Customers]`,
-  `[AOV]`, `[Total Profit]`, Return Rate.
+  `[AOV]`, `[Total Profit]`, `[Return Rate %]`, `[Net Revenue]`.
 - Line chart: `DimDate[date]` (month) × `[Total Revenue]`.
 - Bar chart: `DimProduct[category]` × `[Total Revenue]`.
 - Bar chart: Top 10 `DimProduct[product_name]` × `[Total Revenue]` (Top N filter).

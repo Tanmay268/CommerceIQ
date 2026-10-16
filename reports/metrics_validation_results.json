@@ -1,0 +1,2249 @@
+{
+ "generated": "2026-10-16T23:28:52",
+ "counters": {
+  "kpi_reconciliations": 88
+ },
+ "checks": [
+  {
+   "section": "A fixture",
+   "name": "fixture row counts as designed",
+   "passed": true,
+   "kind": "check",
+   "expected": "None",
+   "actual": "{'orders': 13, 'customers': 6, 'products': 4, 'returns': 3, 'payments': 5, 'marketing_campaigns': 4, 'website_sessions': 13}",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A fixture",
+   "name": "Q1 matches hand-calculated result (4 rows)",
+   "passed": true,
+   "kind": "query",
+   "expected": "[]",
+   "actual": "[('2026-01-01', 630, 4), ('2026-02-01', 410, 2), ('2026-03-01', 450, 3)]",
+   "note": "",
+   "ref": 1
+  },
+  {
+   "section": "A fixture",
+   "name": "Q2 matches hand-calculated result (4 rows)",
+   "passed": true,
+   "kind": "query",
+   "expected": "[]",
+   "actual": "[('2026-01-01', 630, None, None, True), ('2026-02-01', 410, 630, -34.92, False), ('2026-03-01', 450, 410, 9.76, False)]",
+   "note": "",
+   "ref": 2
+  },
+  {
+   "section": "A fixture",
+   "name": "Q3 matches hand-calculated result (4 rows)",
+   "passed": true,
+   "kind": "query",
+   "expected": "[]",
+   "actual": "[('2026-01-01', 630, 630), ('2026-02-01', 410, 1040), ('2026-03-01', 450, 1490)]",
+   "note": "",
+   "ref": 3
+  },
+  {
+   "section": "A fixture",
+   "name": "Q4 matches hand-calculated result (4 rows)",
+   "passed": true,
+   "kind": "query",
+   "expected": "[]",
+   "actual": "[('2026-01-01', 157.5), ('2026-02-01', 205), ('2026-03-01', 150)]",
+   "note": "",
+   "ref": 4
+  },
+  {
+   "section": "A fixture",
+   "name": "Q5 matches hand-calculated result (3 rows)",
+   "passed": true,
+   "kind": "query",
+   "expected": "[]",
+   "actual": "[('Electronics', 690, 4, 42.07), ('Fashion', 540, 2, 32.93), ('Home', 410, 5, 25)]",
+   "note": "",
+   "ref": 5
+  },
+  {
+   "section": "A fixture",
+   "name": "Q6 matches hand-calculated result (3 rows)",
+   "passed": true,
+   "kind": "query",
+   "expected": "[]",
+   "actual": "[('Kerala', 1020, 2), ('Assam', 440, 2), ('Bihar', 180, 1)]",
+   "note": "",
+   "ref": 6
+  },
+  {
+   "section": "A fixture",
+   "name": "Q7 matches hand-calculated result (1 rows)",
+   "passed": true,
+   "kind": "query",
+   "expected": "[]",
+   "actual": "[(6, 5, 4, 80)]",
+   "note": "",
+   "ref": 7
+  },
+  {
+   "section": "A fixture",
+   "name": "Q8 matches hand-calculated result (5 rows)",
+   "passed": true,
+   "kind": "query",
+   "expected": "[]",
+   "actual": "[('C1', 'Asha', 3, 560, 1), ('C2', 'Ben', 2, 460, 2), ('C3', 'Chitra', 2, 240, 3)]",
+   "note": "",
+   "ref": 8
+  },
+  {
+   "section": "A fixture",
+   "name": "Q9 matches hand-calculated result (4 rows)",
+   "passed": true,
+   "kind": "query",
+   "expected": "[]",
+   "actual": "[('2026-01-01', 4, 0), ('2026-02-01', 1, 1), ('2026-03-01', 0, 3)]",
+   "note": "",
+   "ref": 9
+  },
+  {
+   "section": "A fixture",
+   "name": "Q10 matches hand-calculated result (9 rows)",
+   "passed": true,
+   "kind": "query",
+   "expected": "[]",
+   "actual": "[('2026-01-01', 3, 0, 3, 100), ('2026-01-01', 3, 1, 1, 33.33), ('2026-01-01', 3, 2, 2, 66.67)]",
+   "note": "",
+   "ref": 10
+  },
+  {
+   "section": "A fixture",
+   "name": "Q11 matches hand-calculated result (3 rows)",
+   "passed": true,
+   "kind": "query",
+   "expected": "[]",
+   "actual": "[('VIP', 1, 3, 3), ('Premium', 2, 4, 2), ('Regular', 3, 4, 1.33)]",
+   "note": "",
+   "ref": 11
+  },
+  {
+   "section": "A fixture",
+   "name": "Q12 matches hand-calculated result (3 rows)",
+   "passed": true,
+   "kind": "query",
+   "expected": "[]",
+   "actual": "[('Premium', 740), ('Regular', 700), ('VIP', 200)]",
+   "note": "",
+   "ref": 12
+  },
+  {
+   "section": "A fixture",
+   "name": "Q13 matches hand-calculated result (3 rows)",
+   "passed": true,
+   "kind": "query",
+   "expected": "[]",
+   "actual": "[('P3', 'Gizmo', 'Home', 9), ('P1', 'Widget', 'Electronics', 7), ('P2', 'Gadget', 'Fashion', 3)]",
+   "note": "",
+   "ref": 13
+  },
+  {
+   "section": "A fixture",
+   "name": "Q14 matches hand-calculated result (3 rows)",
+   "passed": true,
+   "kind": "query",
+   "expected": "[]",
+   "actual": "[('P1', 'Widget', 'Electronics', 690), ('P2', 'Gadget', 'Fashion', 540), ('P3', 'Gizmo', 'Home', 410)]",
+   "note": "",
+   "ref": 14
+  },
+  {
+   "section": "A fixture",
+   "name": "Q15 matches hand-calculated result (3 rows)",
+   "passed": true,
+   "kind": "query",
+   "expected": "[]",
+   "actual": "[('Electronics', 690, 420, 270, 39.13), ('Fashion', 540, 360, 180, 33.33), ('Home', 410, 360, 50, 12.2)]",
+   "note": "",
+   "ref": 15
+  },
+  {
+   "section": "A fixture",
+   "name": "Q16 matches hand-calculated result (3 rows)",
+   "passed": true,
+   "kind": "query",
+   "expected": "[]",
+   "actual": "[('P1', 'Widget', 'Electronics', 690, 1), ('P2', 'Gadget', 'Fashion', 540, 1), ('P3', 'Gizmo', 'Home', 410, 1)]",
+   "note": "",
+   "ref": 16
+  },
+  {
+   "section": "A fixture",
+   "name": "Q17 matches hand-calculated result (1 rows)",
+   "passed": true,
+   "kind": "query",
+   "expected": "[]",
+   "actual": "[('P3', 'Gizmo', 'Home', 5, 1, 20)]",
+   "note": "",
+   "ref": 17
+  },
+  {
+   "section": "A fixture",
+   "name": "Q18 matches hand-calculated result (2 rows)",
+   "passed": true,
+   "kind": "query",
+   "expected": "[]",
+   "actual": "[('P3', 'Gizmo', '2026-04-01', 50, 260, -80.77), ('P1', 'Widget', '2026-04-01', 100, 190, -47.37)]",
+   "note": "",
+   "ref": 18
+  },
+  {
+   "section": "A fixture",
+   "name": "Q19 matches hand-calculated result (3 rows)",
+   "passed": true,
+   "kind": "query",
+   "expected": "[]",
+   "actual": "[('P1', 'Widget', 'Electronics', 7, 690, 270), ('P2', 'Gadget', 'Fashion', 3, 540, 180), ('P3', 'Gizmo', 'Home', 9, 410, 50)]",
+   "note": "",
+   "ref": 19
+  },
+  {
+   "section": "A fixture",
+   "name": "Q20 matches hand-calculated result (4 rows)",
+   "passed": true,
+   "kind": "query",
+   "expected": "[]",
+   "actual": "[('CMP1', 'Google Ads Jan Push', 'Google Ads', 1000, 10000, 500, 25, 5, 5), ('CMP4', 'Google Ads Jan-Feb Push', 'Google Ads', 500, 5000, 250, 5, 5, 2), ('CMP2', 'Email Feb Push', 'Email', 200, 2000, 100, 10, 5, 10)]",
+   "note": "",
+   "ref": 20
+  },
+  {
+   "section": "A fixture",
+   "name": "Q21 matches hand-calculated result (3 rows)",
+   "passed": true,
+   "kind": "query",
+   "expected": "[]",
+   "actual": "[('Email', 200, 10, 20), ('Google Ads', 1500, 30, 50), ('Organic', 0, 0, None)]",
+   "note": "",
+   "ref": 21
+  },
+  {
+   "section": "A fixture",
+   "name": "Q22 matches hand-calculated result (3 rows)",
+   "passed": true,
+   "kind": "query",
+   "expected": "[]",
+   "actual": "[('Email', 200, 10, 1490.91, 7.45), ('Google Ads', 1500, 30, 4472.73, 2.98), ('Organic', 0, 0, 0, None)]",
+   "note": "",
+   "ref": 22
+  },
+  {
+   "section": "A fixture",
+   "name": "Q23 matches hand-calculated result (7 rows)",
+   "passed": true,
+   "kind": "query",
+   "expected": "[]",
+   "actual": "[('Email', 2, 1, 1, 50), ('Organic', 3, 1, 1, 33.33), ('Google Ads', 3, 2, 1, 33.33)]",
+   "note": "",
+   "ref": 23
+  },
+  {
+   "section": "A fixture",
+   "name": "Q24 matches hand-calculated result (4 rows)",
+   "passed": true,
+   "kind": "query",
+   "expected": "[]",
+   "actual": "[('Email', 2, 1, 50), ('Organic', 3, 1, 33.33), ('Paid', 7, 1, 14.29)]",
+   "note": "",
+   "ref": 24
+  },
+  {
+   "section": "A fixture",
+   "name": "Q25 matches hand-calculated result (4 rows)",
+   "passed": true,
+   "kind": "query",
+   "expected": "[]",
+   "actual": "[('Desktop', 3, 33.33), ('Mobile', 8, 25), ('Unknown', 1, 0)]",
+   "note": "",
+   "ref": 25
+  },
+  {
+   "section": "A fixture",
+   "name": "Q27 matches hand-calculated result (5 rows)",
+   "passed": true,
+   "kind": "query",
+   "expected": "[]",
+   "actual": "[('Lost Customers', 1, 20, 180), ('Potential Loyalists', 1, 20, 240), ('Champions', 1, 20, 560)]",
+   "note": "",
+   "ref": 27
+  },
+  {
+   "section": "A fixture",
+   "name": "Q28 matches hand-calculated result (4 rows)",
+   "passed": true,
+   "kind": "query",
+   "expected": "[]",
+   "actual": "[('Visitors', 13, None, 100), ('Product View', 11, 84.62, 84.62), ('Add to Cart', 6, 54.55, 46.15)]",
+   "note": "",
+   "ref": 28
+  },
+  {
+   "section": "A fixture",
+   "name": "Q29 matches hand-calculated result (2 rows)",
+   "passed": true,
+   "kind": "query",
+   "expected": "[]",
+   "actual": "[('C1', 'Asha', 3, 143), ('C4', 'Dev', 3, 113)]",
+   "note": "",
+   "ref": 29
+  },
+  {
+   "section": "A fixture",
+   "name": "Q30 matches hand-calculated result (4 rows)",
+   "passed": true,
+   "kind": "query",
+   "expected": "[]",
+   "actual": "[('2026-01-01', 630, 630, True), ('2026-02-01', 410, 520, False), ('2026-03-01', 450, 496.67, False)]",
+   "note": "",
+   "ref": 30
+  },
+  {
+   "section": "A fixture",
+   "name": "Q31 matches hand-calculated result (3 rows)",
+   "passed": true,
+   "kind": "query",
+   "expected": "[]",
+   "actual": "[('2026-01-01', 3, 100, 33.3, 66.7, 0, None, None), ('2026-02-01', 2, 50, 50, 50, None, None, None), ('2026-03-01', 1, 0, 0, None, None, None, None)]",
+   "note": "",
+   "ref": 31
+  },
+  {
+   "section": "A fixture",
+   "name": "Q26 RFM raw metrics and NTILE scores match hand calculation (f and m equal src/rfm.py)",
+   "passed": true,
+   "kind": "query",
+   "expected": "None",
+   "actual": "[['C1', 143, 3, 560.0, 3, 4, 5], ['C2', 159, 2, 460.0, 2, 2, 4], ['C3', 143, 2, 240.0, 4, 3, 3], ['C4', 113, 3, 200.0, 5, 5, 2], ['C6', 203, 1, 180.0, 1, 1, 1]]",
+   "note": "",
+   "ref": 26
+  },
+  {
+   "section": "A fixture",
+   "name": "src/rfm.py: recency, frequency, monetary, scores and segment for every customer",
+   "passed": true,
+   "kind": "check",
+   "expected": "{'C1': (143, 3, 560.0, 4, 4, 5, 'Champions'), 'C2': (159, 2, 460.0, 2, 2, 4, 'At Risk'), 'C3': (143, 2, 240.0, 4, 3, 3, 'Potential Loyalists'), 'C4': (113, 3, 200.0, 5, 5, 2, 'Loyal Customers'), 'C6': (203, 1, 180.0, 1, 1, 1, 'Lost Customers')}",
+   "actual": "{'C1': (143, 3, 560.0, 4, 4, 5, 'Champions'), 'C2': (159, 2, 460.0, 2, 2, 4, 'At Risk'), 'C3': (143, 2, 240.0, 4, 3, 3, 'Potential Loyalists'), 'C4': (113, 3, 200.0, 5, 5, 2, 'Loyal Customers'), 'C6': (203, 1, 180.0, 1, 1, 1, 'Lost Customers')}",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A fixture",
+   "name": "src/churn.py: risk tier for every customer (incl. never-purchased C5)",
+   "passed": true,
+   "kind": "check",
+   "expected": "{'C1': 'At Risk', 'C2': 'Watch', 'C3': 'Watch', 'C4': 'At Risk', 'C5': 'Never Purchased', 'C6': 'Lost'}",
+   "actual": "{'C1': 'At Risk', 'C2': 'Watch', 'C3': 'Watch', 'C4': 'At Risk', 'C5': 'Never Purchased', 'C6': 'Lost'}",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A fixture",
+   "name": "customers with no orders are excluded from RFM and tagged 'Never Purchased'",
+   "passed": true,
+   "kind": "check",
+   "expected": "None",
+   "actual": "None",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A fixture",
+   "name": "fact_sales has exactly one row per order (no join fan-out from rfm/risk/products/customers)",
+   "passed": true,
+   "kind": "check",
+   "expected": "13",
+   "actual": "13",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A fixture",
+   "name": "Executive KPI revenue",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "1640.0",
+   "actual": "np.float64(1640.0)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A fixture",
+   "name": "Executive KPI profit",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "500.0",
+   "actual": "np.float64(500.0)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A fixture",
+   "name": "Executive KPI orders",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "11",
+   "actual": "11",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A fixture",
+   "name": "Executive KPI customers",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "5",
+   "actual": "5",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A fixture",
+   "name": "Executive KPI AOV",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "149.0909090909091",
+   "actual": "np.float64(149.0909090909091)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A fixture",
+   "name": "Executive KPI return rate % (returned ORDERS / orders; O4 has 2 return rows)",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "18.181818181818183",
+   "actual": "18.181818181818183",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A fixture",
+   "name": "Executive KPI net revenue (revenue - refunds on in-view orders)",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "1380.0",
+   "actual": "np.float64(1380.0)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A fixture",
+   "name": "Customer KPI customers",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "5",
+   "actual": "5",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A fixture",
+   "name": "Customer KPI repeat customers",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "4",
+   "actual": "4",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A fixture",
+   "name": "Customer KPI repeat rate %",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "80.0",
+   "actual": "80.0",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A fixture",
+   "name": "Customer KPI avg CLV",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "328.0",
+   "actual": "np.float64(328.0)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A fixture",
+   "name": "Product KPI revenue",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "1640.0",
+   "actual": "np.float64(1640.0)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A fixture",
+   "name": "Product KPI profit",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "500.0",
+   "actual": "np.float64(500.0)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A fixture",
+   "name": "Product KPI blended margin %",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "30.48780487804878",
+   "actual": "np.float64(30.48780487804878)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A fixture",
+   "name": "Product KPI units",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "19",
+   "actual": "19",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A fixture",
+   "name": "Product table: P3 return rate % = 1 returned order / 5 completed orders (O4 has 2 return rows; cancelled O13 excluded)",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "20.0",
+   "actual": "np.float64(20.0)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A fixture",
+   "name": "Marketing KPI spend",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "1700.0",
+   "actual": "np.float64(1700.0)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A fixture",
+   "name": "Marketing KPI conversions",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "40",
+   "actual": "np.int64(40)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A fixture",
+   "name": "Marketing KPI CAC",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "42.5",
+   "actual": "np.float64(42.5)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A fixture",
+   "name": "Marketing KPI ROAS (proxy)",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "3.508021390374332",
+   "actual": "np.float64(3.508021390374332)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A fixture",
+   "name": "Marketing KPI CTR %",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "5.0",
+   "actual": "np.float64(5.0)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A fixture",
+   "name": "Marketing KPI session conversion %",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "23.076923076923077",
+   "actual": "np.float64(23.076923076923077)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A fixture",
+   "name": "Marketing funnel stages are nested (13 -> 11 -> 6 -> 3)",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'Visitors': 13, 'Product View': 11, 'Add to Cart': 6, 'Purchase': 3}",
+   "actual": "{'Visitors': 13, 'Product View': 11, 'Add to Cart': 6, 'Purchase': 3}",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A fixture",
+   "name": "Funnel is monotonically non-increasing",
+   "passed": true,
+   "kind": "check",
+   "expected": "None",
+   "actual": "[13, 11, 6, 3]",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A fixture",
+   "name": "every session in a later funnel stage is also counted in the earlier one (cart session S5 has 1 page)",
+   "passed": true,
+   "kind": "check",
+   "expected": "None",
+   "actual": "None",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A fixture",
+   "name": "channel table accounts for every session (NULL-channel S13 must not vanish)",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "13",
+   "actual": "13",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A fixture",
+   "name": "Channel CAC / ROAS: Google 50.00 / 2.98, Email 20.00 / 7.45",
+   "passed": true,
+   "kind": "check",
+   "expected": "None",
+   "actual": "{'spend': {'Email': 200.0, 'Google Ads': 1500.0, 'Organic': 0.0}, 'conversions': {'Email': 10, 'Google Ads': 30, 'Organic': 0}, 'cac': {'Email': 20.0, 'Google Ads': 50.0, 'Organic': nan}, 'roas': {'Email': 7.45, 'Google Ads': 2.98, 'Organic': nan}}",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A fixture",
+   "name": "filter 'single day 31-Jan': revenue 100.0, orders 1, customers 1, return rate 0.00%",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "(100.0, 1, 1, 0.0)",
+   "actual": "(np.float64(100.0), 1, 1, 0.0)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A fixture",
+   "name": "filter 'single day 31-Mar': revenue 290.0, orders 2, customers 2, return rate 0.00%",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "(290.0, 2, 2, 0.0)",
+   "actual": "(np.float64(290.0), 2, 2, 0.0)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A fixture",
+   "name": "filter 'February': revenue 410.0, orders 2, customers 2, return rate 0.00%",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "(410.0, 2, 2, 0.0)",
+   "actual": "(np.float64(410.0), 2, 2, 0.0)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A fixture",
+   "name": "filter 'before any data': revenue 0.0, orders 0, customers 0, return rate 0.00%",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "(0.0, 0, 0, 0)",
+   "actual": "(np.float64(0.0), 0, 0, 0)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A fixture",
+   "name": "filter 'state = Assam': revenue 440.0, orders 5, customers 2, return rate 20.00%",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "(440.0, 5, 2, 20.0)",
+   "actual": "(np.float64(440.0), 5, 2, 20.0)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A fixture",
+   "name": "filter 'category = Home': revenue 410.0, orders 5, customers 4, return rate 20.00%",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "(410.0, 5, 4, 20.0)",
+   "actual": "(np.float64(410.0), 5, 4, 20.0)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A fixture",
+   "name": "empty selection: revenue/orders/AOV/return rate are 0, never NaN/inf/error",
+   "passed": true,
+   "kind": "check",
+   "expected": "None",
+   "actual": "{'revenue': np.float64(0.0), 'profit': np.float64(0.0), 'orders': 0, 'customers': 0, 'aov': 0, 'return_rate': 0, 'returned_orders': 0, 'refunds': 0.0, 'net_revenue': np.float64(0.0)}",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A fixture",
+   "name": "empty selection: customer KPIs are 0 / None, not NaN",
+   "passed": true,
+   "kind": "check",
+   "expected": "None",
+   "actual": "{'customers': 0, 'repeat_customers': 0, 'repeat_rate': 0, 'clv': None}",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A fixture",
+   "name": "zero conversions: CAC is undefined (None), not \u20b90",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "None",
+   "actual": "None",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A fixture",
+   "name": "zero spend: ROAS is undefined (None), not 0.00x",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "None",
+   "actual": "None",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A fixture",
+   "name": "zero impressions: CTR is undefined (None), not 0.00%",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "None",
+   "actual": "None",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A fixture",
+   "name": "channel table: Organic CAC/ROAS are NaN/None (matching SQL NULL), never inf",
+   "passed": true,
+   "kind": "check",
+   "expected": "None",
+   "actual": "[{'channel': 'Organic', 'spend': 0.0, 'conversions': 0, 'cac': nan, 'roas': nan}]",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A fixture",
+   "name": "no sessions in range: marketing KPIs not computed (page shows a warning), no crash",
+   "passed": true,
+   "kind": "check",
+   "expected": "None",
+   "actual": "None",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A fixture",
+   "name": "Q29 'At Risk' list agrees with src/churn.py: a Lost customer (293d, 3 orders) is not At Risk",
+   "passed": true,
+   "kind": "query",
+   "expected": "('Lost', False)",
+   "actual": "('Lost', False)",
+   "note": "",
+   "ref": 29
+  },
+  {
+   "section": "A fixture",
+   "name": "FAN-OUT: adding 2 extra return rows and 4 extra payment rows to already-returned/paid orders changes NO query result",
+   "passed": true,
+   "kind": "query",
+   "expected": "[]",
+   "actual": "[]",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A fixture",
+   "name": "FAN-OUT: dashboard revenue, profit, orders, AOV and return rate are unchanged by the extra return/payment rows",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'revenue': np.float64(1640.0), 'orders': 11, 'return_rate': 18.181818181818183}",
+   "actual": "{'revenue': np.float64(1640.0), 'orders': 11, 'return_rate': 18.181818181818183}",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A fixture",
+   "name": "FAN-OUT: per-product return rates unchanged by extra return rows",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'P1': 25.0, 'P2': 0.0, 'P3': 20.0}",
+   "actual": "{'P1': 25.0, 'P2': 0.0, 'P3': 20.0}",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A fixture",
+   "name": "zero-revenue selection (free product): margin is undefined (None), not inf/NaN/error",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "None",
+   "actual": "None",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A fixture",
+   "name": "zero-revenue product row: margin_pct is NaN/None, not inf",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "None",
+   "actual": "np.float64(nan)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A fixture",
+   "name": "Q15 with a zero-revenue category: margin is NULL (NULLIF guard), no division error",
+   "passed": true,
+   "kind": "query",
+   "expected": "None",
+   "actual": "None",
+   "note": "",
+   "ref": 15
+  },
+  {
+   "section": "B reconcile",
+   "name": "[all data] revenue: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 71434202.71099989, 'sql': 71434202.711}",
+   "actual": "np.float64(71434202.711)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[all data] profit: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 21345225.870999996, 'sql': 21345225.870999992}",
+   "actual": "np.float64(21345225.871)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[all data] orders: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 4678, 'sql': 4678}",
+   "actual": "4678",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[all data] customers: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 1800, 'sql': 1800}",
+   "actual": "1800",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[all data] aov: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 15270.244273407416, 'sql': 15270.244273407438}",
+   "actual": "np.float64(15270.244273407438)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[all data] return_rate: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 6.348867037195383, 'sql': 6.348867037195383}",
+   "actual": "6.348867037195383",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[all data] net_revenue: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 66730708.04099989, 'sql': 66730708.04099999}",
+   "actual": "np.float64(66730708.04099999)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[all data] repeat_customers: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 1334, 'sql': 1334}",
+   "actual": "1334",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[all data] repeat_rate: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 74.11111111111111, 'sql': 74.11111111111111}",
+   "actual": "74.11111111111111",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[all data] clv: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 39685.668172777776, 'sql': 39685.668172777776}",
+   "actual": "np.float64(39685.668172777776)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[all data] margin: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 29.880960465613377, 'sql': 29.880960465613327}",
+   "actual": "np.float64(29.880960465613338)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[all data] units: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 9356, 'sql': 9356}",
+   "actual": "9356",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[Mar-May 2026] revenue: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 16654664.463999998, 'sql': 16654664.464000002}",
+   "actual": "np.float64(16654664.464000002)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[Mar-May 2026] profit: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 5019495.453999997, 'sql': 5019495.454000002}",
+   "actual": "np.float64(5019495.454)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[Mar-May 2026] orders: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 1144, 'sql': 1144}",
+   "actual": "1144",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[Mar-May 2026] customers: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 873, 'sql': 873}",
+   "actual": "873",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[Mar-May 2026] aov: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 14558.27313286713, 'sql': 14558.273132867134}",
+   "actual": "np.float64(14558.273132867134)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[Mar-May 2026] return_rate: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 6.468531468531468, 'sql': 6.468531468531468}",
+   "actual": "6.468531468531468",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[Mar-May 2026] net_revenue: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 15373594.473999998, 'sql': 15373594.474000001}",
+   "actual": "np.float64(15373594.474000001)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[Mar-May 2026] repeat_customers: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 226, 'sql': 226}",
+   "actual": "226",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[Mar-May 2026] repeat_rate: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 25.887743413516613, 'sql': 25.887743413516613}",
+   "actual": "25.887743413516613",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[Mar-May 2026] clv: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 19077.507977090492, 'sql': 19077.507977090496}",
+   "actual": "np.float64(19077.50797709049)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[Mar-May 2026] margin: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 30.138676554246537, 'sql': 30.13867655424656}",
+   "actual": "np.float64(30.13867655424656)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[Mar-May 2026] units: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 2263, 'sql': 2263}",
+   "actual": "2263",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[Maharashtra x Electronics] revenue: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 5424324.899500002, 'sql': 5424324.8995}",
+   "actual": "np.float64(5424324.899500002)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[Maharashtra x Electronics] profit: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 1633265.9694999997, 'sql': 1633265.9695000001}",
+   "actual": "np.float64(1633265.9695000001)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[Maharashtra x Electronics] orders: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 87, 'sql': 87}",
+   "actual": "87",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[Maharashtra x Electronics] customers: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 72, 'sql': 72}",
+   "actual": "72",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[Maharashtra x Electronics] aov: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 62348.562063218415, 'sql': 62348.56206321839}",
+   "actual": "np.float64(62348.562063218415)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[Maharashtra x Electronics] return_rate: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 4.597701149425287, 'sql': 4.597701149425287}",
+   "actual": "4.597701149425287",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[Maharashtra x Electronics] net_revenue: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 4938758.379500003, 'sql': 4938758.3795}",
+   "actual": "np.float64(4938758.379500002)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[Maharashtra x Electronics] repeat_customers: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 10, 'sql': 10}",
+   "actual": "10",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[Maharashtra x Electronics] repeat_rate: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 13.88888888888889, 'sql': 13.88888888888889}",
+   "actual": "13.88888888888889",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[Maharashtra x Electronics] clv: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 75337.84582638889, 'sql': 75337.84582638889}",
+   "actual": "np.float64(75337.84582638889)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[Maharashtra x Electronics] margin: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 30.110032119398845, 'sql': 30.11003211939886}",
+   "actual": "np.float64(30.110032119398866)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[Maharashtra x Electronics] units: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 160, 'sql': 160}",
+   "actual": "160",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[first day only] revenue: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 111405.6795, 'sql': 111405.6795}",
+   "actual": "np.float64(111405.6795)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[first day only] profit: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 31535.969499999992, 'sql': 31535.969499999992}",
+   "actual": "np.float64(31535.9695)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[first day only] orders: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 8, 'sql': 8}",
+   "actual": "8",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[first day only] customers: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 8, 'sql': 8}",
+   "actual": "8",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[first day only] aov: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 13925.7099375, 'sql': 13925.7099375}",
+   "actual": "np.float64(13925.7099375)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[first day only] return_rate: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 0.0, 'sql': 0.0}",
+   "actual": "0.0",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[first day only] net_revenue: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 111405.6795, 'sql': 111405.6795}",
+   "actual": "np.float64(111405.6795)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[first day only] repeat_customers: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 0, 'sql': 0}",
+   "actual": "0",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[first day only] repeat_rate: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 0.0, 'sql': 0.0}",
+   "actual": "0.0",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[first day only] clv: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 13925.7099375, 'sql': 13925.7099375}",
+   "actual": "np.float64(13925.7099375)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[first day only] margin: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 28.30732655779905, 'sql': 28.30732655779905}",
+   "actual": "np.float64(28.307326557799055)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[first day only] units: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 17, 'sql': 17}",
+   "actual": "17",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[last day only] revenue: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 226206.5745, 'sql': 226206.5745}",
+   "actual": "np.float64(226206.5745)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[last day only] profit: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 65507.7645, 'sql': 65507.76449999999}",
+   "actual": "np.float64(65507.7645)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[last day only] orders: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 15, 'sql': 15}",
+   "actual": "15",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[last day only] customers: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 15, 'sql': 15}",
+   "actual": "15",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[last day only] aov: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 15080.4383, 'sql': 15080.4383}",
+   "actual": "np.float64(15080.4383)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[last day only] return_rate: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 0.0, 'sql': 0.0}",
+   "actual": "0.0",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[last day only] net_revenue: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 226206.5745, 'sql': 226206.5745}",
+   "actual": "np.float64(226206.5745)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[last day only] repeat_customers: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 0, 'sql': 0}",
+   "actual": "0",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[last day only] repeat_rate: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 0.0, 'sql': 0.0}",
+   "actual": "0.0",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[last day only] clv: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 15080.4383, 'sql': 15080.4383}",
+   "actual": "np.float64(15080.4383)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[last day only] margin: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 28.95926638949214, 'sql': 28.95926638949214}",
+   "actual": "np.float64(28.959266389492143)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[last day only] units: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 27, 'sql': 27}",
+   "actual": "27",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[marketing: all data] spend: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 1987356.1999999995, 'sql': 1987356.2}",
+   "actual": "np.float64(1987356.2)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[marketing: all data] conversions: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 19054, 'sql': 19054}",
+   "actual": "np.int64(19054)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[marketing: all data] cac: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 104.30125957804132, 'sql': 104.30125957804135}",
+   "actual": "np.float64(104.30125957804135)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[marketing: all data] roas: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 146.40517607538345, 'sql': 146.40517607538342}",
+   "actual": "np.float64(146.40517607538362)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[marketing: all data] ctr: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 4.474578361308932, 'sql': 4.474578361308932}",
+   "actual": "np.float64(4.474578361308932)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[marketing: all data] session_conv: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 8.186666666666667, 'sql': 8.186666666666667}",
+   "actual": "np.float64(8.186666666666667)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[marketing: all data] funnel stages: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': {'Visitors': 15000, 'Product View': 14770, 'Add to Cart': 3800, 'Purchase': 1228}, 'sql': {'Visitors': 15000, 'Product View': 14770, 'Add to Cart': 3800, 'Purchase': 1228}}",
+   "actual": "{'Visitors': 15000, 'Product View': 14770, 'Add to Cart': 3800, 'Purchase': 1228}",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[marketing: Mar-May 2026] spend: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 397430.75999999995, 'sql': 397430.76}",
+   "actual": "np.float64(397430.75999999995)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[marketing: Mar-May 2026] conversions: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 5500, 'sql': 5500}",
+   "actual": "np.int64(5500)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[marketing: Mar-May 2026] cac: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 72.26013818181818, 'sql': 72.26013818181818}",
+   "actual": "np.float64(72.26013818181818)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[marketing: Mar-May 2026] roas: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 201.47031958666014, 'sql': 201.4703195866601}",
+   "actual": "np.float64(201.47031958666017)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[marketing: Mar-May 2026] ctr: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 4.4633743081015025, 'sql': 4.4633743081015025}",
+   "actual": "np.float64(4.4633743081015025)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[marketing: Mar-May 2026] session_conv: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 7.95929018789144, 'sql': 7.95929018789144}",
+   "actual": "np.float64(7.95929018789144)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[marketing: Mar-May 2026] funnel stages: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': {'Visitors': 3832, 'Product View': 3775, 'Add to Cart': 947, 'Purchase': 305}, 'sql': {'Visitors': 3832, 'Product View': 3775, 'Add to Cart': 947, 'Purchase': 305}}",
+   "actual": "{'Visitors': 3832, 'Product View': 3775, 'Add to Cart': 947, 'Purchase': 305}",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[marketing: channel = Email] spend: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 25933.34, 'sql': 25933.34}",
+   "actual": "np.float64(25933.34)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[marketing: channel = Email] conversions: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 4680, 'sql': 4680}",
+   "actual": "np.int64(4680)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[marketing: channel = Email] cac: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 5.541311965811966, 'sql': 5.541311965811966}",
+   "actual": "np.float64(5.541311965811966)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[marketing: channel = Email] roas: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 2755.709183604839, 'sql': 2755.709183604839}",
+   "actual": "np.float64(2755.7091836048426)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[marketing: channel = Email] ctr: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 4.7695716987292025, 'sql': 4.7695716987292025}",
+   "actual": "np.float64(4.7695716987292025)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[marketing: channel = Email] session_conv: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 8.383751080380295, 'sql': 8.383751080380295}",
+   "actual": "np.float64(8.383751080380295)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[marketing: channel = Email] funnel stages: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': {'Visitors': 2314, 'Product View': 2281, 'Add to Cart': 618, 'Purchase': 194}, 'sql': {'Visitors': 2314, 'Product View': 2281, 'Add to Cart': 618, 'Purchase': 194}}",
+   "actual": "{'Visitors': 2314, 'Product View': 2281, 'Add to Cart': 618, 'Purchase': 194}",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[marketing: channel = Organic (zero spend)] spend: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 0.0, 'sql': 0.0}",
+   "actual": "np.float64(0.0)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[marketing: channel = Organic (zero spend)] conversions: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 3179, 'sql': 3179}",
+   "actual": "np.int64(3179)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[marketing: channel = Organic (zero spend)] cac: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 0.0, 'sql': 0.0}",
+   "actual": "np.float64(0.0)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[marketing: channel = Organic (zero spend)] roas: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': None, 'sql': None}",
+   "actual": "None",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[marketing: channel = Organic (zero spend)] ctr: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 4.880061793287613, 'sql': 4.880061793287613}",
+   "actual": "np.float64(4.880061793287613)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[marketing: channel = Organic (zero spend)] session_conv: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': 8.822443706164636, 'sql': 8.822443706164636}",
+   "actual": "np.float64(8.822443706164636)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B reconcile",
+   "name": "[marketing: channel = Organic (zero spend)] funnel stages: dashboard = SQL = pure Python",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'python': {'Visitors': 2709, 'Product View': 2672, 'Add to Cart': 705, 'Purchase': 239}, 'sql': {'Visitors': 2709, 'Product View': 2672, 'Add to Cart': 705, 'Purchase': 239}}",
+   "actual": "{'Visitors': 2709, 'Product View': 2672, 'Add to Cart': 705, 'Purchase': 239}",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "C invariants",
+   "name": "Q1: monthly revenue & order counts equal independent pandas groupby, and sum to the totals",
+   "passed": true,
+   "kind": "query",
+   "expected": "None",
+   "actual": "None",
+   "note": "",
+   "ref": 1
+  },
+  {
+   "section": "C invariants",
+   "name": "Q2: MoM growth recomputed from monthly revenue; first month NULL; partial-month flags on first/last month only",
+   "passed": true,
+   "kind": "query",
+   "expected": "None",
+   "actual": "['month', 'revenue', 'prev_month_revenue', 'mom_growth_pct', 'is_partial_month']",
+   "note": "",
+   "ref": 2
+  },
+  {
+   "section": "C invariants",
+   "name": "Q3: running total ends at total revenue and is non-decreasing",
+   "passed": true,
+   "kind": "query",
+   "expected": "None",
+   "actual": "None",
+   "note": "",
+   "ref": 3
+  },
+  {
+   "section": "C invariants",
+   "name": "Q4: monthly AOV = monthly revenue / orders",
+   "passed": true,
+   "kind": "query",
+   "expected": "None",
+   "actual": "None",
+   "note": "",
+   "ref": 4
+  },
+  {
+   "section": "C invariants",
+   "name": "Q5: category revenue equals independent groupby; shares sum to 100",
+   "passed": true,
+   "kind": "query",
+   "expected": "None",
+   "actual": "None",
+   "note": "",
+   "ref": 5
+  },
+  {
+   "section": "C invariants",
+   "name": "Q6: top-10 states equal independent top-10",
+   "passed": true,
+   "kind": "query",
+   "expected": "None",
+   "actual": "None",
+   "note": "",
+   "ref": 6
+  },
+  {
+   "section": "C invariants",
+   "name": "Q7: customers, customers-with-orders and repeat rate equal the dashboard KPI",
+   "passed": true,
+   "kind": "query",
+   "expected": "None",
+   "actual": "None",
+   "note": "",
+   "ref": 7
+  },
+  {
+   "section": "C invariants",
+   "name": "Q8: top-10 customers' lifetime revenue equals independent top-10 (ranks consistent)",
+   "passed": true,
+   "kind": "query",
+   "expected": "None",
+   "actual": "None",
+   "note": "",
+   "ref": 8
+  },
+  {
+   "section": "C invariants",
+   "name": "Q9: new/returning per month equals independent computation; total new == customers with orders",
+   "passed": true,
+   "kind": "query",
+   "expected": "None",
+   "actual": "None",
+   "note": "",
+   "ref": 9
+  },
+  {
+   "section": "C invariants",
+   "name": "Q10: cohort retention grid equals independent computation incl. zero-activity offsets within the data window",
+   "passed": true,
+   "kind": "query",
+   "expected": "169 cells",
+   "actual": "missing=0 (e.g. []) unexpected=0 wrong%=0",
+   "note": "",
+   "ref": 10
+  },
+  {
+   "section": "C invariants",
+   "name": "Q31: heat-map cells equal the Q10 grid (NULL only where the month is outside the observable data window)",
+   "passed": true,
+   "kind": "query",
+   "expected": "None",
+   "actual": "None",
+   "note": "",
+   "ref": 31
+  },
+  {
+   "section": "C invariants",
+   "name": "Q11: tier customers sum to all customers, orders sum to completed orders",
+   "passed": true,
+   "kind": "query",
+   "expected": "None",
+   "actual": "None",
+   "note": "",
+   "ref": 11
+  },
+  {
+   "section": "C invariants",
+   "name": "Q12: tier revenue sums to total revenue",
+   "passed": true,
+   "kind": "query",
+   "expected": "None",
+   "actual": "None",
+   "note": "",
+   "ref": 12
+  },
+  {
+   "section": "C invariants",
+   "name": "Q13: top-10 units equal independent top-10 (by value)",
+   "passed": true,
+   "kind": "query",
+   "expected": "None",
+   "actual": "None",
+   "note": "",
+   "ref": 13
+  },
+  {
+   "section": "C invariants",
+   "name": "Q14: top-10 revenue equal independent top-10",
+   "passed": true,
+   "kind": "query",
+   "expected": "None",
+   "actual": "None",
+   "note": "",
+   "ref": 14
+  },
+  {
+   "section": "C invariants",
+   "name": "Q15: category profit sums to total profit; margin = profit/revenue",
+   "passed": true,
+   "kind": "query",
+   "expected": "None",
+   "actual": "None",
+   "note": "",
+   "ref": 15
+  },
+  {
+   "section": "C invariants",
+   "name": "Q16: rank 1 in every category is that category's top-revenue product; ranks start at 1",
+   "passed": true,
+   "kind": "query",
+   "expected": "None",
+   "actual": "None",
+   "note": "",
+   "ref": 16
+  },
+  {
+   "section": "C invariants",
+   "name": "Q17: top-10 return rates equal returned-orders / completed-orders per product (min 5 orders)",
+   "passed": true,
+   "kind": "query",
+   "expected": "None",
+   "actual": "None",
+   "note": "",
+   "ref": 17
+  },
+  {
+   "section": "C invariants",
+   "name": "Q18: every row compares to the immediately preceding calendar month and is a genuine decline",
+   "passed": true,
+   "kind": "query",
+   "expected": "None",
+   "actual": "None",
+   "note": "",
+   "ref": 18
+  },
+  {
+   "section": "C invariants",
+   "name": "Q19: top-15 by revenue equal independent top-15",
+   "passed": true,
+   "kind": "query",
+   "expected": "None",
+   "actual": "None",
+   "note": "",
+   "ref": 19
+  },
+  {
+   "section": "C invariants",
+   "name": "Q20: one row per campaign; CTR/conversion recomputed (NULL when denominator 0)",
+   "passed": true,
+   "kind": "query",
+   "expected": "None",
+   "actual": "None",
+   "note": "",
+   "ref": 20
+  },
+  {
+   "section": "C invariants",
+   "name": "Q21: channel spend/conversions equal independent groupby; CAC = spend/conversions (NULL if 0)",
+   "passed": true,
+   "kind": "query",
+   "expected": "None",
+   "actual": "None",
+   "note": "",
+   "ref": 21
+  },
+  {
+   "section": "C invariants",
+   "name": "Q22: attributed revenue = conversions x overall AOV; ROAS = attributed / spend (NULL if spend 0)",
+   "passed": true,
+   "kind": "query",
+   "expected": "None",
+   "actual": "None",
+   "note": "",
+   "ref": 22
+  },
+  {
+   "section": "C invariants",
+   "name": "Q23: channel sessions/purchases sum to totals (incl. any NULL channel)",
+   "passed": true,
+   "kind": "query",
+   "expected": "None",
+   "actual": "None",
+   "note": "",
+   "ref": 23
+  },
+  {
+   "section": "C invariants",
+   "name": "Q24: channel groups sum to all sessions",
+   "passed": true,
+   "kind": "query",
+   "expected": "None",
+   "actual": "None",
+   "note": "",
+   "ref": 24
+  },
+  {
+   "section": "C invariants",
+   "name": "Q25: device sessions sum to all sessions",
+   "passed": true,
+   "kind": "query",
+   "expected": "None",
+   "actual": "None",
+   "note": "",
+   "ref": 25
+  },
+  {
+   "section": "C invariants",
+   "name": "Q26: monetary score equals src/rfm.py for the listed customers (no monetary ties)",
+   "passed": true,
+   "kind": "query",
+   "expected": "None",
+   "actual": "None",
+   "note": "",
+   "ref": 26
+  },
+  {
+   "section": "C invariants",
+   "name": "Q27: segment sizes sum to customers with orders and to 100%",
+   "passed": true,
+   "kind": "query",
+   "expected": "None",
+   "actual": "None",
+   "note": "",
+   "ref": 27
+  },
+  {
+   "section": "C invariants",
+   "name": "Q28: funnel counts are non-increasing and equal the dashboard's stages",
+   "passed": true,
+   "kind": "query",
+   "expected": "None",
+   "actual": "None",
+   "note": "",
+   "ref": 28
+  },
+  {
+   "section": "C invariants",
+   "name": "Q29: 'At Risk' list equals customer_risk tier 'At Risk' (src/churn.py)",
+   "passed": true,
+   "kind": "query",
+   "expected": "211",
+   "actual": "211",
+   "note": "",
+   "ref": 29
+  },
+  {
+   "section": "C invariants",
+   "name": "src/run_sql_files.py (the smoke test) splits sql/*.sql into exactly 31 statements",
+   "passed": true,
+   "kind": "info",
+   "expected": "31",
+   "actual": "31",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "C invariants",
+   "name": "Q30: 3-month moving average equals pandas rolling(3, min_periods=1)",
+   "passed": true,
+   "kind": "query",
+   "expected": "None",
+   "actual": "None",
+   "note": "",
+   "ref": 30
+  },
+  {
+   "section": "C cross-check",
+   "name": "Q26 (NTILE) vs src/rfm.py (qcut): score agreement r=99.2% f=100.0% m=100.0% (1800 customers) - f and m must be 100%, r >= 99% (recency differs only where values tie)",
+   "passed": true,
+   "kind": "info",
+   "expected": "f=m=100, r>=99",
+   "actual": "{'r': 99.22222222222223, 'f': 100.0, 'm': 100.0}",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "C cross-check",
+   "name": "orders dated before their customer's signup_date: 1503 of 4987 (30.1%)  [reported, excluded from cohort retention by design]",
+   "passed": true,
+   "kind": "info",
+   "expected": "None",
+   "actual": "None",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "C cross-check",
+   "name": "first/last month are partial: revenue 2,551,434 / 4,709,540 vs median full month 5,660,704  [flagged by is_partial_month in Q2/Q30]",
+   "passed": true,
+   "kind": "info",
+   "expected": "None",
+   "actual": "None",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "C power bi",
+   "name": "DAX 'Total Revenue' (corrected definition) = dashboard",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "71434202.71099989",
+   "actual": "np.float64(71434203.00999999)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "C power bi",
+   "name": "DAX 'Total Orders' (corrected definition) = dashboard",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "4678",
+   "actual": "4678",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "C power bi",
+   "name": "DAX 'AOV' (corrected definition) = dashboard",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "15270.244273407416",
+   "actual": "np.float64(15270.24433732364)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "C power bi",
+   "name": "DAX 'Total Profit' (corrected definition) = dashboard",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "21345225.870999996",
+   "actual": "np.float64(21345226.169999987)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "C power bi",
+   "name": "DAX 'Customer Lifetime Value' (corrected definition) = dashboard",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "39685.668172777776",
+   "actual": "np.float64(39685.668338888885)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "C power bi",
+   "name": "DAX 'Repeat Purchase Rate %' (corrected definition) = dashboard",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "74.11111111111111",
+   "actual": "np.float64(74.11111111111111)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "C power bi",
+   "name": "DAX 'Return Rate % (return_id rows / orders)' (corrected definition) = dashboard",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "6.348867037195383",
+   "actual": "6.348867037195383",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "C pages",
+   "name": "page 'Executive' renders headless against the real DB without exception",
+   "passed": true,
+   "kind": "page",
+   "expected": "None",
+   "actual": "[]",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "C pages",
+   "name": "Executive page tile text equals the independently computed values",
+   "passed": true,
+   "kind": "kpi",
+   "expected": "{'Revenue': '\u20b9714.3L', 'Orders': '4,678', 'Customers': '1,800', 'AOV': '\u20b915,270', 'Profit': '\u20b9213.5L', 'Return Rate': '6.3%'}",
+   "actual": "{'Revenue': '\u20b9714.3L', 'Orders': '4,678', 'Customers': '1,800', 'AOV': '\u20b915,270', 'Profit': '\u20b9213.5L', 'Return Rate': '6.3%', 'Returned Orders': '297', 'Refunds': '\u20b947.0L', 'Net Revenue (after refunds)': '\u20b9667.3L'}",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "C pages",
+   "name": "page 'Customer Analytics' renders headless against the real DB without exception",
+   "passed": true,
+   "kind": "page",
+   "expected": "None",
+   "actual": "[]",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "C pages",
+   "name": "page 'Product Analytics' renders headless against the real DB without exception",
+   "passed": true,
+   "kind": "page",
+   "expected": "None",
+   "actual": "[]",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "C pages",
+   "name": "page 'Marketing & Funnel' renders headless against the real DB without exception",
+   "passed": true,
+   "kind": "page",
+   "expected": "None",
+   "actual": "[]",
+   "note": "",
+   "ref": null
+  }
+ ],
+ "dax": [
+  {
+   "measure": "Total Revenue",
+   "dashboard / python": 71434202.71099989,
+   "DAX as originally written": 76211170.02,
+   "DAX as corrected": 71434203.00999999
+  },
+  {
+   "measure": "Total Orders",
+   "dashboard / python": 4678,
+   "DAX as originally written": 4987,
+   "DAX as corrected": 4678
+  },
+  {
+   "measure": "AOV",
+   "dashboard / python": 15270.244273407416,
+   "DAX as originally written": 15281.96711850812,
+   "DAX as corrected": 15270.24433732364
+  },
+  {
+   "measure": "Total Profit",
+   "dashboard / python": 21345225.870999996,
+   "DAX as originally written": 22777404.459999993,
+   "DAX as corrected": 21345226.169999987
+  },
+  {
+   "measure": "Customer Lifetime Value",
+   "dashboard / python": 39685.668172777776,
+   "DAX as originally written": 38105.585009999995,
+   "DAX as corrected": 39685.668338888885
+  },
+  {
+   "measure": "Repeat Purchase Rate %",
+   "dashboard / python": 74.11111111111111,
+   "DAX as originally written": 70.15,
+   "DAX as corrected": 74.11111111111111
+  },
+  {
+   "measure": "Return Rate % (return_id rows / orders)",
+   "dashboard / python": 6.348867037195383,
+   "DAX as originally written": 5.955484259073591,
+   "DAX as corrected": 6.348867037195383
+  }
+ ],
+ "info": {
+  "orders_before_signup": 1503,
+  "orders_total": 4987,
+  "pct": 30.1,
+  "first_order": "2025-08-21",
+  "last_order": "2026-08-21",
+  "first_month_rev": 2551434.2295,
+  "last_month_rev": 4709539.995,
+  "typical_month_rev": 5660704.0925
+ },
+ "rfm": {
+  "rfm_agreement_pct": {
+   "r": 99.22222222222223,
+   "f": 100.0,
+   "m": 100.0
+  }
+ }
+}

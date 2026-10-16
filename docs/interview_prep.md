@@ -89,6 +89,8 @@ and fixed mid-build.
 | Legitimate records lost | 13 orders of 5,000 (0.26%), all logged — none unexplained |
 | Reproducibility | 2 full runs from an empty Postgres: identical row counts, row checksums, column aggregates, 31 output files |
 | Validation checks | 209 / 213 pass, 0 errors (4 warnings: 11 payments + 7 returns dated after the dataset's "today") |
+| SQL / KPI validation | All 31 queries match a hand-calculated fixture and pass invariants on the full data; 88 dashboard-KPI reconciliations (dashboard = separate SQL = pure Python); 218 checks, 0 failing |
+| Metric discrepancies found / fixed | 12 / 12 (first run: 41 of 217 checks failed, 4 of those were my own harness errors) |
 
 ---
 
@@ -234,6 +236,22 @@ SARIMA?**
 > `random.choice` evaluated once. And the 13 dropped orders are real orders
 > with a corrupted date or key; I remove and log them rather than guess.
 
+**Q: How do you know your SQL queries are correct? Doesn't running them prove it?**
+> No — `run_sql_files.py` is only a smoke test; a query can run and be wrong. I built a small fixture
+> (13 orders) where I worked out every expected number by hand — including the awkward cases: cancelled
+> orders, an order with two return rows, a customer who never ordered, a month boundary, a campaign with
+> zero spend — and assert all 31 queries and every dashboard KPI against it. On the real data I
+> reconcile each KPI three ways: the dashboard's function, a separately written SQL query, and a plain
+> Python recomputation from the CSVs. The first run failed 41 of 217 checks and exposed 12 real
+> discrepancies, all now fixed.
+
+**Q: What's the most interesting metric bug you found?**
+> Return rate. The dashboard counted *return rows* instead of *returned orders*. It was invisible on my
+> data because no order has more than one return — it only showed when I put an order with two partial
+> refunds in the test fixture (27% instead of 18%). Related: my Power BI measures summed all orders
+> including cancelled ones, so Power BI would have shown ₹76.2M against ₹71.4M on the dashboard. I now
+> have one written definition per metric and a test that all three implementations agree.
+
 **Q: Did the validation find any bugs?**
 > Yes, three. (1) Each duplicated order had also produced a duplicate
 > payment with a different `payment_id`, so `drop_duplicates()` missed them
@@ -300,7 +318,9 @@ deliverable?**
 > `apply_sales_filters()` functions from one shared `data_loader.py`
 > module, so a filter selected on one page behaves identically if you
 > switch to another page — there's exactly one filtering implementation,
-> not four slightly-different copies.
+> not four slightly-different copies. The KPI formulas themselves live in
+> `kpis.py` as pure functions, which is what lets the validation suite test the
+> exact code the pages run.
 
 **Q: How does your dashboard perform, and how would that change at
 scale?**
@@ -380,6 +400,16 @@ scale?**
   handle messy data it has never seen.
 - 11 payments and 7 returns are dated after the dataset's "today" (generator
   artefact, flagged as warnings, not fixed).
+- 30.1% of orders (1,503) are dated before their customer's signup date — the generator draws the
+  two independently. Cohort retention ignores pre-signup activity; I documented it rather than
+  regenerate the dataset.
+- "Revenue" on the dashboard is gross of returns and includes Pending/Shipped orders; ₹4.70M (6.6%)
+  of it was refunded. There is now a Net Revenue tile, but say "gross" when quoting revenue.
+- Of the 12 metric discrepancies, 4 were *latent* on the generated data (return rate by rows, missing
+  zero-activity cohort cells, a gap reported as a decline, NULL-channel handling: they only appear with
+  inputs the data doesn't contain). The fixture is
+  what exposed them — say that, don't claim the dashboard was wrong on its own numbers.
+- The Power BI measures were checked by replicating the DAX in pandas; they were not run in Power BI.
 - The Power BI `.pbix` file itself was never opened/verified by me — only
   the exported CSVs and the DAX guide were built and checked against the
   documented schema.

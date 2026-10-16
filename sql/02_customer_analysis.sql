@@ -62,10 +62,20 @@ GROUP BY mo.order_month
 ORDER BY mo.order_month;
 
 
--- Q10. Signup-month cohort retention (CTE + self-join)
--- For each signup cohort, what % of that cohort placed an order in each
--- subsequent month-offset (0 = signup month, 1 = one month later, etc).
-WITH cohort AS (
+-- Q10. Signup-month cohort retention (CTE + calendar grid)
+-- For each signup cohort, what % of that cohort placed an order in each subsequent month-offset
+-- (0 = signup month, 1 = one month later, etc).
+-- * Offsets with nobody active are returned as 0 (an inner join silently dropped them, so a cohort
+--   that never ordered vanished and a real 0% looked the same as "no data").
+-- * Only months inside the data window (first to last order month) are listed: for a cohort that signed
+--   up before the data starts the early offsets are unobservable, so they are absent, not 0.
+-- * Orders placed in a month BEFORE the customer's signup month are not counted as retention.
+WITH bounds AS (
+    SELECT DATE_TRUNC('month', MIN(order_date))::date AS first_month,
+           DATE_TRUNC('month', MAX(order_date))::date AS last_month
+    FROM orders
+),
+cohort AS (
     SELECT customer_id, DATE_TRUNC('month', signup_date)::date AS cohort_month
     FROM customers
 ),
@@ -78,19 +88,30 @@ cohort_size AS (
     SELECT cohort_month, COUNT(*) AS cohort_customers
     FROM cohort
     GROUP BY cohort_month
+),
+grid AS (  -- every (cohort, month) that is observable: from the later of signup / first data month to the last data month
+    SELECT cs.cohort_month, cs.cohort_customers, m.order_month::date AS order_month
+    FROM cohort_size cs
+    CROSS JOIN bounds b
+    CROSS JOIN LATERAL generate_series(GREATEST(cs.cohort_month, b.first_month)::timestamp,
+                                       b.last_month::timestamp, INTERVAL '1 month') AS m(order_month)
+),
+active AS (
+    SELECT c.cohort_month, o.order_month, COUNT(DISTINCT o.customer_id) AS active_customers
+    FROM cohort c
+    JOIN orders_m o ON o.customer_id = c.customer_id AND o.order_month >= c.cohort_month
+    GROUP BY c.cohort_month, o.order_month
 )
 SELECT
-    c.cohort_month,
-    cs.cohort_customers,
-    (DATE_PART('year', o.order_month) - DATE_PART('year', c.cohort_month)) * 12
-        + (DATE_PART('month', o.order_month) - DATE_PART('month', c.cohort_month)) AS month_offset,
-    COUNT(DISTINCT o.customer_id) AS active_customers,
-    ROUND((100.0 * COUNT(DISTINCT o.customer_id) / cs.cohort_customers)::numeric, 2) AS retention_pct
-FROM cohort c
-JOIN orders_m o ON o.customer_id = c.customer_id AND o.order_month >= c.cohort_month
-JOIN cohort_size cs ON cs.cohort_month = c.cohort_month
-GROUP BY c.cohort_month, cs.cohort_customers, month_offset
-ORDER BY c.cohort_month, month_offset;
+    g.cohort_month,
+    g.cohort_customers,
+    ((DATE_PART('year', g.order_month) - DATE_PART('year', g.cohort_month)) * 12
+        + (DATE_PART('month', g.order_month) - DATE_PART('month', g.cohort_month)))::int AS month_offset,
+    COALESCE(a.active_customers, 0) AS active_customers,
+    ROUND((100.0 * COALESCE(a.active_customers, 0) / g.cohort_customers)::numeric, 2) AS retention_pct
+FROM grid g
+LEFT JOIN active a ON a.cohort_month = g.cohort_month AND a.order_month = g.order_month
+ORDER BY g.cohort_month, month_offset;
 
 
 -- Q11. Average orders per customer, by membership tier

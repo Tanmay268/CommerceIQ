@@ -5,8 +5,12 @@
 --
 -- Note: the RFM segmentation actually used by the dashboard/Power BI comes
 -- from src/rfm.py (pandas), because the score->segment mapping is business-
--- rule-heavy and reads more clearly there. This query demonstrates the same
--- metric is fully reachable in pure SQL with NTILE() window functions.
+-- rule-heavy and reads more clearly there. This query shows the same
+-- metrics in pure SQL with NTILE() window functions. It is NOT identical: NTILE splits tied values
+-- across buckets (here broken by customer_id so the result is deterministic), whereas src/rfm.py's
+-- qcut keeps equal recency values together. Measured on the generated data: monetary score agrees
+-- 100%, recency 99.2%, frequency 100% (frequency is rank-then-bucket in rfm.py, which this tie-break
+-- reproduces); use customer_rfm / Q27 for the authoritative segments.
 -- ============================================================
 
 -- Q26. RFM raw metrics + quintile scoring via NTILE(5)
@@ -31,9 +35,9 @@ rfm_raw AS (
 )
 SELECT
     customer_id, recency_days, frequency, ROUND(monetary::numeric, 2) AS monetary,
-    NTILE(5) OVER (ORDER BY recency_days DESC) AS r_score,   -- fewer days = higher score
-    NTILE(5) OVER (ORDER BY frequency ASC) AS f_score,
-    NTILE(5) OVER (ORDER BY monetary ASC) AS m_score
+    NTILE(5) OVER (ORDER BY recency_days DESC, customer_id) AS r_score,   -- fewer days = higher score
+    NTILE(5) OVER (ORDER BY frequency ASC, customer_id) AS f_score,
+    NTILE(5) OVER (ORDER BY monetary ASC, customer_id) AS m_score
 FROM rfm_raw
 ORDER BY customer_id
 LIMIT 20;
@@ -51,10 +55,13 @@ ORDER BY customers DESC;
 
 
 -- Q28. Purchase funnel with stage-over-stage drop-off % (window function: LAG)
+-- Stages are nested: a session that added to cart necessarily viewed a product, even if it logged only one
+-- page, so 'Product View' = pages_viewed > 1 OR added_to_cart. (pages_viewed > 1 alone left some cart
+-- sessions outside the previous stage.)
 WITH funnel AS (
     SELECT
         COUNT(*) AS visitors,
-        SUM(CASE WHEN pages_viewed > 1 THEN 1 ELSE 0 END) AS product_views,
+        SUM(CASE WHEN pages_viewed > 1 OR added_to_cart THEN 1 ELSE 0 END) AS product_views,
         SUM(CASE WHEN added_to_cart THEN 1 ELSE 0 END) AS add_to_cart,
         SUM(CASE WHEN purchased THEN 1 ELSE 0 END) AS purchases
     FROM website_sessions
@@ -77,7 +84,8 @@ ORDER BY stage_order;
 
 
 -- Q29. Rule-based at-risk customers, expressed directly in SQL
--- (mirrors src/churn.py: days_since_last_order > 90 AND total_orders >= 3 -> At Risk)
+-- (mirrors src/churn.py: days_since_last_order > 90 AND total_orders >= 3 -> At Risk,
+--  but only up to 180 days: beyond that churn.py classifies the customer as 'Lost', checked first)
 WITH customer_orders AS (
     SELECT
         customer_id,
@@ -94,12 +102,17 @@ SELECT
 FROM customer_orders co
 JOIN customers c ON c.customer_id = co.customer_id
 WHERE (DATE '2026-08-21' - co.last_order_date) > 90
+  AND (DATE '2026-08-21' - co.last_order_date) <= 180
   AND co.total_orders >= 3
 ORDER BY days_since_last_order DESC;
 
 
 -- Q30. 3-month moving average revenue (window function: AVG() OVER with frame)
-WITH monthly AS (
+-- is_partial_month: see Q2. The average over the first two months is over fewer than 3 months.
+WITH bounds AS (
+    SELECT MIN(order_date) AS first_order, MAX(order_date) AS last_order FROM orders
+),
+monthly AS (
     SELECT
         DATE_TRUNC('month', o.order_date)::date AS month,
         SUM(o.quantity * p.selling_price * (1 - o.discount)) AS revenue
@@ -109,15 +122,26 @@ WITH monthly AS (
     GROUP BY 1
 )
 SELECT
-    month,
-    ROUND(revenue::numeric, 2) AS revenue,
-    ROUND(AVG(revenue) OVER (ORDER BY month ROWS BETWEEN 2 PRECEDING AND CURRENT ROW)::numeric, 2) AS moving_avg_3mo
-FROM monthly
-ORDER BY month;
+    m.month,
+    ROUND(m.revenue::numeric, 2) AS revenue,
+    ROUND(AVG(m.revenue) OVER (ORDER BY m.month ROWS BETWEEN 2 PRECEDING AND CURRENT ROW)::numeric, 2) AS moving_avg_3mo,
+    (   (m.month = DATE_TRUNC('month', b.first_order)::date AND b.first_order > m.month)
+     OR (m.month = DATE_TRUNC('month', b.last_order)::date
+         AND b.last_order < ((m.month + INTERVAL '1 month')::date - 1))
+    ) AS is_partial_month
+FROM monthly m
+CROSS JOIN bounds b
+ORDER BY m.month;
 
 
 -- Q31. Cohort retention heatmap, first 6 month-offsets only (pivoted view of Q10)
-WITH cohort AS (
+-- NULL = that month is outside the observable data window; 0.0 = observable and nobody was active.
+WITH bounds AS (
+    SELECT DATE_TRUNC('month', MIN(order_date))::date AS first_month,
+           DATE_TRUNC('month', MAX(order_date))::date AS last_month
+    FROM orders
+),
+cohort AS (
     SELECT customer_id, DATE_TRUNC('month', signup_date)::date AS cohort_month
     FROM customers
 ),
@@ -127,19 +151,32 @@ orders_m AS (
     WHERE order_status <> 'Cancelled'
 ),
 cohort_size AS (
-    SELECT cohort_month, COUNT(*) AS cohort_customers FROM cohort GROUP BY cohort_month
+    SELECT cohort_month, COUNT(*) AS cohort_customers
+    FROM cohort
+    GROUP BY cohort_month
+),
+grid AS (  -- every (cohort, month) that is observable: from the later of signup / first data month to the last data month
+    SELECT cs.cohort_month, cs.cohort_customers, m.order_month::date AS order_month
+    FROM cohort_size cs
+    CROSS JOIN bounds b
+    CROSS JOIN LATERAL generate_series(GREATEST(cs.cohort_month, b.first_month)::timestamp,
+                                       b.last_month::timestamp, INTERVAL '1 month') AS m(order_month)
+),
+active AS (
+    SELECT c.cohort_month, o.order_month, COUNT(DISTINCT o.customer_id) AS active_customers
+    FROM cohort c
+    JOIN orders_m o ON o.customer_id = c.customer_id AND o.order_month >= c.cohort_month
+    GROUP BY c.cohort_month, o.order_month
 ),
 retention AS (
     SELECT
-        c.cohort_month,
-        cs.cohort_customers,
-        ((DATE_PART('year', o.order_month) - DATE_PART('year', c.cohort_month)) * 12
-            + (DATE_PART('month', o.order_month) - DATE_PART('month', c.cohort_month)))::int AS month_offset,
-        COUNT(DISTINCT o.customer_id) AS active_customers
-    FROM cohort c
-    JOIN orders_m o ON o.customer_id = c.customer_id AND o.order_month >= c.cohort_month
-    JOIN cohort_size cs ON cs.cohort_month = c.cohort_month
-    GROUP BY c.cohort_month, cs.cohort_customers, month_offset
+        g.cohort_month,
+        g.cohort_customers,
+        ((DATE_PART('year', g.order_month) - DATE_PART('year', g.cohort_month)) * 12
+            + (DATE_PART('month', g.order_month) - DATE_PART('month', g.cohort_month)))::int AS month_offset,
+        COALESCE(a.active_customers, 0) AS active_customers
+    FROM grid g
+    LEFT JOIN active a ON a.cohort_month = g.cohort_month AND a.order_month = g.order_month
 )
 SELECT
     cohort_month, cohort_customers,

@@ -151,7 +151,7 @@ flowchart LR
    and writes both the actuals and the forecast to
    `monthly_revenue_forecast`. Also saves a chart to `reports/figures/`.
 7. **`export_powerbi_star_schema.py`** — Re-shapes the same Postgres data
-   into a proper star schema (4 dimension tables + 3 fact tables) and
+   into a proper star schema (4 dimension tables + 4 fact tables, incl. `FactReturns`) and
    writes it as CSVs Power BI can import directly.
 8. **`generate_insights.py`** — Runs real queries against the finished
    database and writes `reports/business_insights.md` — a Finding +
@@ -176,6 +176,25 @@ twice, each in an isolated copy of `src/` + `sql/` against a fresh
 
 Results go to `reports/validation_report.md` and `validation_results.json`.
 Current numbers are in the [README](../README.md#validate-the-pipeline).
+
+**Outside the pipeline — `validate_metrics.py`.** `run_sql_files.py` only proves the 31 queries
+*run*. This script checks they are *right*, against throw-away Postgres containers:
+
+1. **Hand-calculated fixture** (`src/metrics_fixture.py`) — 13 orders / 6 customers / 4 campaigns /
+   13 sessions with every expected number worked out by hand: cancelled orders, an order with two
+   returns and one with two payments, a customer with no orders, an order dated before signup,
+   month-boundary dates, zero denominators, a NULL channel. All 31 queries and every KPI function
+   are asserted against it, plus a *fan-out* test (extra return/payment rows must change no revenue
+   or rate).
+2. **Three-way reconciliation on the generated data** — each dashboard KPI
+   (`dashboard/kpis.py`) vs. a separately written SQL query vs. a plain-Python recomputation from
+   `data/cleaned/*.csv`, over several filter scenarios (all data, a date window, state × category,
+   first day, last day).
+3. **Invariants for every query**, SQL ↔ `src/rfm.py` / `src/churn.py` / dashboard cross-checks, a
+   pandas replication of the Power BI DAX, and a headless render of every Streamlit page.
+
+Metric definitions shared by the dashboard, SQL and DAX live in
+[`metrics_definitions.md`](metrics_definitions.md).
 
 ---
 
@@ -358,7 +377,7 @@ flowchart TB
         P3["3_Marketing_Funnel.py"]
     end
 
-    subgraph SHARED["dashboard/data_loader.py (shared module)"]
+    subgraph SHARED["dashboard/data_loader.py (shared module) → queries.py + kpis.py"]
         L1["load_fact_sales()"]
         L2["load_returns()"]
         L3["load_sessions()"]
@@ -385,6 +404,10 @@ flowchart TB
   segment, membership tier, channel, device) behave identically on every
   page — a filter chosen on one page's sidebar re-applies when you
   navigate to another.
+- **KPI logic is in `kpis.py`, not in the pages.** Each KPI is a pure function over DataFrames
+  (no Streamlit), so `validate_metrics.py` imports and tests exactly what the pages run.
+  `queries.py` holds the SQL loaders and filters for the same reason; `data_loader.py` only adds
+  caching and the sidebar widgets. A ratio with a zero denominator is `None` and displays `n/a`.
 - **Cache, don't re-query.** `@st.cache_data(ttl=300)` means each loader
   pulls its *entire* table from Postgres once every 5 minutes and keeps it
   in memory. All filtering then happens in Pandas, in-browser-server
@@ -502,6 +525,8 @@ CommerceIQ/
 │   ├── generate_insights.py
 │   ├── run_sql_files.py  runs all 31 SQL queries as a smoke test
 │   ├── validate_pipeline.py  2 clean-DB runs + integrity + ground-truth scoring (needs Docker)
+│   ├── validate_metrics.py   SQL answers + dashboard KPIs vs hand-calculated fixture & independent recomputation (needs Docker)
+│   ├── metrics_fixture.py    the hand-calculated fixture and expected values
 │   └── run_all.py        orchestrates every step above, in order
 ├── sql/                 31 analysis queries, split into 5 domain files
 │   ├── 00_schema.sql
@@ -513,7 +538,9 @@ CommerceIQ/
 ├── notebooks/            EDA, RFM, product profitability, marketing/funnel, forecasting
 ├── dashboard/
 │   ├── Home.py            Executive page (entry point)
-│   ├── data_loader.py     shared cached queries + filter logic
+│   ├── data_loader.py     cached wrappers + sidebar widgets
+│   ├── queries.py         plain SQL loaders + filters (importable without Streamlit)
+│   ├── kpis.py            KPI definitions as pure functions (unit-tested by validate_metrics.py)
 │   └── pages/
 │       ├── 1_Customer_Analytics.py
 │       ├── 2_Product_Analytics.py
@@ -525,6 +552,7 @@ CommerceIQ/
 │   ├── decisions_log.md   raw, chronological, auto-appended decision + cleaning log
 │   ├── business_insights.md  auto-generated findings (real numbers, not hand-written)
 │   ├── validation_report.md  auto-generated pipeline validation result
+│   ├── metrics_validation_report.md  auto-generated SQL / KPI validation result
 │   └── figures/            saved charts (e.g. the forecast plot)
 ├── .streamlit/
 │   └── secrets.toml.example  template for Streamlit Cloud secrets
@@ -541,7 +569,7 @@ CommerceIQ/
 | **Reproducibility** | Every random generator is seeded (`SEED = 42`). Re-running `generate_data.py` produces byte-identical output every time — and `validate_pipeline.py` measures it: two full runs from an empty database give identical row counts, row-level checksums, column aggregates and output files, and the regenerated raw CSVs match the committed ones byte for byte. |
 | **Auditability** | `clean_data.py` never silently fixes anything — every transformation is counted and logged with before/after row counts, appended to `reports/decisions_log.md`. The validator checks that the report is honest: raw − removed = cleaned for every table, and the counts match what was actually injected (418 of 418). |
 | **Idempotency** | `load_to_db.py` drops and recreates all tables from scratch (`00_schema.sql` starts with `DROP TABLE IF EXISTS ... CASCADE`); `rfm.py` / `churn.py` / `forecasting.py` each `DELETE FROM` their table before writing. Re-running the pipeline never duplicates data in the database. (The cleaning report appended to `decisions_log.md` does grow by one section per run — that file is a log, not a result.) |
-| **Verifiability** | `load_to_db.py` asserts CSV row counts equal DB row counts after loading. `run_sql_files.py` executes all 31 queries as a smoke test. `validate_pipeline.py` scores the cleaning against a recorded ground truth (see §4). |
+| **Verifiability** | `load_to_db.py` asserts CSV row counts equal DB row counts after loading. `run_sql_files.py` executes all 31 queries as a smoke test. `validate_pipeline.py` scores the cleaning against a recorded ground truth (see §4). `validate_metrics.py` checks that the queries' *answers* are right, not just that they run — hand-calculated fixture, independent SQL/Python recomputation, 12 discrepancies found and fixed. |
 | **Separation of concerns** | Each pipeline stage is a standalone script that only reads/writes well-defined inputs/outputs — cleaning doesn't know about the dashboard, the dashboard doesn't know about the generator. |
 | **Environment portability** | `src/db.py` merges `st.secrets` over `os.environ`, so the same code runs locally (Docker + `.env`) and in the cloud (Streamlit secrets + hosted Postgres) with zero code changes. |
 | **Honesty about limitations** | Marketing attribution is explicitly labeled as a proxy model everywhere it appears (code comments, DAX guide, insights report) rather than presented as more precise than it is. |

@@ -9,6 +9,7 @@ from data_loader import (  # noqa: E402
     load_fact_sales, load_sessions, load_customers,
     render_sidebar_filters, apply_sales_filters,
 )
+from kpis import customer_kpis, na  # noqa: E402
 
 st.set_page_config(page_title="CommerceIQ — Customer Analytics", layout="wide")
 st.title("Customer Analytics")
@@ -29,17 +30,15 @@ filtered_customer_ids = set(sales_completed["customer_id"].unique())
 customers = customers_all[customers_all["customer_id"].isin(filtered_customer_ids)]
 
 # --- KPI tiles ---------------------------------------------------------
-total_customers = len(customers)
-order_counts = sales_completed.groupby("customer_id")["order_id"].nunique()
-repeat_customers = (order_counts > 1).sum()
-repeat_rate = repeat_customers / total_customers * 100 if total_customers else 0
-clv = sales_completed.groupby("customer_id")["revenue"].sum().mean()
+k = customer_kpis(sales_completed, customers_all)
+total_customers, repeat_customers = k["customers"], k["repeat_customers"]
+repeat_rate, clv = k["repeat_rate"], k["clv"]
 
 c1, c2, c3, c4 = st.columns(4)
 c1.metric("Customers (in view)", f"{total_customers:,}")
 c2.metric("Repeat Customers", f"{repeat_customers:,}")
 c3.metric("Repeat Purchase Rate", f"{repeat_rate:.1f}%")
-c4.metric("Avg. Customer Lifetime Value", f"₹{clv:,.0f}")
+c4.metric("Avg. Customer Lifetime Value", na(clv, "₹{:,.0f}"))
 
 st.divider()
 

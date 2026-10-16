@@ -9,6 +9,7 @@ from data_loader import (  # noqa: E402
     load_fact_sales, load_returns, load_sessions,
     render_sidebar_filters, apply_sales_filters,
 )
+from kpis import product_stats as compute_product_stats, product_kpis, na  # noqa: E402
 
 st.set_page_config(page_title="CommerceIQ — Product Analytics", layout="wide")
 st.title("Product Analytics")
@@ -25,27 +26,15 @@ if sales_completed.empty:
     st.warning("No orders match the current filters.")
     st.stop()
 
-product_stats = sales_completed.groupby(
-    ["product_id", "product_name", "category"], as_index=False
-).agg(units_sold=("quantity", "sum"), revenue=("revenue", "sum"), profit=("profit", "sum"))
-product_stats["margin_pct"] = (product_stats["profit"] / product_stats["revenue"] * 100).round(1)
-
-order_counts = sales_completed.groupby("product_id")["order_id"].nunique()
-return_counts = (
-    returns_all[returns_all["order_id"].isin(sales_completed["order_id"])]
-    .groupby("product_id")["return_id"].count()
-)
-product_stats["return_rate_pct"] = (
-    product_stats["product_id"].map(return_counts).fillna(0)
-    / product_stats["product_id"].map(order_counts) * 100
-).round(1)
+product_stats = compute_product_stats(sales_completed, returns_all)
+pk = product_kpis(product_stats)
 
 # --- KPI tiles -----------------------------------------------------------
 c1, c2, c3, c4 = st.columns(4)
-c1.metric("Total Revenue", f"₹{product_stats['revenue'].sum()/1e5:,.1f}L")
-c2.metric("Total Profit", f"₹{product_stats['profit'].sum()/1e5:,.1f}L")
-c3.metric("Blended Margin", f"{product_stats['profit'].sum() / product_stats['revenue'].sum() * 100:.1f}%")
-c4.metric("Units Sold", f"{product_stats['units_sold'].sum():,}")
+c1.metric("Total Revenue", f"₹{pk['revenue']/1e5:,.1f}L")
+c2.metric("Total Profit", f"₹{pk['profit']/1e5:,.1f}L")
+c3.metric("Blended Margin", na(pk['blended_margin'], "{:.1f}%"))
+c4.metric("Units Sold", f"{pk['units_sold']:,}")
 
 st.divider()
 
@@ -72,7 +61,7 @@ with col1:
 
 with col2:
     st.subheader("Highest Return-Rate Products (min. 5 orders)")
-    eligible = product_stats[product_stats["product_id"].map(order_counts).fillna(0) >= 5]
+    eligible = product_stats[product_stats["orders"] >= 5]
     st.dataframe(
         eligible.sort_values("return_rate_pct", ascending=False)
         [["product_name", "category", "return_rate_pct"]].head(10),

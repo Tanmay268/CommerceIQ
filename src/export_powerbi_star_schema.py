@@ -110,6 +110,12 @@ def build_fact_sessions(engine) -> pd.DataFrame:
     return pd.read_sql("SELECT * FROM website_sessions ORDER BY session_id", engine)
 
 
+def build_fact_returns(engine) -> pd.DataFrame:
+    return pd.read_sql(
+        "SELECT return_id, order_id, return_date, return_reason, refund_amount FROM returns ORDER BY return_id", engine
+    )
+
+
 def build_fact_marketing(engine) -> pd.DataFrame:
     df = pd.read_sql("SELECT * FROM marketing_campaigns ORDER BY campaign_id", engine)
     df["ctr_pct"] = (df["clicks"] / df["impressions"] * 100).round(2)
@@ -129,6 +135,7 @@ def main():
         "FactSales.csv": build_fact_sales(engine),
         "FactSessions.csv": build_fact_sessions(engine),
         "FactMarketing.csv": build_fact_marketing(engine),
+        "FactReturns.csv": build_fact_returns(engine),
     }
 
     for filename, df in exports.items():

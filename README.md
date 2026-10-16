@@ -14,7 +14,7 @@ read that first for the *why*. This README is the *how to run it*.
 
 - **Data**: synthetic, seeded generator (Python/Faker/NumPy) — 7 tables, ~2,000 customers / ~5,000 orders / ~150 products / ~15,000 sessions, 1 year of history
 - **Cleaning**: Pandas — see the auto-generated report in `reports/decisions_log.md`
-- **Validation**: `src/validate_pipeline.py` — two clean-database runs, integrity assertions, and every injected issue scored against a recorded ground truth ([`reports/validation_report.md`](reports/validation_report.md))
+- **Validation**: `src/validate_pipeline.py` — two clean-database runs, integrity assertions, and every injected issue scored against a recorded ground truth ([`reports/validation_report.md`](reports/validation_report.md)); `src/validate_metrics.py` — all 31 queries and every dashboard KPI checked against hand-calculated values and independent recomputation ([`reports/metrics_validation_report.md`](reports/metrics_validation_report.md))
 - **Database**: PostgreSQL 16, via Docker
 - **Analytics**: 31 SQL queries (joins, CTEs, window functions) + Python (EDA, RFM segmentation, rule-based churn risk, product profitability, forecasting)
 - **Dashboard**: Streamlit + Plotly (working, tested) — plus a Power BI star-schema export + full DAX guide as a bonus deliverable
@@ -76,7 +76,8 @@ cd src
 
 Executes all 31 queries in `sql/*.sql` against the live database and
 reports row/column counts per query — a quick way to confirm the schema
-and data are in a good state.
+and data are in a good state. **This is a smoke test: a query can run and
+still return the wrong answer.** See *Validate the SQL and business metrics* below.
 
 ## Validate the pipeline
 
@@ -116,6 +117,42 @@ Two things to know before quoting these numbers:
 Open warnings: 11 payments and 7 returns are dated after the dataset's "today"
 (the generator adds a 0–1 / 2–14 day lag without capping it). They are left in
 place; see the report.
+
+## Validate the SQL and business metrics
+
+```powershell
+venv\Scripts\python.exe src\validate_metrics.py
+```
+
+`run_sql_files.py` above only proves the queries *execute*. This checks that
+their **answers are right** — against throw-away Postgres containers, so
+nothing real is touched. Writes
+[`reports/metrics_validation_report.md`](reports/metrics_validation_report.md);
+exits non-zero on any failure. Latest result:
+
+| Evidence | Result |
+|---|---|
+| SQL queries whose output matches a **hand-calculated** expected result (13-order fixture, arithmetic in `src/metrics_fixture.py`) | 31 of 31 |
+| …also checked by invariants on the generated dataset (totals tie out, rankings consistent, Q31 = pivot of Q10, …) | 31 of 31 |
+| Real-data KPI reconciliations: dashboard function = separately written SQL = plain-Python recomputation from the CSVs | 88 (sales KPIs × 5 filter scenarios, marketing KPIs × 4) |
+| Edge cases | cancelled orders · refunds · several returns / payments per order (join fan-out) · customers with no orders · month-boundary and single-day date ranges · zero spend / conversions / revenue · NULL channel |
+| Streamlit pages rendered headless against the real data | 4 of 4 (Executive tile text equals the independent values) |
+| **Discrepancies found / fixed** | **12 / 12** — 41 of 217 checks failed on the first run |
+
+What it found (details and measured impact in the report):
+
+- **Return rate counted return *rows*, not returned *orders*** — wrong as soon as an order has a
+  partial refund (27.3% vs 18.2% on the fixture). Latent on the generated data, which has at most one return per order.
+- **Q29's "At Risk" list contradicted `src/churn.py`** — 298 customers vs 211, because it included "Lost" customers.
+- **Power BI DAX disagreed with the dashboard** — revenue ₹76.21M vs ₹71.43M (cancelled orders included),
+  plus CLV, repeat rate and return rate. Definitions are now written down in
+  [`docs/metrics_definitions.md`](docs/metrics_definitions.md); the DAX was rewritten to match.
+- Cohort retention dropped zero-activity cells, the funnel wasn't nested, undefined ratios showed as `0`
+  instead of `n/a`, NULL-channel sessions were mis-bucketed, and partial first/last months weren't flagged.
+
+Known and **not** changed: 30.1% of orders are dated before their customer's signup date (a generator
+inconsistency); revenue is gross of returns (₹4.70M, 6.6%, was refunded — a Net Revenue tile now shows it);
+the Power BI measures are verified by a pandas replication of the DAX, not run in Power BI.
 
 ## Run the notebooks
 
@@ -171,7 +208,7 @@ needs a *hosted* database — there's no Docker on Community Cloud.
 
 Power BI Desktop wasn't available in the build environment and `.pbix` is
 a closed binary format with no CLI, so this repo ships the next best thing:
-a ready-to-import star schema (`powerbi/star_schema_export/*.csv`) and a
+a ready-to-import star schema (`powerbi/star_schema_export/*.csv`, 8 files incl. `FactReturns`) and a
 complete build guide with every DAX measure and a page-by-page walkthrough
 (`powerbi/dax_measures.md`). Follow that guide in Power BI Desktop to
 assemble the same 4 pages as the Streamlit dashboard.
@@ -184,12 +221,13 @@ CommerceIQ/
 ├── src/                       pipeline scripts (generation → cleaning → load → analytics) + validate_pipeline.py
 ├── sql/                       31 analysis queries across 5 domain files
 ├── notebooks/                 EDA, RFM, product profitability, marketing/funnel, forecasting
-├── dashboard/                 Streamlit + Plotly app (4 pages)
+├── dashboard/                 Streamlit + Plotly app (4 pages); kpis.py = KPI definitions as pure, tested functions
 ├── powerbi/                   star schema export + DAX measure library/build guide
 ├── reports/
 │   ├── decisions_log.md       every architectural decision + reasoning + trade-offs
 │   ├── business_insights.md   findings/recommendations generated from real query results
 │   ├── validation_report.md   auto-generated pipeline validation result (src/validate_pipeline.py)
+│   ├── metrics_validation_report.md  auto-generated SQL / KPI validation result (src/validate_metrics.py)
 │   └── figures/                saved charts (e.g. the forecast plot)
 ├── docker-compose.yml          Postgres service
 └── requirements.txt

@@ -62,16 +62,21 @@ FROM product_revenue
 ORDER BY category, rank_in_category;
 
 
--- Q17. Return rate by product (top 10 highest, min 5 orders to be meaningful)
+-- Q17. Return rate by product (top 10 highest, min 5 completed orders to be meaningful)
+-- Rate = DISTINCT returned orders / non-cancelled orders. An order with several return rows
+-- (partial refunds) counts once, and cancelled orders do not dilute the denominator -
+-- the same definition the dashboard uses.
 WITH product_orders AS (
     SELECT product_id, COUNT(*) AS n_orders
     FROM orders
+    WHERE order_status <> 'Cancelled'
     GROUP BY product_id
 ),
 product_returns AS (
-    SELECT o.product_id, COUNT(*) AS n_returns
+    SELECT o.product_id, COUNT(DISTINCT r.order_id) AS n_returns
     FROM returns r
     JOIN orders o ON o.order_id = r.order_id
+    WHERE o.order_status <> 'Cancelled'
     GROUP BY o.product_id
 )
 SELECT
@@ -88,6 +93,8 @@ LIMIT 10;
 
 
 -- Q18. Products with declining month-over-month revenue (window function: LAG)
+-- Only compares a month with the IMMEDIATELY PRECEDING calendar month. LAG() alone pairs a month with the
+-- product's previous *active* month, so a gap (no sales in between) was reported as a "decline".
 WITH product_month AS (
     SELECT
         p.product_id, p.product_name,
@@ -101,7 +108,8 @@ WITH product_month AS (
 with_trend AS (
     SELECT
         product_id, product_name, month, revenue,
-        LAG(revenue) OVER (PARTITION BY product_id ORDER BY month) AS prev_month_revenue
+        LAG(revenue) OVER (PARTITION BY product_id ORDER BY month) AS prev_month_revenue,
+        LAG(month) OVER (PARTITION BY product_id ORDER BY month) AS prev_month
     FROM product_month
 )
 SELECT
@@ -110,7 +118,9 @@ SELECT
     ROUND(prev_month_revenue::numeric, 2) AS prev_month_revenue,
     ROUND(((revenue - prev_month_revenue) / NULLIF(prev_month_revenue, 0) * 100)::numeric, 2) AS mom_change_pct
 FROM with_trend
-WHERE prev_month_revenue IS NOT NULL AND revenue < prev_month_revenue
+WHERE prev_month_revenue IS NOT NULL
+  AND prev_month = (month - INTERVAL '1 month')::date
+  AND revenue < prev_month_revenue
 ORDER BY mom_change_pct ASC
 LIMIT 15;
 

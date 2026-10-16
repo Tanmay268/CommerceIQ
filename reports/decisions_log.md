@@ -543,3 +543,38 @@ Cleaning CommerceIQ raw data...
 - Cleaned row count: 15000
 
 All cleaned tables written to data/cleaned/.
+
+---
+
+## 2026-10-16 — SQL and business-metric validation
+
+Added `src/validate_metrics.py` (needs Docker; writes [`reports/metrics_validation_report.md`](metrics_validation_report.md)). `src/run_sql_files.py` only proves the 31 queries *execute* — this checks the answers.
+
+### Method
+- **Hand-calculated fixture** (`src/metrics_fixture.py`): 13 orders / 6 customers / 4 products / 4 campaigns / 13 sessions with every expected number worked out by hand (arithmetic in the comments). Built to contain cancelled orders, an order with two return rows and one with two payments (join fan-out), a customer with no orders, an order dated before signup, month-boundary dates, zero spend / impressions / conversions / revenue, and a NULL channel. All 31 queries and every KPI function are asserted against it, plus a metamorphic test: adding extra return / payment rows to already-returned orders must not change any query result or revenue / rate KPI.
+- **Three-way reconciliation on the generated data:** each dashboard KPI (`dashboard/kpis.py`) vs a separately written SQL query vs a plain-Python recomputation from `data/cleaned/*.csv`, over 5 sales and 4 marketing filter scenarios.
+- **Invariants for every query**, cross-checks against `src/rfm.py` / `src/churn.py`, a pandas replication of the Power BI DAX, and a headless render of all four Streamlit pages.
+- To make the dashboard testable its KPI formulas moved into `dashboard/kpis.py`; SQL loaders and filters into `dashboard/queries.py`.
+
+### Result
+First run: **41 of 217 checks failed** (4 were errors in the harness, corrected; 37 traced to 12 real discrepancies). After the fixes: **218 of 218 pass**; 88 real-data KPI reconciliations agree three ways; all 31 queries match their hand-calculated result and their invariants.
+
+### Discrepancies found and fixed (12)
+1. Return rate counted return rows, not returned orders (dashboard, Q17, DAX). Latent on the data (≤ 1 return per order).
+2. Q17 used all orders (incl. cancelled) as denominator, unlike the dashboard.
+3. Q29 "At Risk" = 298 customers vs 211 in `customer_risk` — it included customers `churn.py` classes as Lost.
+4. Funnel not nested: Product View 14,740 vs 14,770 (30 cart sessions with one page view).
+5. Q26 pure-SQL RFM: frequency score agreed with `src/rfm.py` for only 63% of customers (non-deterministic ties); now 100%.
+6. Q10 / Q31 omitted zero-activity cohort cells (latent on the data).
+7. Q18 compared across gaps in sales (latent in the top 15).
+8. NULL channel counted as Paid in Q24 and dropped from the dashboard channel table (latent: no NULL channels).
+9. CAC / ROAS / CTR / margin / CLV shown as 0, NaN or inf when undefined; SQL gave NULL. Now `n/a`.
+10. Partial first / last months (last month −22.9% MoM) unflagged; `is_partial_month` added to Q2 / Q30 and a chart caption.
+11. "Revenue" is gross of returns: ₹4.70M (6.58%) of ₹71.43M was refunded. Added Returned Orders, Refunds and Net Revenue tiles.
+12. Power BI DAX disagreed with the dashboard (revenue ₹76.21M vs ₹71.43M, orders 4,987 vs 4,678, CLV 38,106 vs 39,686, repeat rate 70.15% vs 74.11%, return rate 5.96% vs 6.35%). Rewritten; `FactReturns` added to the star-schema export; the export queries now have `ORDER BY`.
+
+### Known and left as-is
+- **30.1% of orders (1,503 of 4,987) are dated before their customer's `signup_date`** — the generator draws them independently. Cohort retention ignores pre-signup-month activity.
+- Revenue includes Pending (8.0%) and Shipped (10.4%) orders; profit excludes shipping, refunds and fees; campaigns overlapping a date filter are counted in full; device `Unknown` is shown as a segment in Q25.
+- Power BI measures verified only by replicating the DAX in pandas.
+- Metric definitions are now in [`docs/metrics_definitions.md`](../docs/metrics_definitions.md).

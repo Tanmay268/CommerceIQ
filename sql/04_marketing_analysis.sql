@@ -67,9 +67,11 @@ ORDER BY session_conversion_rate_pct DESC;
 
 
 -- Q24. Email vs. paid channels: efficiency comparison
+-- Sessions with no channel are 'Unattributed', not silently counted as 'Paid'.
 SELECT
     CASE WHEN channel = 'Email' THEN 'Email'
          WHEN channel = 'Organic' THEN 'Organic'
+         WHEN channel IS NULL THEN 'Unattributed'
          ELSE 'Paid' END AS channel_group,
     COUNT(*) AS sessions,
     SUM(CASE WHEN purchased THEN 1 ELSE 0 END) AS purchases,

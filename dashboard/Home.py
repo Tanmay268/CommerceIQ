@@ -5,6 +5,7 @@ from data_loader import (
     load_fact_sales, load_returns, load_sessions,
     render_sidebar_filters, apply_sales_filters,
 )
+from kpis import executive_kpis, na
 
 st.set_page_config(page_title="CommerceIQ — Executive Dashboard", layout="wide")
 
@@ -24,13 +25,9 @@ if sales_completed.empty:
     st.stop()
 
 # --- KPI tiles -------------------------------------------------------------
-revenue = sales_completed["revenue"].sum()
-profit = sales_completed["profit"].sum()
-orders = sales_completed["order_id"].nunique()
-customers = sales_completed["customer_id"].nunique()
-aov = revenue / orders if orders else 0
-returned_orders = returns_all[returns_all["order_id"].isin(sales_completed["order_id"])].shape[0]
-return_rate = returned_orders / orders * 100 if orders else 0
+k = executive_kpis(sales_completed, returns_all)
+revenue, profit, orders = k["revenue"], k["profit"], k["orders"]
+customers, aov, return_rate = k["customers"], k["aov"], k["return_rate"]
 
 c1, c2, c3, c4, c5, c6 = st.columns(6)
 c1.metric("Revenue", f"₹{revenue/1e5:,.1f}L")
@@ -39,6 +36,16 @@ c3.metric("Customers", f"{customers:,}")
 c4.metric("AOV", f"₹{aov:,.0f}")
 c5.metric("Profit", f"₹{profit/1e5:,.1f}L")
 c6.metric("Return Rate", f"{return_rate:.1f}%")
+
+d1, d2, d3 = st.columns(3)
+d1.metric("Returned Orders", f"{k['returned_orders']:,}")
+d2.metric("Refunds", f"₹{k['refunds']/1e5:,.1f}L")
+d3.metric("Net Revenue (after refunds)", f"₹{k['net_revenue']/1e5:,.1f}L")
+st.caption(
+    "Revenue, Profit and AOV are gross of returns (cancelled orders excluded). Return Rate = distinct returned "
+    "orders ÷ orders. Net Revenue = Revenue − refunds on the orders in view. "
+    "Definitions: docs/metrics_definitions.md."
+)
 
 st.divider()
 
@@ -51,6 +58,8 @@ with col1:
     )
     fig = px.line(monthly, x="month", y="revenue", markers=True, title="Revenue Trend")
     st.plotly_chart(fig, use_container_width=True)
+    st.caption("The first and last months of the dataset are partial (data starts/ends mid-month), "
+               "so their lower revenue is not a real dip.")
 
 with col2:
     by_category = sales_completed.groupby("category", as_index=False)["revenue"].sum().sort_values("revenue", ascending=False)

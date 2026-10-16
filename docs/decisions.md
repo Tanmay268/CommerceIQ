@@ -298,6 +298,43 @@ production system.
 
 ---
 
+### 3.5 Validate query *answers*, not just that queries run
+**Decision:** `src/validate_metrics.py` checks all 31 SQL queries and every dashboard KPI against
+(1) a small fixture whose expected values were worked out by hand, (2) a separately written SQL
+query and a plain-Python recomputation from the CSVs, and (3) per-query invariants on the full
+dataset. `run_sql_files.py` stays as a smoke test and says so.
+
+**Why:** a query that executes proves nothing about whether its numbers are right. The things that
+break analytics silently — a join that multiplies an order's amount when it has two returns,
+cancelled orders in a total, a denominator of zero, a month with no data — only show up if the
+test data contains them, so the fixture is built to contain each one. Expected values are literals
+with the arithmetic in the comments; nothing is derived from the code under test.
+
+**What it found** (12 discrepancies, all fixed; the first run failed 41 of 217 checks):
+- Return rate counted return *rows*, not returned *orders* (latent: the dataset has ≤ 1 return per
+  order) — 27.3% vs 18.2% on the fixture, and moved to 45.5% when two extra return rows were added.
+- Q29 "At Risk" listed 298 customers; `src/churn.py` says 211 — it included customers it calls "Lost".
+- Power BI DAX included cancelled orders and customers who never ordered: revenue ₹76.21M vs the
+  dashboard's ₹71.43M, CLV 38,106 vs 39,686, repeat rate 70.2% vs 74.1%.
+- Q17's return rate used a different denominator from the dashboard's; the funnel wasn't nested
+  (30 cart sessions missing from "Product View"); Q26's pure-SQL RFM agreed with `src/rfm.py` on only
+  63% of frequency scores; cohort retention omitted zero cells; Q18 called a sales gap a decline;
+  NULL-channel sessions were counted as Paid; CAC / ROAS / CTR showed 0 instead of undefined; the
+  partial first/last months weren't flagged.
+- "Revenue" was gross of returns with no net figure: ₹4.70M (6.6%) of reported revenue was refunded.
+
+**Alternatives considered:** asserting only row counts or non-empty results (what a smoke test
+does); comparing the dashboard to the same SQL it was written from (circular); mocking the database
+(wouldn't test real window-function or `DATE_TRUNC` behaviour).
+
+**Trade-off accepted:** the fixture proves the queries are right *on the cases it contains*; an edge
+case nobody thought of is invisible to it (the fan-out and zero-denominator cases were added
+because the first design missed them). Power BI measures are checked by replicating the DAX in
+pandas, not by running them in Power BI. 30.1% of orders being dated before their customer's signup
+(a generator inconsistency) is documented, not fixed.
+
+---
+
 ## 4. Dashboard & delivery decisions
 
 ### 4.1 Build a real, working Streamlit dashboard *and* a Power BI export
@@ -339,6 +376,20 @@ at real production volume, filtering should be pushed down into SQL
 `WHERE` clauses instead of pulled into memory. This is a deliberate,
 scale-appropriate choice, not an oversight (see `decisions.md §6.2` below
 for how this would change).
+
+---
+
+### 4.3 KPI logic in pure functions (`kpis.py`), definitions written down
+**Decision:** KPI formulas moved out of the Streamlit pages into `dashboard/kpis.py` (pure functions over
+DataFrames) with SQL access in `dashboard/queries.py`; every definition is recorded in
+`docs/metrics_definitions.md`.
+
+**Why:** KPI code that runs at import time inside a Streamlit page can't be unit-tested, so the logic the
+dashboard actually executes was never the logic being checked. It also let the same metric drift apart
+between the dashboard, the SQL and the DAX (it did — see 3.5).
+
+**Trade-off accepted:** a little more indirection. Undefined ratios are now `None` / "n/a" rather than 0,
+which means every tile formats through a helper.
 
 ---
 

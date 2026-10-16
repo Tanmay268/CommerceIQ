@@ -16,7 +16,13 @@ ORDER BY 1;
 
 
 -- Q2. Month-over-month revenue growth % (window function: LAG)
-WITH monthly AS (
+-- is_partial_month = TRUE for the first / last month of the data when the data does not cover the
+-- whole month (e.g. the dataset starts on the 21st): its revenue, and the MoM % into or out of it,
+-- are not comparable with full months. (src/forecasting.py drops these two months for the same reason.)
+WITH bounds AS (
+    SELECT MIN(order_date) AS first_order, MAX(order_date) AS last_order FROM orders
+),
+monthly AS (
     SELECT
         DATE_TRUNC('month', o.order_date)::date AS month,
         SUM(o.quantity * p.selling_price * (1 - o.discount)) AS revenue
@@ -26,15 +32,20 @@ WITH monthly AS (
     GROUP BY 1
 )
 SELECT
-    month,
-    ROUND(revenue::numeric, 2) AS revenue,
-    ROUND(LAG(revenue) OVER (ORDER BY month)::numeric, 2) AS prev_month_revenue,
+    m.month,
+    ROUND(m.revenue::numeric, 2) AS revenue,
+    ROUND(LAG(m.revenue) OVER (ORDER BY m.month)::numeric, 2) AS prev_month_revenue,
     ROUND((
-        (revenue - LAG(revenue) OVER (ORDER BY month))
-        / NULLIF(LAG(revenue) OVER (ORDER BY month), 0) * 100
-    )::numeric, 2) AS mom_growth_pct
-FROM monthly
-ORDER BY month;
+        (m.revenue - LAG(m.revenue) OVER (ORDER BY m.month))
+        / NULLIF(LAG(m.revenue) OVER (ORDER BY m.month), 0) * 100
+    )::numeric, 2) AS mom_growth_pct,
+    (   (m.month = DATE_TRUNC('month', b.first_order)::date AND b.first_order > m.month)
+     OR (m.month = DATE_TRUNC('month', b.last_order)::date
+         AND b.last_order < ((m.month + INTERVAL '1 month')::date - 1))
+    ) AS is_partial_month
+FROM monthly m
+CROSS JOIN bounds b
+ORDER BY m.month;
 
 
 -- Q3. Cumulative (running total) revenue across the year (window function: SUM() OVER)

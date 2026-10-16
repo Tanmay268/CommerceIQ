@@ -2,6 +2,10 @@
 Verification utility: executes every statement in sql/*.sql against the
 live database and prints row counts (+ a small preview) for each query.
 Used to confirm every analysis query in the repo actually runs cleanly.
+
+THIS IS A SMOKE TEST ONLY: a query can execute and still return the wrong answer.
+Correctness of the results is checked by src/validate_metrics.py (hand-calculated
+fixture, independent SQL / Python recomputation, per-query invariants).
 """
 
 import sys
