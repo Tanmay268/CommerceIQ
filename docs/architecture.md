@@ -124,12 +124,16 @@ flowchart LR
    products, orders, payments, returns, marketing_campaigns,
    website_sessions. Deliberately injects messy data (duplicates, bad
    dates, missing values, orphan foreign keys) so the next step has real
-   problems to solve.
+   problems to solve. It also writes `data/ground_truth/`: the same tables
+   *before* corruption plus a manifest of every cell it changed, which only
+   the validator reads.
 2. **`clean_data.py`** — Reads the raw CSVs, fixes every issue (drops
    duplicates, fixes negative numbers, normalizes text casing, fills
-   missing values sensibly, drops unrecoverable rows), writes
+   missing values sensibly, drops unrecoverable rows, removes the
+   duplicate payment that each duplicated order leaves behind), writes
    `data/cleaned/*.csv`, and **appends a full report** of exactly what it
-   fixed to `reports/decisions_log.md` — nothing is a silent fix.
+   fixed — with a count for every fix — to `reports/decisions_log.md`.
+   Nothing is a silent fix.
 3. **`load_to_db.py`** — Applies `sql/00_schema.sql` (creates 10 tables),
    then bulk-loads the cleaned CSVs into Postgres in foreign-key-safe
    order (parents before children), then **verifies** row counts match
@@ -153,6 +157,25 @@ flowchart LR
    database and writes `reports/business_insights.md` — a Finding +
    Recommendation for each of 4 business questions. Every number in that
    file comes from a live query, not from typing.
+
+**Outside the pipeline — `validate_pipeline.py`** (not part of `run_all.py`
+because it needs Docker to start throwaway databases). It runs `run_all.py`
+twice, each in an isolated copy of `src/` + `sql/` against a fresh
+`postgres:16` container, and then:
+
+1. compares the two runs (row counts, per-table row checksums, per-column
+   aggregates, SHA-256 of 31 output files);
+2. asserts primary-key uniqueness, foreign-key integrity, valid dates, and
+   allowed quantity / price / discount / age ranges on the loaded database;
+3. scores each injected issue against `data/ground_truth/` — injected vs.
+   detected (parsed from the cleaning report) vs. recovered / neutralised /
+   dropped / unresolved (measured from the output data);
+4. proves nothing legitimate was lost or rewritten: every ground-truth
+   record missing from the output must be explained by a logged drop, and
+   every cell outside the injected ones must equal the ground truth.
+
+Results go to `reports/validation_report.md` and `validation_results.json`.
+Current numbers are in the [README](../README.md#validate-the-pipeline).
 
 ---
 
@@ -465,6 +488,7 @@ environments — only where the connection string comes from changes.
 CommerceIQ/
 ├── data/
 │   ├── raw/            synthetic CSVs, messy on purpose (generator output)
+│   ├── ground_truth/   the same tables before corruption + injection manifest (validator input only)
 │   └── cleaned/         same tables, cleaned (cleaner output, what gets loaded to DB)
 ├── src/                 pipeline scripts, run in dependency order by run_all.py
 │   ├── generate_data.py
@@ -477,6 +501,7 @@ CommerceIQ/
 │   ├── export_powerbi_star_schema.py
 │   ├── generate_insights.py
 │   ├── run_sql_files.py  runs all 31 SQL queries as a smoke test
+│   ├── validate_pipeline.py  2 clean-DB runs + integrity + ground-truth scoring (needs Docker)
 │   └── run_all.py        orchestrates every step above, in order
 ├── sql/                 31 analysis queries, split into 5 domain files
 │   ├── 00_schema.sql
@@ -499,6 +524,7 @@ CommerceIQ/
 ├── reports/
 │   ├── decisions_log.md   raw, chronological, auto-appended decision + cleaning log
 │   ├── business_insights.md  auto-generated findings (real numbers, not hand-written)
+│   ├── validation_report.md  auto-generated pipeline validation result
 │   └── figures/            saved charts (e.g. the forecast plot)
 ├── .streamlit/
 │   └── secrets.toml.example  template for Streamlit Cloud secrets
@@ -512,10 +538,10 @@ CommerceIQ/
 
 | Characteristic | How it's achieved |
 |---|---|
-| **Reproducibility** | Every random generator is seeded (`SEED = 42`). Re-running `generate_data.py` produces byte-identical output every time. |
-| **Auditability** | `clean_data.py` never silently fixes anything — every transformation is counted and logged with before/after row counts, appended to `reports/decisions_log.md`. |
-| **Idempotency** | `load_to_db.py` drops and recreates all tables from scratch (`00_schema.sql` starts with `DROP TABLE IF EXISTS ... CASCADE`); `rfm.py` / `churn.py` / `forecasting.py` each `DELETE FROM` their table before writing. Re-running the pipeline never duplicates data. |
-| **Verifiability** | `load_to_db.py` asserts CSV row counts equal DB row counts after loading. `run_sql_files.py` executes all 31 queries as a smoke test. |
+| **Reproducibility** | Every random generator is seeded (`SEED = 42`). Re-running `generate_data.py` produces byte-identical output every time — and `validate_pipeline.py` measures it: two full runs from an empty database give identical row counts, row-level checksums, column aggregates and output files, and the regenerated raw CSVs match the committed ones byte for byte. |
+| **Auditability** | `clean_data.py` never silently fixes anything — every transformation is counted and logged with before/after row counts, appended to `reports/decisions_log.md`. The validator checks that the report is honest: raw − removed = cleaned for every table, and the counts match what was actually injected (418 of 418). |
+| **Idempotency** | `load_to_db.py` drops and recreates all tables from scratch (`00_schema.sql` starts with `DROP TABLE IF EXISTS ... CASCADE`); `rfm.py` / `churn.py` / `forecasting.py` each `DELETE FROM` their table before writing. Re-running the pipeline never duplicates data in the database. (The cleaning report appended to `decisions_log.md` does grow by one section per run — that file is a log, not a result.) |
+| **Verifiability** | `load_to_db.py` asserts CSV row counts equal DB row counts after loading. `run_sql_files.py` executes all 31 queries as a smoke test. `validate_pipeline.py` scores the cleaning against a recorded ground truth (see §4). |
 | **Separation of concerns** | Each pipeline stage is a standalone script that only reads/writes well-defined inputs/outputs — cleaning doesn't know about the dashboard, the dashboard doesn't know about the generator. |
 | **Environment portability** | `src/db.py` merges `st.secrets` over `os.environ`, so the same code runs locally (Docker + `.env`) and in the cloud (Streamlit secrets + hosted Postgres) with zero code changes. |
 | **Honesty about limitations** | Marketing attribution is explicitly labeled as a proxy model everywhere it appears (code comments, DAX guide, insights report) rather than presented as more precise than it is. |

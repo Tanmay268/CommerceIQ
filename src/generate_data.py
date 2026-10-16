@@ -15,6 +15,7 @@ Deterministic: everything is seeded (SEED = 42), so re-running this
 script reproduces the exact same dataset.
 """
 
+import json
 import random
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -32,6 +33,11 @@ rng = np.random.default_rng(SEED)
 
 OUT_DIR = Path(__file__).resolve().parent.parent / "data" / "raw"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
+# Pre-injection ("what the data should have looked like") snapshots + a manifest
+# of every injected issue. Consumed by src/validate_pipeline.py; the cleaning
+# pipeline itself never reads these.
+TRUTH_DIR = Path(__file__).resolve().parent.parent / "data" / "ground_truth"
+TRUTH_DIR.mkdir(parents=True, exist_ok=True)
 
 TODAY = date(2026, 8, 21)
 HISTORY_START = TODAY - timedelta(days=365)
@@ -109,6 +115,49 @@ MEMBERSHIP_TIERS = ["Regular", "Premium", "VIP"]
 MEMBERSHIP_WEIGHTS = [0.70, 0.24, 0.06]
 
 
+INJECTIONS: list[dict] = []   # one entry per injected issue (see record_* below)
+TRUTH: dict[str, pd.DataFrame] = {}
+
+
+def _jsonable(v):
+    if v is None:
+        return None
+    if isinstance(v, (float, np.floating)):
+        return None if np.isnan(v) else float(v)
+    if isinstance(v, np.integer):
+        return int(v)
+    return v if isinstance(v, (int, str, bool)) else str(v)
+
+
+def record_cell_injection(table, issue, key_col, df, idx, col, before, nominal, intentional=True, note=""):
+    """Log the cells in `col` that an injection step ACTUALLY changed.
+
+    `before` is a copy of df.loc[idx, col] taken before the injection. Only rows
+    whose value really changed are recorded: several injectors (state casing,
+    category casing) can pick a no-op variant, so the effective count can be
+    lower than the nominal count. Pure bookkeeping - draws no random numbers.
+    """
+    after = df.loc[idx, col]
+    changed = ~((before == after) | (before.isna() & after.isna()))
+    INJECTIONS.append({
+        "issue_id": issue, "table": table, "kind": "cell", "column": col, "key_col": key_col,
+        "nominal": nominal, "sampled": int(len(idx)), "effective": int(changed.sum()),
+        "intentional": intentional, "note": note,
+        "keys": [str(k) for k in df.loc[changed[changed].index, key_col]],
+        "original": [_jsonable(v) for v in before[changed]],
+        "corrupted": [_jsonable(v) for v in after[changed]],
+    })
+
+
+def record_duplicate_injection(table, issue, key_col, dupes, nominal, n_before, intentional=True, note=""):
+    INJECTIONS.append({
+        "issue_id": issue, "table": table, "kind": "duplicate_rows", "column": None, "key_col": key_col,
+        "nominal": nominal, "sampled": int(len(dupes)), "effective": int(len(dupes)),
+        "intentional": intentional, "note": note, "n_rows_before_dupes": int(n_before),
+        "keys": [str(k) for k in dupes[key_col]],
+    })
+
+
 def random_date(start: date, end: date) -> date:
     delta_days = (end - start).days
     return start + timedelta(days=int(rng.integers(0, delta_days + 1)))
@@ -137,27 +186,41 @@ def generate_customers() -> pd.DataFrame:
         "signup_date", "customer_segment",
     ])
 
+    TRUTH["customers"] = df.copy()
+
     # --- inject messiness -------------------------------------------------
     # 1) ~2% missing age
     mask = df.sample(frac=0.02, random_state=SEED).index
+    before = df.loc[mask, "age"].copy()
     df.loc[mask, "age"] = np.nan
+    record_cell_injection("customers", "CUST_AGE_MISSING", "customer_id", df, mask, "age", before, 40)
 
     # 2) a handful of impossible age outliers
     outlier_idx = df.sample(n=6, random_state=SEED + 1).index
+    before = df.loc[outlier_idx, "age"].copy()
     df.loc[outlier_idx, "age"] = random.choice([150, -5, 0, 200])
+    record_cell_injection("customers", "CUST_AGE_OUTLIER", "customer_id", df, outlier_idx, "age", before, 6,
+                          note="one random.choice() is evaluated once, so all rows get the SAME outlier value")
 
     # 3) inconsistent state casing/spelling for a slice of rows
     messy_idx = df.sample(frac=0.05, random_state=SEED + 2).index
     def mess_state(s):
         return random.choice([s.upper(), s.lower(), s.replace(" ", "")])
+    before = df.loc[messy_idx, "state"].copy()
     df.loc[messy_idx, "state"] = df.loc[messy_idx, "state"].apply(mess_state)
+    record_cell_injection("customers", "CUST_STATE_CASING", "customer_id", df, messy_idx, "state", before, 100,
+                          note="nominal = 5% of rows sampled; effective can be lower because single-word "
+                               "states have a no-op 'remove spaces' variant")
 
     # 4) ~1% missing city
     mask = df.sample(frac=0.01, random_state=SEED + 3).index
+    before = df.loc[mask, "city"].copy()
     df.loc[mask, "city"] = np.nan
+    record_cell_injection("customers", "CUST_CITY_MISSING", "customer_id", df, mask, "city", before, 20)
 
     # 5) duplicate a few customer rows outright (simulates export duplication)
     dupes = df.sample(n=15, random_state=SEED + 4)
+    record_duplicate_injection("customers", "CUST_DUPLICATE_ROWS", "customer_id", dupes, 15, len(df))
     df = pd.concat([df, dupes], ignore_index=True)
 
     return df
@@ -189,16 +252,24 @@ def generate_products() -> pd.DataFrame:
         "unit_cost", "selling_price",
     ])
 
+    TRUTH["products"] = df.copy()
+
     # --- inject messiness -------------------------------------------------
     # inconsistent category casing on a slice of rows
     messy_idx = df.sample(frac=0.08, random_state=SEED).index
     def mess_category(c):
         return random.choice([c.upper(), c.lower(), c[:-1] if c.endswith("s") else c])
+    before = df.loc[messy_idx, "category"].copy()
     df.loc[messy_idx, "category"] = df.loc[messy_idx, "category"].apply(mess_category)
+    record_cell_injection("products", "PROD_CATEGORY_CASING", "product_id", df, messy_idx, "category", before, 12,
+                          note="effective can be lower than nominal: one variant returns the value "
+                               "unchanged for categories not ending in 's'")
 
     # missing brand for a few rows
     mask = df.sample(frac=0.03, random_state=SEED + 1).index
+    before = df.loc[mask, "brand"].copy()
     df.loc[mask, "brand"] = np.nan
+    record_cell_injection("products", "PROD_BRAND_MISSING", "product_id", df, mask, "brand", before, 4)
 
     return df
 
@@ -231,23 +302,35 @@ def generate_orders(customers: pd.DataFrame, products: pd.DataFrame) -> pd.DataF
         "discount", "shipping_cost", "payment_method", "order_status",
     ])
 
+    TRUTH["orders"] = df.copy()
+
     # --- inject messiness -------------------------------------------------
     # a few negative quantities (data entry errors)
     neg_idx = df.sample(n=8, random_state=SEED).index
+    before = df.loc[neg_idx, "quantity"].copy()
     df.loc[neg_idx, "quantity"] = -df.loc[neg_idx, "quantity"]
+    record_cell_injection("orders", "ORD_NEGATIVE_QTY", "order_id", df, neg_idx, "quantity", before, 8)
 
     # a few invalid/malformed order dates
     bad_date_idx = df.sample(n=5, random_state=SEED + 1).index
+    before = df.loc[bad_date_idx, "order_date"].copy()
     df.loc[bad_date_idx, "order_date"] = random.choice(["0000-00-00", "31/02/2026", "not_a_date", ""])
+    record_cell_injection("orders", "ORD_INVALID_DATE", "order_id", df, bad_date_idx, "order_date", before, 5,
+                          note="one random.choice() is evaluated once, so all rows get the SAME bad value")
 
     # a few orphan foreign keys (references a customer/product that doesn't exist)
     orphan_cust_idx = df.sample(n=4, random_state=SEED + 2).index
+    before = df.loc[orphan_cust_idx, "customer_id"].copy()
     df.loc[orphan_cust_idx, "customer_id"] = "C99999"
+    record_cell_injection("orders", "ORD_ORPHAN_CUSTOMER", "order_id", df, orphan_cust_idx, "customer_id", before, 4)
     orphan_prod_idx = df.sample(n=4, random_state=SEED + 3).index
+    before = df.loc[orphan_prod_idx, "product_id"].copy()
     df.loc[orphan_prod_idx, "product_id"] = "P9999"
+    record_cell_injection("orders", "ORD_ORPHAN_PRODUCT", "order_id", df, orphan_prod_idx, "product_id", before, 4)
 
     # duplicate a handful of orders outright
     dupes = df.sample(n=20, random_state=SEED + 4)
+    record_duplicate_injection("orders", "ORD_DUPLICATE_ROWS", "order_id", dupes, 20, len(df))
     df = pd.concat([df, dupes], ignore_index=True)
 
     return df, price_lookup
@@ -274,10 +357,20 @@ def generate_payments(orders: pd.DataFrame, price_lookup: dict) -> pd.DataFrame:
     df = pd.DataFrame(rows, columns=[
         "payment_id", "order_id", "payment_date", "payment_method", "amount", "payment_status",
     ])
+    TRUTH["payments"] = df.copy()
+
+    # NOT an intentional injection: one payment row is generated per ORDER ROW, so every
+    # duplicated order also yields a second payment (same order_id, new payment_id).
+    dup_pay = df[df["order_id"].duplicated(keep="first")]
+    record_duplicate_injection("payments", "PAY_DUPLICATE_PER_ORDER", "payment_id", dup_pay,
+                               0, len(df) - len(dup_pay), intentional=False,
+                               note="side effect of generating payments from the already-duplicated orders table")
 
     # a few missing amounts
     mask = df.sample(frac=0.01, random_state=SEED).index
+    before = df.loc[mask, "amount"].copy()
     df.loc[mask, "amount"] = np.nan
+    record_cell_injection("payments", "PAY_AMOUNT_MISSING", "payment_id", df, mask, "amount", before, 50)
 
     return df
 
@@ -306,10 +399,14 @@ def generate_returns(orders: pd.DataFrame, price_lookup: dict) -> pd.DataFrame:
         "return_id", "order_id", "return_date", "return_reason", "refund_amount",
     ])
 
+    TRUTH["returns"] = df.copy()
+
     # a couple of negative refund amounts (entry errors)
     if len(df) > 3:
         neg_idx = df.sample(n=3, random_state=SEED).index
+        before = df.loc[neg_idx, "refund_amount"].copy()
         df.loc[neg_idx, "refund_amount"] = -df.loc[neg_idx, "refund_amount"]
+        record_cell_injection("returns", "RET_NEGATIVE_REFUND", "return_id", df, neg_idx, "refund_amount", before, 3)
 
     return df
 
@@ -338,10 +435,12 @@ def generate_marketing_campaigns() -> pd.DataFrame:
         rows.append([campaign_id, campaign_name, channel, start_date, end_date,
                       spend, impressions, clicks, conversions])
 
-    return pd.DataFrame(rows, columns=[
+    df = pd.DataFrame(rows, columns=[
         "campaign_id", "campaign_name", "channel", "start_date", "end_date",
         "spend", "impressions", "clicks", "conversions",
     ])
+    TRUTH["marketing_campaigns"] = df.copy()
+    return df
 
 
 # ---------------------------------------------------------------------------
@@ -370,9 +469,13 @@ def generate_website_sessions(customers: pd.DataFrame) -> pd.DataFrame:
         "pages_viewed", "session_duration", "added_to_cart", "purchased",
     ])
 
+    TRUTH["website_sessions"] = df.copy()
+
     # a few missing device values
     mask = df.sample(frac=0.01, random_state=SEED).index
+    before = df.loc[mask, "device"].copy()
     df.loc[mask, "device"] = np.nan
+    record_cell_injection("website_sessions", "SESS_DEVICE_MISSING", "session_id", df, mask, "device", before, 150)
 
     return df
 
@@ -406,6 +509,31 @@ def main():
         path = OUT_DIR / f"{name}.csv"
         df.to_csv(path, index=False)
         print(f"  {name:22s} -> {len(df):6d} rows -> {path}")
+        TRUTH[name].to_csv(TRUTH_DIR / f"{name}.csv", index=False)
+
+    manifest = {
+        "seed": SEED,
+        "today": TODAY.isoformat(),
+        "history_start": HISTORY_START.isoformat(),
+        "raw_row_counts": {n: int(len(d)) for n, d in tables.items()},
+        "truth_row_counts": {n: int(len(TRUTH[n])) for n in tables},
+        "contract": {
+            "quantity_values": [1, 2, 3, 4],
+            "discount_values": [0, 0.05, 0.1, 0.15, 0.2],
+            "shipping_cost_range": [0, 150],
+            "age_range": [18, 65],
+            "signup_window_days_before_history_start": 200,
+            "payment_lag_days": [0, 1],
+            "return_lag_days": [2, 14],
+            "markup_range": [1.2, 1.8],
+            "category_price_ranges": {c: m["price_range"] for c, m in CATEGORY_TREE.items()},
+            "canonical_categories": CATEGORIES,
+            "allowed_order_statuses": ORDER_STATUSES,
+        },
+        "injections": INJECTIONS,
+    }
+    (TRUTH_DIR / "manifest.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
+    print(f"  ground truth + injection manifest -> {TRUTH_DIR}")
 
     print("\nIntentional data-quality issues injected (for the cleaning step to fix):")
     print("  customers: missing age (~2%), age outliers (6 rows), inconsistent state casing (~5%),")

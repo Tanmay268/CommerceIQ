@@ -407,3 +407,139 @@ Cleaning CommerceIQ raw data...
 - Cleaned row count: 15000
 
 All cleaned tables written to data/cleaned/.
+
+---
+
+## 2026-10-16 — Data cleaning (automated report from `src/clean_data.py`)
+Cleaning CommerceIQ raw data...
+
+### customers
+- Raw row count: 2015
+- Removed 15 exact duplicate rows
+- Normalized 78 inconsistent state casing/spelling values (e.g. 'TAMILNADU' -> 'Tamil Nadu')
+- Filled 20 missing city values with 'Unknown'
+- Treated 6 impossible age values as missing; imputed all 46 missing ages (incl. those outliers) with the median age (33)
+- Cleaned row count: 2000
+
+### products
+- Raw row count: 150
+- Removed 0 exact duplicate rows
+- Standardized 11 category values: 15 distinct raw spellings -> 6 canonical categories
+- Filled 4 missing brand values with 'Unknown'
+- Cleaned row count: 150
+
+### orders
+- Raw row count: 5020
+- Removed 20 exact duplicate rows
+- Fixed 8 negative quantity values (took absolute value)
+- Dropped 5 rows with invalid/unparseable order_date
+- Dropped 4 rows with an order customer_id not present in customers
+- Dropped 4 rows with an order product_id not present in products
+- Cleaned row count: 4987
+
+### payments
+- Raw row count: 5020
+- Dropped 13 rows referencing an order_id no longer present after order cleaning
+- Removed 20 duplicate payment rows (same order_id paid twice, left over from duplicated orders)
+- Recomputed 50 missing amount values from order price x qty x (1-discount); dropped 0 rows that still couldn't be recomputed
+- Cleaned row count: 4987
+
+### returns
+- Raw row count: 298
+- Dropped 1 rows referencing an order_id no longer present after order cleaning
+- Fixed 3 negative refund_amount values (took absolute value)
+- Cleaned row count: 297
+
+### marketing_campaigns
+- Raw row count: 24
+- No injected issues; parsed dates and passed through unchanged
+- Cleaned row count: 24
+
+### website_sessions
+- Raw row count: 15000
+- Filled 150 missing device values with 'Unknown'
+- Dropped 0 rows with a non-null customer_id not present in customers (null customer_id = anonymous session, kept as valid)
+- Cleaned row count: 15000
+
+All cleaned tables written to data/cleaned/.
+
+---
+
+## 2026-10-16 — Pipeline validation against a recorded ground truth
+
+Added `src/validate_pipeline.py` (run: `venv\Scripts\python.exe src\validate_pipeline.py`, needs Docker). It runs `run_all.py` twice, each time in an isolated copy against a brand-new `postgres:16` container, so the database is genuinely empty and neither the repo nor the Neon database in `.env` is touched. Full results: [`reports/validation_report.md`](validation_report.md).
+
+### Decision: record the pre-corruption data
+`generate_data.py` now also writes `data/ground_truth/` (each table before corruption + a manifest of every cell changed). Pure bookkeeping, no extra random draws — the raw CSVs are byte-identical to before. The cleaning code never reads it.
+
+### Result
+- **Reproducibility:** two clean-database runs gave identical row counts, per-table row checksums, per-column aggregates and 31 output files.
+- **Integrity:** primary keys, foreign keys, date validity and quantity/price/discount/age ranges all pass (209 of 213 checks; 0 errors; 4 warnings below).
+- **Injected vs detected vs resolved:** 418 issues actually injected (the generator's own summary claimed 441 — state casing 78 not 100, category casing 11 not 12, because some injector variants are no-ops); 418 detected; 185 restored to the exact true value; 220 neutralised (`'Unknown'` / median age, true value unrecoverable); 13 dropped by design and logged; 0 unresolved, 0 damaged.
+- **No silent damage:** 0 of 201,111 valid cells compared against the truth were altered; 0 legitimate records lost without a logged reason. The 13 dropped rows are real orders (0.26% of 5,000) whose date or foreign key was corrupted.
+- The figures previously quoted in docs — 15 duplicate customer rows and 6 age outliers — are correct. The 6 outliers are *imputed with the median (33)*, not repaired, and all six have the same value (0).
+
+### Defects found and fixed
+- **Duplicate payments:** each duplicated order also produced a second payment with a different `payment_id`, so `drop_duplicates()` missed them (cleaned `payments` = 5,007 rows for 4,987 orders). Latent — no query, page or notebook reads `payments` — but any `SUM(amount)` would have double-counted 20 orders. `clean_data.py` now keeps the first payment per order (4,987 rows; the cleaning report logs "Removed 20 duplicate payment rows"). Only `data/cleaned/payments.csv` changed.
+- **Export row order:** `DimCustomer.csv` / `DimChannel.csv` differed between runs (no `ORDER BY`), added.
+- **Uncounted fixes:** the cleaning report now states how many state and category values it normalised.
+
+### Known and left as-is
+- 11 payments and 7 returns are dated after the dataset's "today" (the generator's date lag isn't capped). Reported as warnings; capping would change the committed dataset.
+- Each `random.choice([...])` in the generator is evaluated once, so the 6 age outliers all equal 0 and the 5 invalid order dates are all the same empty string.
+- The Neon database behind the deployed dashboard was not touched; it still holds the 20 extra payment rows until `run_all.py` is next pointed at it.
+
+---
+
+## 2026-10-16 — Data cleaning (automated report from `src/clean_data.py`)
+Cleaning CommerceIQ raw data...
+
+### customers
+- Raw row count: 2015
+- Removed 15 exact duplicate rows
+- Normalized 78 inconsistent state casing/spelling values (e.g. 'TAMILNADU' -> 'Tamil Nadu')
+- Filled 20 missing city values with 'Unknown'
+- Treated 6 impossible age values as missing; imputed all 46 missing ages (incl. those outliers) with the median age (33)
+- Cleaned row count: 2000
+
+### products
+- Raw row count: 150
+- Removed 0 exact duplicate rows
+- Standardized 11 category values: 15 distinct raw spellings -> 6 canonical categories
+- Filled 4 missing brand values with 'Unknown'
+- Cleaned row count: 150
+
+### orders
+- Raw row count: 5020
+- Removed 20 exact duplicate rows
+- Fixed 8 negative quantity values (took absolute value)
+- Dropped 5 rows with invalid/unparseable order_date
+- Dropped 4 rows with an order customer_id not present in customers
+- Dropped 4 rows with an order product_id not present in products
+- Cleaned row count: 4987
+
+### payments
+- Raw row count: 5020
+- Dropped 13 rows referencing an order_id no longer present after order cleaning
+- Removed 20 duplicate payment rows (same order_id paid twice, left over from duplicated orders)
+- Recomputed 50 missing amount values from order price x qty x (1-discount); dropped 0 rows that still couldn't be recomputed
+- Cleaned row count: 4987
+
+### returns
+- Raw row count: 298
+- Dropped 1 rows referencing an order_id no longer present after order cleaning
+- Fixed 3 negative refund_amount values (took absolute value)
+- Cleaned row count: 297
+
+### marketing_campaigns
+- Raw row count: 24
+- No injected issues; parsed dates and passed through unchanged
+- Cleaned row count: 24
+
+### website_sessions
+- Raw row count: 15000
+- Filled 150 missing device values with 'Unknown'
+- Dropped 0 rows with a non-null customer_id not present in customers (null customer_id = anonymous session, kept as valid)
+- Cleaned row count: 15000
+
+All cleaned tables written to data/cleaned/.

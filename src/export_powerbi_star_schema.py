@@ -37,6 +37,7 @@ def build_dim_customer(engine) -> pd.DataFrame:
         FROM customers c
         LEFT JOIN customer_rfm r ON r.customer_id = c.customer_id
         LEFT JOIN customer_risk k ON k.customer_id = c.customer_id
+        ORDER BY c.customer_id
         """,
         engine,
     )
@@ -48,7 +49,7 @@ def build_dim_customer(engine) -> pd.DataFrame:
 
 
 def build_dim_product(engine) -> pd.DataFrame:
-    df = pd.read_sql("SELECT * FROM products", engine)
+    df = pd.read_sql("SELECT * FROM products ORDER BY product_id", engine)
     df["margin_pct"] = ((df["selling_price"] - df["unit_cost"]) / df["selling_price"] * 100).round(2)
     return df
 
@@ -77,7 +78,7 @@ def build_dim_date(engine) -> pd.DataFrame:
 
 def build_dim_channel(engine) -> pd.DataFrame:
     channels = pd.read_sql(
-        "SELECT DISTINCT channel FROM website_sessions WHERE channel IS NOT NULL", engine
+        "SELECT DISTINCT channel FROM website_sessions WHERE channel IS NOT NULL ORDER BY channel", engine
     )
     channel_type = {
         "Google Ads": "Paid", "Instagram": "Paid", "Facebook": "Paid",
@@ -97,6 +98,7 @@ def build_fact_sales(engine) -> pd.DataFrame:
                ROUND((o.quantity * p.unit_cost)::numeric, 2) AS cost
         FROM orders o
         JOIN products p ON p.product_id = o.product_id
+        ORDER BY o.order_id
         """,
         engine,
     )
@@ -105,11 +107,11 @@ def build_fact_sales(engine) -> pd.DataFrame:
 
 
 def build_fact_sessions(engine) -> pd.DataFrame:
-    return pd.read_sql("SELECT * FROM website_sessions", engine)
+    return pd.read_sql("SELECT * FROM website_sessions ORDER BY session_id", engine)
 
 
 def build_fact_marketing(engine) -> pd.DataFrame:
-    df = pd.read_sql("SELECT * FROM marketing_campaigns", engine)
+    df = pd.read_sql("SELECT * FROM marketing_campaigns ORDER BY campaign_id", engine)
     df["ctr_pct"] = (df["clicks"] / df["impressions"] * 100).round(2)
     df["conversion_rate_pct"] = (df["conversions"] / df["clicks"] * 100).round(2)
     df["cac"] = (df["spend"] / df["conversions"].replace(0, pd.NA)).round(2)

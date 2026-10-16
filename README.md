@@ -14,6 +14,7 @@ read that first for the *why*. This README is the *how to run it*.
 
 - **Data**: synthetic, seeded generator (Python/Faker/NumPy) — 7 tables, ~2,000 customers / ~5,000 orders / ~150 products / ~15,000 sessions, 1 year of history
 - **Cleaning**: Pandas — see the auto-generated report in `reports/decisions_log.md`
+- **Validation**: `src/validate_pipeline.py` — two clean-database runs, integrity assertions, and every injected issue scored against a recorded ground truth ([`reports/validation_report.md`](reports/validation_report.md))
 - **Database**: PostgreSQL 16, via Docker
 - **Analytics**: 31 SQL queries (joins, CTEs, window functions) + Python (EDA, RFM segmentation, rule-based churn risk, product profitability, forecasting)
 - **Dashboard**: Streamlit + Plotly (working, tested) — plus a Power BI star-schema export + full DAX guide as a bonus deliverable
@@ -76,6 +77,45 @@ cd src
 Executes all 31 queries in `sql/*.sql` against the live database and
 reports row/column counts per query — a quick way to confirm the schema
 and data are in a good state.
+
+## Validate the pipeline
+
+```powershell
+venv\Scripts\python.exe src\validate_pipeline.py
+```
+
+Runs the **full pipeline twice, each time against a brand-new throwaway
+Postgres 16 container** (Docker Desktop must be running; nothing in the repo
+and no database from `.env` is touched), then checks the output. It writes
+[`reports/validation_report.md`](reports/validation_report.md) plus
+`reports/validation_results.json` and exits non-zero if any error-level check
+fails. Latest result:
+
+| What was measured | Result |
+|---|---|
+| Two clean-database runs: row counts, per-table row checksums, per-column aggregates, 31 output files | **identical** |
+| Primary keys, foreign keys, date validity, quantity / price / discount / age ranges | all pass (209 of 213 checks; the 4 non-passes are warnings, see below) |
+| Issues the generator actually injected / detected in the cleaning report | **418 / 418** (15 issue types) |
+| …restored to the exact true value, or de-duplicated | 185 |
+| …replaced by a documented stand-in because the true value is unrecoverable (`'Unknown'`, median age) | 220 |
+| …rows removed and logged on purpose (invalid date, orphan customer/product) | 13 |
+| …left unresolved, damaged, or lost as collateral | **0** |
+| Valid cells changed by cleaning (outside injected cells) | **0** of 201,111 compared against the ground truth |
+
+Two things to know before quoting these numbers:
+
+- **Ground truth.** `generate_data.py` writes the pre-corruption tables and a
+  manifest of every injected cell to `data/ground_truth/`. Only the validator
+  reads them; the cleaning code never does, so the scoring is not circular.
+- **What "resolved" means.** 220 of the 418 are *neutralised*, not recovered:
+  a missing city/brand/device becomes `'Unknown'` and every missing or
+  impossible age becomes the median (33). The 13 dropped rows are real orders
+  (0.26% of 5,000) whose date or foreign key was corrupted; they are logged,
+  not repaired.
+
+Open warnings: 11 payments and 7 returns are dated after the dataset's "today"
+(the generator adds a 0–1 / 2–14 day lag without capping it). They are left in
+place; see the report.
 
 ## Run the notebooks
 
@@ -140,8 +180,8 @@ assemble the same 4 pages as the Streamlit dashboard.
 
 ```
 CommerceIQ/
-├── data/{raw,cleaned}/        synthetic CSVs
-├── src/                       pipeline scripts (generation → cleaning → load → analytics)
+├── data/{raw,cleaned,ground_truth}/   synthetic CSVs; ground_truth = pre-corruption tables + injection manifest
+├── src/                       pipeline scripts (generation → cleaning → load → analytics) + validate_pipeline.py
 ├── sql/                       31 analysis queries across 5 domain files
 ├── notebooks/                 EDA, RFM, product profitability, marketing/funnel, forecasting
 ├── dashboard/                 Streamlit + Plotly app (4 pages)
@@ -149,6 +189,7 @@ CommerceIQ/
 ├── reports/
 │   ├── decisions_log.md       every architectural decision + reasoning + trade-offs
 │   ├── business_insights.md   findings/recommendations generated from real query results
+│   ├── validation_report.md   auto-generated pipeline validation result (src/validate_pipeline.py)
 │   └── figures/                saved charts (e.g. the forecast plot)
 ├── docker-compose.yml          Postgres service
 └── requirements.txt
@@ -161,4 +202,5 @@ business exists behind these numbers. It's deliberately generated messy
 (inconsistent casing, missing values, a few duplicates/invalid rows, a
 handful of orphan foreign keys) so `src/clean_data.py` has real problems to
 solve, and the exact fixes applied are logged with before/after row counts
-in `reports/decisions_log.md`.
+in `reports/decisions_log.md`. How well it solved them is measured, not
+asserted — see [Validate the pipeline](#validate-the-pipeline).

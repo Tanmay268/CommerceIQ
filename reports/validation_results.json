@@ -1,0 +1,2128 @@
+{
+ "generated": "2026-10-16T22:31:28",
+ "runs": [
+  {
+   "run": 1,
+   "elapsed_s": 26.1,
+   "db": {
+    "customers": {
+     "rows": 2000,
+     "row_checksum": "06ca441b75871e9351eb011b0a93b709",
+     "aggregates": {
+      "age": "67003",
+      "signup_date": "2025-02-02..2026-08-21"
+     }
+    },
+    "products": {
+     "rows": 150,
+     "row_checksum": "697318b63536d083394dc8f9a911b02f",
+     "aggregates": {
+      "unit_cost": "766968.49",
+      "selling_price": "1171730.13"
+     }
+    },
+    "orders": {
+     "rows": 4987,
+     "row_checksum": "26e63213e41baf3c2ec9538807a65576",
+     "aggregates": {
+      "order_date": "2025-08-21..2026-08-21",
+      "quantity": "10000",
+      "discount": "359.30",
+      "shipping_cost": "371054.13"
+     }
+    },
+    "payments": {
+     "rows": 4987,
+     "row_checksum": "bce529198492fdf4a919d381ddfc90dc",
+     "aggregates": {
+      "payment_date": "2025-08-21..2026-08-22",
+      "amount": "76211169.60"
+     }
+    },
+    "returns": {
+     "rows": 297,
+     "row_checksum": "769456aac9b2160c31034db2b54292b1",
+     "aggregates": {
+      "return_date": "2025-08-25..2026-09-02",
+      "refund_amount": "4703494.67"
+     }
+    },
+    "marketing_campaigns": {
+     "rows": 24,
+     "row_checksum": "a76130c071c12951d0f4477a4eded5e3",
+     "aggregates": {
+      "start_date": "2025-09-04..2026-07-19",
+      "end_date": "2025-09-27..2026-07-31",
+      "spend": "1987356.20",
+      "impressions": "6260277",
+      "clicks": "280121",
+      "conversions": "19054"
+     }
+    },
+    "website_sessions": {
+     "rows": 15000,
+     "row_checksum": "f6346ffc36894d1a94ac07dcbb1882d4",
+     "aggregates": {
+      "session_date": "2025-08-21..2026-08-21",
+      "pages_viewed": "75151",
+      "session_duration": "2689424.7",
+      "added_to_cart": "3800",
+      "purchased": "1228"
+     }
+    },
+    "customer_rfm": {
+     "rows": 1800,
+     "row_checksum": "69f5933430c8cbb573c126ce4c10abf4",
+     "aggregates": {
+      "recency_days": "214830",
+      "frequency": "4678",
+      "monetary": "71434203.02",
+      "r_score": "5414",
+      "f_score": "5400",
+      "m_score": "5400"
+     }
+    },
+    "customer_risk": {
+     "rows": 2000,
+     "row_checksum": "a69ca0c3a633a4434c95cfa403f51278",
+     "aggregates": {
+      "days_since_last_order": "214830",
+      "total_orders": "4678"
+     }
+    },
+    "monthly_revenue_forecast": {
+     "rows": 14,
+     "row_checksum": "e82d27be49814d17b899bf626bc05714",
+     "aggregates": {
+      "forecast_month": "2025-09-01..2026-10-01",
+      "forecast_revenue": "81370787.25",
+      "is_actual": "11"
+     }
+    }
+   },
+   "row_counts": {
+    "customers": 2000,
+    "products": 150,
+    "orders": 4987,
+    "payments": 4987,
+    "returns": 297,
+    "marketing_campaigns": 24,
+    "website_sessions": 15000,
+    "customer_rfm": 1800,
+    "customer_risk": 2000,
+    "monthly_revenue_forecast": 14
+   },
+   "files_hashed": 31
+  },
+  {
+   "run": 2,
+   "elapsed_s": 22.1,
+   "db": {
+    "customers": {
+     "rows": 2000,
+     "row_checksum": "06ca441b75871e9351eb011b0a93b709",
+     "aggregates": {
+      "age": "67003",
+      "signup_date": "2025-02-02..2026-08-21"
+     }
+    },
+    "products": {
+     "rows": 150,
+     "row_checksum": "697318b63536d083394dc8f9a911b02f",
+     "aggregates": {
+      "unit_cost": "766968.49",
+      "selling_price": "1171730.13"
+     }
+    },
+    "orders": {
+     "rows": 4987,
+     "row_checksum": "26e63213e41baf3c2ec9538807a65576",
+     "aggregates": {
+      "order_date": "2025-08-21..2026-08-21",
+      "quantity": "10000",
+      "discount": "359.30",
+      "shipping_cost": "371054.13"
+     }
+    },
+    "payments": {
+     "rows": 4987,
+     "row_checksum": "bce529198492fdf4a919d381ddfc90dc",
+     "aggregates": {
+      "payment_date": "2025-08-21..2026-08-22",
+      "amount": "76211169.60"
+     }
+    },
+    "returns": {
+     "rows": 297,
+     "row_checksum": "769456aac9b2160c31034db2b54292b1",
+     "aggregates": {
+      "return_date": "2025-08-25..2026-09-02",
+      "refund_amount": "4703494.67"
+     }
+    },
+    "marketing_campaigns": {
+     "rows": 24,
+     "row_checksum": "a76130c071c12951d0f4477a4eded5e3",
+     "aggregates": {
+      "start_date": "2025-09-04..2026-07-19",
+      "end_date": "2025-09-27..2026-07-31",
+      "spend": "1987356.20",
+      "impressions": "6260277",
+      "clicks": "280121",
+      "conversions": "19054"
+     }
+    },
+    "website_sessions": {
+     "rows": 15000,
+     "row_checksum": "f6346ffc36894d1a94ac07dcbb1882d4",
+     "aggregates": {
+      "session_date": "2025-08-21..2026-08-21",
+      "pages_viewed": "75151",
+      "session_duration": "2689424.7",
+      "added_to_cart": "3800",
+      "purchased": "1228"
+     }
+    },
+    "customer_rfm": {
+     "rows": 1800,
+     "row_checksum": "69f5933430c8cbb573c126ce4c10abf4",
+     "aggregates": {
+      "recency_days": "214830",
+      "frequency": "4678",
+      "monetary": "71434203.02",
+      "r_score": "5414",
+      "f_score": "5400",
+      "m_score": "5400"
+     }
+    },
+    "customer_risk": {
+     "rows": 2000,
+     "row_checksum": "a69ca0c3a633a4434c95cfa403f51278",
+     "aggregates": {
+      "days_since_last_order": "214830",
+      "total_orders": "4678"
+     }
+    },
+    "monthly_revenue_forecast": {
+     "rows": 14,
+     "row_checksum": "e82d27be49814d17b899bf626bc05714",
+     "aggregates": {
+      "forecast_month": "2025-09-01..2026-10-01",
+      "forecast_revenue": "81370787.25",
+      "is_actual": "11"
+     }
+    }
+   },
+   "row_counts": {
+    "customers": 2000,
+    "products": 150,
+    "orders": 4987,
+    "payments": 4987,
+    "returns": 297,
+    "marketing_campaigns": 24,
+    "website_sessions": 15000,
+    "customer_rfm": 1800,
+    "customer_risk": 2000,
+    "monthly_revenue_forecast": 14
+   },
+   "files_hashed": 31
+  }
+ ],
+ "comparisons": [
+  {
+   "identical": true,
+   "differences": []
+  }
+ ],
+ "scorecard": [
+  {
+   "issue_id": "CUST_AGE_MISSING",
+   "table": "customers",
+   "kind": "cell",
+   "intentional": true,
+   "nominal": 40,
+   "effective": 40,
+   "detected": 40,
+   "recovered": 0,
+   "neutralized": 40,
+   "dropped": 0,
+   "collateral": 0,
+   "unresolved": 0,
+   "damaged": 0,
+   "note": ""
+  },
+  {
+   "issue_id": "CUST_AGE_OUTLIER",
+   "table": "customers",
+   "kind": "cell",
+   "intentional": true,
+   "nominal": 6,
+   "effective": 6,
+   "detected": 6,
+   "recovered": 0,
+   "neutralized": 6,
+   "dropped": 0,
+   "collateral": 0,
+   "unresolved": 0,
+   "damaged": 0,
+   "note": "one random.choice() is evaluated once, so all rows get the SAME outlier value"
+  },
+  {
+   "issue_id": "CUST_STATE_CASING",
+   "table": "customers",
+   "kind": "cell",
+   "intentional": true,
+   "nominal": 100,
+   "effective": 78,
+   "detected": 78,
+   "recovered": 78,
+   "neutralized": 0,
+   "dropped": 0,
+   "collateral": 0,
+   "unresolved": 0,
+   "damaged": 0,
+   "note": "nominal = 5% of rows sampled; effective can be lower because single-word states have a no-op 'remove spaces' variant"
+  },
+  {
+   "issue_id": "CUST_CITY_MISSING",
+   "table": "customers",
+   "kind": "cell",
+   "intentional": true,
+   "nominal": 20,
+   "effective": 20,
+   "detected": 20,
+   "recovered": 0,
+   "neutralized": 20,
+   "dropped": 0,
+   "collateral": 0,
+   "unresolved": 0,
+   "damaged": 0,
+   "note": ""
+  },
+  {
+   "issue_id": "CUST_DUPLICATE_ROWS",
+   "table": "customers",
+   "kind": "duplicate_rows",
+   "intentional": true,
+   "nominal": 15,
+   "effective": 15,
+   "detected": 15,
+   "recovered": 15,
+   "neutralized": 0,
+   "dropped": 0,
+   "collateral": 0,
+   "unresolved": 0,
+   "damaged": 0,
+   "note": ""
+  },
+  {
+   "issue_id": "PROD_CATEGORY_CASING",
+   "table": "products",
+   "kind": "cell",
+   "intentional": true,
+   "nominal": 12,
+   "effective": 11,
+   "detected": 11,
+   "recovered": 11,
+   "neutralized": 0,
+   "dropped": 0,
+   "collateral": 0,
+   "unresolved": 0,
+   "damaged": 0,
+   "note": "effective can be lower than nominal: one variant returns the value unchanged for categories not ending in 's'"
+  },
+  {
+   "issue_id": "PROD_BRAND_MISSING",
+   "table": "products",
+   "kind": "cell",
+   "intentional": true,
+   "nominal": 4,
+   "effective": 4,
+   "detected": 4,
+   "recovered": 0,
+   "neutralized": 4,
+   "dropped": 0,
+   "collateral": 0,
+   "unresolved": 0,
+   "damaged": 0,
+   "note": ""
+  },
+  {
+   "issue_id": "ORD_NEGATIVE_QTY",
+   "table": "orders",
+   "kind": "cell",
+   "intentional": true,
+   "nominal": 8,
+   "effective": 8,
+   "detected": 8,
+   "recovered": 8,
+   "neutralized": 0,
+   "dropped": 0,
+   "collateral": 0,
+   "unresolved": 0,
+   "damaged": 0,
+   "note": ""
+  },
+  {
+   "issue_id": "ORD_INVALID_DATE",
+   "table": "orders",
+   "kind": "cell",
+   "intentional": true,
+   "nominal": 5,
+   "effective": 5,
+   "detected": 5,
+   "recovered": 0,
+   "neutralized": 0,
+   "dropped": 5,
+   "collateral": 0,
+   "unresolved": 0,
+   "damaged": 0,
+   "note": "one random.choice() is evaluated once, so all rows get the SAME bad value"
+  },
+  {
+   "issue_id": "ORD_ORPHAN_CUSTOMER",
+   "table": "orders",
+   "kind": "cell",
+   "intentional": true,
+   "nominal": 4,
+   "effective": 4,
+   "detected": 4,
+   "recovered": 0,
+   "neutralized": 0,
+   "dropped": 4,
+   "collateral": 0,
+   "unresolved": 0,
+   "damaged": 0,
+   "note": ""
+  },
+  {
+   "issue_id": "ORD_ORPHAN_PRODUCT",
+   "table": "orders",
+   "kind": "cell",
+   "intentional": true,
+   "nominal": 4,
+   "effective": 4,
+   "detected": 4,
+   "recovered": 0,
+   "neutralized": 0,
+   "dropped": 4,
+   "collateral": 0,
+   "unresolved": 0,
+   "damaged": 0,
+   "note": ""
+  },
+  {
+   "issue_id": "ORD_DUPLICATE_ROWS",
+   "table": "orders",
+   "kind": "duplicate_rows",
+   "intentional": true,
+   "nominal": 20,
+   "effective": 20,
+   "detected": 20,
+   "recovered": 20,
+   "neutralized": 0,
+   "dropped": 0,
+   "collateral": 0,
+   "unresolved": 0,
+   "damaged": 0,
+   "note": ""
+  },
+  {
+   "issue_id": "PAY_DUPLICATE_PER_ORDER",
+   "table": "payments",
+   "kind": "duplicate_rows",
+   "intentional": false,
+   "nominal": 0,
+   "effective": 20,
+   "detected": 20,
+   "recovered": 20,
+   "neutralized": 0,
+   "dropped": 0,
+   "collateral": 0,
+   "unresolved": 0,
+   "damaged": 0,
+   "note": "side effect of generating payments from the already-duplicated orders table"
+  },
+  {
+   "issue_id": "PAY_AMOUNT_MISSING",
+   "table": "payments",
+   "kind": "cell",
+   "intentional": true,
+   "nominal": 50,
+   "effective": 50,
+   "detected": 50,
+   "recovered": 50,
+   "neutralized": 0,
+   "dropped": 0,
+   "collateral": 0,
+   "unresolved": 0,
+   "damaged": 0,
+   "note": ""
+  },
+  {
+   "issue_id": "RET_NEGATIVE_REFUND",
+   "table": "returns",
+   "kind": "cell",
+   "intentional": true,
+   "nominal": 3,
+   "effective": 3,
+   "detected": 3,
+   "recovered": 3,
+   "neutralized": 0,
+   "dropped": 0,
+   "collateral": 0,
+   "unresolved": 0,
+   "damaged": 0,
+   "note": ""
+  },
+  {
+   "issue_id": "SESS_DEVICE_MISSING",
+   "table": "website_sessions",
+   "kind": "cell",
+   "intentional": true,
+   "nominal": 150,
+   "effective": 150,
+   "detected": 150,
+   "recovered": 0,
+   "neutralized": 150,
+   "dropped": 0,
+   "collateral": 0,
+   "unresolved": 0,
+   "damaged": 0,
+   "note": ""
+  }
+ ],
+ "detected": {
+  "CUST_DUPLICATE_ROWS": 15,
+  "CUST_AGE_OUTLIER": 6,
+  "CUST_AGE_MISSING": 40,
+  "CUST_STATE_CASING": 78,
+  "CUST_CITY_MISSING": 20,
+  "PROD_CATEGORY_CASING": 11,
+  "PROD_BRAND_MISSING": 4,
+  "ORD_DUPLICATE_ROWS": 20,
+  "ORD_NEGATIVE_QTY": 8,
+  "ORD_INVALID_DATE": 5,
+  "ORD_ORPHAN_CUSTOMER": 4,
+  "ORD_ORPHAN_PRODUCT": 4,
+  "PAY_DUPLICATE_PER_ORDER": 20,
+  "PAY_AMOUNT_MISSING": 50,
+  "RET_NEGATIVE_REFUND": 3,
+  "SESS_DEVICE_MISSING": 150
+ },
+ "fidelity": {
+  "customers": {
+   "truth_rows": 2000,
+   "kept": 2000,
+   "lost_by_design": 0,
+   "unexplained_loss": 0,
+   "phantom": 0,
+   "cells_compared": 14000,
+   "unrecoverable_cells_differing": 65,
+   "unexpected_diffs": 0
+  },
+  "products": {
+   "truth_rows": 150,
+   "kept": 150,
+   "lost_by_design": 0,
+   "unexplained_loss": 0,
+   "phantom": 0,
+   "cells_compared": 900,
+   "unrecoverable_cells_differing": 4,
+   "unexpected_diffs": 0
+  },
+  "orders": {
+   "truth_rows": 5000,
+   "kept": 4987,
+   "lost_by_design": 13,
+   "unexplained_loss": 0,
+   "phantom": 0,
+   "cells_compared": 39896,
+   "unrecoverable_cells_differing": 0,
+   "unexpected_diffs": 0
+  },
+  "payments": {
+   "truth_rows": 5020,
+   "kept": 4987,
+   "lost_by_design": 33,
+   "unexplained_loss": 0,
+   "phantom": 0,
+   "cells_compared": 24935,
+   "unrecoverable_cells_differing": 0,
+   "unexpected_diffs": 0
+  },
+  "returns": {
+   "truth_rows": 298,
+   "kept": 297,
+   "lost_by_design": 1,
+   "unexplained_loss": 0,
+   "phantom": 0,
+   "cells_compared": 1188,
+   "unrecoverable_cells_differing": 0,
+   "unexpected_diffs": 0
+  },
+  "marketing_campaigns": {
+   "truth_rows": 24,
+   "kept": 24,
+   "lost_by_design": 0,
+   "unexplained_loss": 0,
+   "phantom": 0,
+   "cells_compared": 192,
+   "unrecoverable_cells_differing": 0,
+   "unexpected_diffs": 0
+  },
+  "website_sessions": {
+   "truth_rows": 15000,
+   "kept": 15000,
+   "lost_by_design": 0,
+   "unexplained_loss": 0,
+   "phantom": 0,
+   "cells_compared": 120000,
+   "unrecoverable_cells_differing": 150,
+   "unexpected_diffs": 0
+  }
+ },
+ "value_lost": {
+  "orders_lost": 13,
+  "orders_total": 5000,
+  "revenue_lost": 157809.61,
+  "revenue_total": 76368979.33
+ },
+ "age_effect": {
+  "truth_mean": 33.5,
+  "clean_mean": 33.5,
+  "truth_std": 9.48,
+  "clean_std": 9.36
+ },
+ "accounting": {
+  "customers": {
+   "raw": 2015,
+   "removed": 15,
+   "cleaned": 2000
+  },
+  "products": {
+   "raw": 150,
+   "removed": 0,
+   "cleaned": 150
+  },
+  "orders": {
+   "raw": 5020,
+   "removed": 33,
+   "cleaned": 4987
+  },
+  "payments": {
+   "raw": 5020,
+   "removed": 33,
+   "cleaned": 4987
+  },
+  "returns": {
+   "raw": 298,
+   "removed": 1,
+   "cleaned": 297
+  },
+  "marketing_campaigns": {
+   "raw": 24,
+   "removed": 0,
+   "cleaned": 24
+  },
+  "website_sessions": {
+   "raw": 15000,
+   "removed": 0,
+   "cleaned": 15000
+  }
+ },
+ "checks": [
+  {
+   "category": "run1",
+   "name": "database is empty before the run",
+   "passed": true,
+   "detail": "tables=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "PK unique & non-null: customers.customer_id",
+   "passed": true,
+   "detail": "dupes=0 nulls=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "PK unique & non-null: products.product_id",
+   "passed": true,
+   "detail": "dupes=0 nulls=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "PK unique & non-null: orders.order_id",
+   "passed": true,
+   "detail": "dupes=0 nulls=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "PK unique & non-null: payments.payment_id",
+   "passed": true,
+   "detail": "dupes=0 nulls=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "PK unique & non-null: returns.return_id",
+   "passed": true,
+   "detail": "dupes=0 nulls=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "PK unique & non-null: marketing_campaigns.campaign_id",
+   "passed": true,
+   "detail": "dupes=0 nulls=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "PK unique & non-null: website_sessions.session_id",
+   "passed": true,
+   "detail": "dupes=0 nulls=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "PK unique & non-null: customer_rfm.customer_id",
+   "passed": true,
+   "detail": "dupes=0 nulls=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "PK unique & non-null: customer_risk.customer_id",
+   "passed": true,
+   "detail": "dupes=0 nulls=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "PK unique & non-null: monthly_revenue_forecast.forecast_month",
+   "passed": true,
+   "detail": "dupes=0 nulls=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "cleaned CSV key unique: customers.customer_id",
+   "passed": true,
+   "detail": "dupes=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "cleaned CSV key unique: products.product_id",
+   "passed": true,
+   "detail": "dupes=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "cleaned CSV key unique: orders.order_id",
+   "passed": true,
+   "detail": "dupes=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "cleaned CSV key unique: payments.payment_id",
+   "passed": true,
+   "detail": "dupes=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "cleaned CSV key unique: returns.return_id",
+   "passed": true,
+   "detail": "dupes=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "cleaned CSV key unique: marketing_campaigns.campaign_id",
+   "passed": true,
+   "detail": "dupes=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "cleaned CSV key unique: website_sessions.session_id",
+   "passed": true,
+   "detail": "dupes=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "one payment per order (payments.order_id unique)",
+   "passed": true,
+   "detail": "extra rows=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "one return per order (returns.order_id unique)",
+   "passed": true,
+   "detail": "extra rows=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "FK integrity: orders.customer_id -> customers.customer_id",
+   "passed": true,
+   "detail": "orphans=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "FK integrity: orders.product_id -> products.product_id",
+   "passed": true,
+   "detail": "orphans=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "FK integrity: payments.order_id -> orders.order_id",
+   "passed": true,
+   "detail": "orphans=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "FK integrity: returns.order_id -> orders.order_id",
+   "passed": true,
+   "detail": "orphans=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "FK integrity: website_sessions.customer_id -> customers.customer_id",
+   "passed": true,
+   "detail": "orphans=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "FK integrity: customer_rfm.customer_id -> customers.customer_id",
+   "passed": true,
+   "detail": "orphans=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "FK integrity: customer_risk.customer_id -> customers.customer_id",
+   "passed": true,
+   "detail": "orphans=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "database enforces foreign keys (pg_constraint)",
+   "passed": true,
+   "detail": "7 FK constraints",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "every order has a payment",
+   "passed": true,
+   "detail": "orders without payment=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "returns <-> orders with status 'Returned' match 1:1",
+   "passed": true,
+   "detail": "mismatches=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "cleaned CSV dates strictly parse (YYYY-MM-DD): customers.signup_date",
+   "passed": true,
+   "detail": "unparseable=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "cleaned CSV dates strictly parse (YYYY-MM-DD): orders.order_date",
+   "passed": true,
+   "detail": "unparseable=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "cleaned CSV dates strictly parse (YYYY-MM-DD): payments.payment_date",
+   "passed": true,
+   "detail": "unparseable=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "cleaned CSV dates strictly parse (YYYY-MM-DD): returns.return_date",
+   "passed": true,
+   "detail": "unparseable=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "cleaned CSV dates strictly parse (YYYY-MM-DD): marketing_campaigns.start_date",
+   "passed": true,
+   "detail": "unparseable=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "cleaned CSV dates strictly parse (YYYY-MM-DD): marketing_campaigns.end_date",
+   "passed": true,
+   "detail": "unparseable=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "cleaned CSV dates strictly parse (YYYY-MM-DD): website_sessions.session_date",
+   "passed": true,
+   "detail": "unparseable=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "valid dates: orders.order_date within [history_start, today]",
+   "passed": true,
+   "detail": "violations=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "valid dates: customers.signup_date within [history_start-200d, today]",
+   "passed": true,
+   "detail": "violations=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "valid dates: website_sessions.session_date within [history_start, today]",
+   "passed": true,
+   "detail": "violations=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "valid dates: marketing_campaigns: start in window and end >= start",
+   "passed": true,
+   "detail": "violations=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "valid dates: payments.payment_date is 0-1 day after its order",
+   "passed": true,
+   "detail": "violations=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "valid dates: returns.return_date is 2-14 days after its order",
+   "passed": true,
+   "detail": "violations=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "valid dates: no payment dated after the dataset's 'today'",
+   "passed": false,
+   "detail": "violations=11",
+   "severity": "warning"
+  },
+  {
+   "category": "run1",
+   "name": "valid dates: no return dated after the dataset's 'today'",
+   "passed": false,
+   "detail": "violations=7",
+   "severity": "warning"
+  },
+  {
+   "category": "run1",
+   "name": "allowed range: orders.quantity in [1, 2, 3, 4]",
+   "passed": true,
+   "detail": "violations=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "allowed range: orders.discount in {0,0.05,0.1,0.15,0.2}",
+   "passed": true,
+   "detail": "violations=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "allowed range: orders.shipping_cost within [0,150]",
+   "passed": true,
+   "detail": "violations=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "allowed range: orders.order_status allowed",
+   "passed": true,
+   "detail": "violations=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "allowed range: customers.age in [18,65]",
+   "passed": true,
+   "detail": "violations=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "allowed range: customers.state is a known state",
+   "passed": true,
+   "detail": "violations=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "allowed range: customers.city is a known city or 'Unknown'",
+   "passed": true,
+   "detail": "violations=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "allowed range: products.category is canonical",
+   "passed": true,
+   "detail": "violations=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "allowed range: products.brand is a known brand or 'Unknown'",
+   "passed": true,
+   "detail": "violations=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "allowed range: products.unit_cost within category price range",
+   "passed": true,
+   "detail": "violations=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "allowed range: products.selling_price = unit_cost x [1.2,1.8]",
+   "passed": true,
+   "detail": "violations=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "allowed range: payments.amount = price x qty x (1-discount)",
+   "passed": true,
+   "detail": "violations=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "allowed range: returns.refund_amount = price x qty x (1-discount)",
+   "passed": true,
+   "detail": "violations=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "allowed range: marketing: spend>=0, conversions<=clicks<=impressions, Organic spend=0",
+   "passed": true,
+   "detail": "violations=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "allowed range: sessions: pages>=1, duration>=0, purchased => added_to_cart, device known/'Unknown'",
+   "passed": true,
+   "detail": "violations=0",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "customer_risk has one row per customer",
+   "passed": true,
+   "detail": "2000 vs 2000",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "load fidelity (cleaned CSV == DB rows & column aggregates): customers",
+   "passed": true,
+   "detail": "",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "load fidelity (cleaned CSV == DB rows & column aggregates): products",
+   "passed": true,
+   "detail": "",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "load fidelity (cleaned CSV == DB rows & column aggregates): orders",
+   "passed": true,
+   "detail": "",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "load fidelity (cleaned CSV == DB rows & column aggregates): payments",
+   "passed": true,
+   "detail": "",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "load fidelity (cleaned CSV == DB rows & column aggregates): returns",
+   "passed": true,
+   "detail": "",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "load fidelity (cleaned CSV == DB rows & column aggregates): marketing_campaigns",
+   "passed": true,
+   "detail": "",
+   "severity": "error"
+  },
+  {
+   "category": "run1",
+   "name": "load fidelity (cleaned CSV == DB rows & column aggregates): website_sessions",
+   "passed": true,
+   "detail": "",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "database is empty before the run",
+   "passed": true,
+   "detail": "tables=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "PK unique & non-null: customers.customer_id",
+   "passed": true,
+   "detail": "dupes=0 nulls=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "PK unique & non-null: products.product_id",
+   "passed": true,
+   "detail": "dupes=0 nulls=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "PK unique & non-null: orders.order_id",
+   "passed": true,
+   "detail": "dupes=0 nulls=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "PK unique & non-null: payments.payment_id",
+   "passed": true,
+   "detail": "dupes=0 nulls=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "PK unique & non-null: returns.return_id",
+   "passed": true,
+   "detail": "dupes=0 nulls=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "PK unique & non-null: marketing_campaigns.campaign_id",
+   "passed": true,
+   "detail": "dupes=0 nulls=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "PK unique & non-null: website_sessions.session_id",
+   "passed": true,
+   "detail": "dupes=0 nulls=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "PK unique & non-null: customer_rfm.customer_id",
+   "passed": true,
+   "detail": "dupes=0 nulls=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "PK unique & non-null: customer_risk.customer_id",
+   "passed": true,
+   "detail": "dupes=0 nulls=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "PK unique & non-null: monthly_revenue_forecast.forecast_month",
+   "passed": true,
+   "detail": "dupes=0 nulls=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "cleaned CSV key unique: customers.customer_id",
+   "passed": true,
+   "detail": "dupes=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "cleaned CSV key unique: products.product_id",
+   "passed": true,
+   "detail": "dupes=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "cleaned CSV key unique: orders.order_id",
+   "passed": true,
+   "detail": "dupes=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "cleaned CSV key unique: payments.payment_id",
+   "passed": true,
+   "detail": "dupes=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "cleaned CSV key unique: returns.return_id",
+   "passed": true,
+   "detail": "dupes=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "cleaned CSV key unique: marketing_campaigns.campaign_id",
+   "passed": true,
+   "detail": "dupes=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "cleaned CSV key unique: website_sessions.session_id",
+   "passed": true,
+   "detail": "dupes=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "one payment per order (payments.order_id unique)",
+   "passed": true,
+   "detail": "extra rows=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "one return per order (returns.order_id unique)",
+   "passed": true,
+   "detail": "extra rows=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "FK integrity: orders.customer_id -> customers.customer_id",
+   "passed": true,
+   "detail": "orphans=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "FK integrity: orders.product_id -> products.product_id",
+   "passed": true,
+   "detail": "orphans=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "FK integrity: payments.order_id -> orders.order_id",
+   "passed": true,
+   "detail": "orphans=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "FK integrity: returns.order_id -> orders.order_id",
+   "passed": true,
+   "detail": "orphans=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "FK integrity: website_sessions.customer_id -> customers.customer_id",
+   "passed": true,
+   "detail": "orphans=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "FK integrity: customer_rfm.customer_id -> customers.customer_id",
+   "passed": true,
+   "detail": "orphans=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "FK integrity: customer_risk.customer_id -> customers.customer_id",
+   "passed": true,
+   "detail": "orphans=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "database enforces foreign keys (pg_constraint)",
+   "passed": true,
+   "detail": "7 FK constraints",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "every order has a payment",
+   "passed": true,
+   "detail": "orders without payment=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "returns <-> orders with status 'Returned' match 1:1",
+   "passed": true,
+   "detail": "mismatches=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "cleaned CSV dates strictly parse (YYYY-MM-DD): customers.signup_date",
+   "passed": true,
+   "detail": "unparseable=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "cleaned CSV dates strictly parse (YYYY-MM-DD): orders.order_date",
+   "passed": true,
+   "detail": "unparseable=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "cleaned CSV dates strictly parse (YYYY-MM-DD): payments.payment_date",
+   "passed": true,
+   "detail": "unparseable=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "cleaned CSV dates strictly parse (YYYY-MM-DD): returns.return_date",
+   "passed": true,
+   "detail": "unparseable=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "cleaned CSV dates strictly parse (YYYY-MM-DD): marketing_campaigns.start_date",
+   "passed": true,
+   "detail": "unparseable=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "cleaned CSV dates strictly parse (YYYY-MM-DD): marketing_campaigns.end_date",
+   "passed": true,
+   "detail": "unparseable=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "cleaned CSV dates strictly parse (YYYY-MM-DD): website_sessions.session_date",
+   "passed": true,
+   "detail": "unparseable=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "valid dates: orders.order_date within [history_start, today]",
+   "passed": true,
+   "detail": "violations=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "valid dates: customers.signup_date within [history_start-200d, today]",
+   "passed": true,
+   "detail": "violations=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "valid dates: website_sessions.session_date within [history_start, today]",
+   "passed": true,
+   "detail": "violations=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "valid dates: marketing_campaigns: start in window and end >= start",
+   "passed": true,
+   "detail": "violations=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "valid dates: payments.payment_date is 0-1 day after its order",
+   "passed": true,
+   "detail": "violations=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "valid dates: returns.return_date is 2-14 days after its order",
+   "passed": true,
+   "detail": "violations=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "valid dates: no payment dated after the dataset's 'today'",
+   "passed": false,
+   "detail": "violations=11",
+   "severity": "warning"
+  },
+  {
+   "category": "run2",
+   "name": "valid dates: no return dated after the dataset's 'today'",
+   "passed": false,
+   "detail": "violations=7",
+   "severity": "warning"
+  },
+  {
+   "category": "run2",
+   "name": "allowed range: orders.quantity in [1, 2, 3, 4]",
+   "passed": true,
+   "detail": "violations=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "allowed range: orders.discount in {0,0.05,0.1,0.15,0.2}",
+   "passed": true,
+   "detail": "violations=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "allowed range: orders.shipping_cost within [0,150]",
+   "passed": true,
+   "detail": "violations=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "allowed range: orders.order_status allowed",
+   "passed": true,
+   "detail": "violations=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "allowed range: customers.age in [18,65]",
+   "passed": true,
+   "detail": "violations=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "allowed range: customers.state is a known state",
+   "passed": true,
+   "detail": "violations=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "allowed range: customers.city is a known city or 'Unknown'",
+   "passed": true,
+   "detail": "violations=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "allowed range: products.category is canonical",
+   "passed": true,
+   "detail": "violations=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "allowed range: products.brand is a known brand or 'Unknown'",
+   "passed": true,
+   "detail": "violations=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "allowed range: products.unit_cost within category price range",
+   "passed": true,
+   "detail": "violations=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "allowed range: products.selling_price = unit_cost x [1.2,1.8]",
+   "passed": true,
+   "detail": "violations=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "allowed range: payments.amount = price x qty x (1-discount)",
+   "passed": true,
+   "detail": "violations=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "allowed range: returns.refund_amount = price x qty x (1-discount)",
+   "passed": true,
+   "detail": "violations=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "allowed range: marketing: spend>=0, conversions<=clicks<=impressions, Organic spend=0",
+   "passed": true,
+   "detail": "violations=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "allowed range: sessions: pages>=1, duration>=0, purchased => added_to_cart, device known/'Unknown'",
+   "passed": true,
+   "detail": "violations=0",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "customer_risk has one row per customer",
+   "passed": true,
+   "detail": "2000 vs 2000",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "load fidelity (cleaned CSV == DB rows & column aggregates): customers",
+   "passed": true,
+   "detail": "",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "load fidelity (cleaned CSV == DB rows & column aggregates): products",
+   "passed": true,
+   "detail": "",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "load fidelity (cleaned CSV == DB rows & column aggregates): orders",
+   "passed": true,
+   "detail": "",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "load fidelity (cleaned CSV == DB rows & column aggregates): payments",
+   "passed": true,
+   "detail": "",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "load fidelity (cleaned CSV == DB rows & column aggregates): returns",
+   "passed": true,
+   "detail": "",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "load fidelity (cleaned CSV == DB rows & column aggregates): marketing_campaigns",
+   "passed": true,
+   "detail": "",
+   "severity": "error"
+  },
+  {
+   "category": "run2",
+   "name": "load fidelity (cleaned CSV == DB rows & column aggregates): website_sessions",
+   "passed": true,
+   "detail": "",
+   "severity": "error"
+  },
+  {
+   "category": "reproducibility",
+   "name": "run 1 and run 2 produce identical outputs",
+   "passed": true,
+   "detail": "",
+   "severity": "error"
+  },
+  {
+   "category": "reproducibility",
+   "name": "regenerated raw CSVs are byte-identical to the committed data/raw/",
+   "passed": true,
+   "detail": "",
+   "severity": "error"
+  },
+  {
+   "category": "cleaning report",
+   "name": "row accounting adds up (raw - removed/dropped = cleaned): customers",
+   "passed": true,
+   "detail": "2015 - 15 != 2000",
+   "severity": "error"
+  },
+  {
+   "category": "cleaning report",
+   "name": "row accounting adds up (raw - removed/dropped = cleaned): products",
+   "passed": true,
+   "detail": "150 - 0 != 150",
+   "severity": "error"
+  },
+  {
+   "category": "cleaning report",
+   "name": "row accounting adds up (raw - removed/dropped = cleaned): orders",
+   "passed": true,
+   "detail": "5020 - 33 != 4987",
+   "severity": "error"
+  },
+  {
+   "category": "cleaning report",
+   "name": "row accounting adds up (raw - removed/dropped = cleaned): payments",
+   "passed": true,
+   "detail": "5020 - 33 != 4987",
+   "severity": "error"
+  },
+  {
+   "category": "cleaning report",
+   "name": "row accounting adds up (raw - removed/dropped = cleaned): returns",
+   "passed": true,
+   "detail": "298 - 1 != 297",
+   "severity": "error"
+  },
+  {
+   "category": "cleaning report",
+   "name": "row accounting adds up (raw - removed/dropped = cleaned): marketing_campaigns",
+   "passed": true,
+   "detail": "24 - 0 != 24",
+   "severity": "error"
+  },
+  {
+   "category": "cleaning report",
+   "name": "row accounting adds up (raw - removed/dropped = cleaned): website_sessions",
+   "passed": true,
+   "detail": "15000 - 0 != 15000",
+   "severity": "error"
+  },
+  {
+   "category": "cleaning report",
+   "name": "report's cleaned count == rows in cleaned CSV: customers",
+   "passed": true,
+   "detail": "report=2000 csv=2000",
+   "severity": "error"
+  },
+  {
+   "category": "cleaning report",
+   "name": "report's raw count == rows in raw CSV: customers",
+   "passed": true,
+   "detail": "report=2015 csv=2015",
+   "severity": "error"
+  },
+  {
+   "category": "cleaning report",
+   "name": "report's cleaned count == rows in cleaned CSV: products",
+   "passed": true,
+   "detail": "report=150 csv=150",
+   "severity": "error"
+  },
+  {
+   "category": "cleaning report",
+   "name": "report's raw count == rows in raw CSV: products",
+   "passed": true,
+   "detail": "report=150 csv=150",
+   "severity": "error"
+  },
+  {
+   "category": "cleaning report",
+   "name": "report's cleaned count == rows in cleaned CSV: orders",
+   "passed": true,
+   "detail": "report=4987 csv=4987",
+   "severity": "error"
+  },
+  {
+   "category": "cleaning report",
+   "name": "report's raw count == rows in raw CSV: orders",
+   "passed": true,
+   "detail": "report=5020 csv=5020",
+   "severity": "error"
+  },
+  {
+   "category": "cleaning report",
+   "name": "report's cleaned count == rows in cleaned CSV: payments",
+   "passed": true,
+   "detail": "report=4987 csv=4987",
+   "severity": "error"
+  },
+  {
+   "category": "cleaning report",
+   "name": "report's raw count == rows in raw CSV: payments",
+   "passed": true,
+   "detail": "report=5020 csv=5020",
+   "severity": "error"
+  },
+  {
+   "category": "cleaning report",
+   "name": "report's cleaned count == rows in cleaned CSV: returns",
+   "passed": true,
+   "detail": "report=297 csv=297",
+   "severity": "error"
+  },
+  {
+   "category": "cleaning report",
+   "name": "report's raw count == rows in raw CSV: returns",
+   "passed": true,
+   "detail": "report=298 csv=298",
+   "severity": "error"
+  },
+  {
+   "category": "cleaning report",
+   "name": "report's cleaned count == rows in cleaned CSV: marketing_campaigns",
+   "passed": true,
+   "detail": "report=24 csv=24",
+   "severity": "error"
+  },
+  {
+   "category": "cleaning report",
+   "name": "report's raw count == rows in raw CSV: marketing_campaigns",
+   "passed": true,
+   "detail": "report=24 csv=24",
+   "severity": "error"
+  },
+  {
+   "category": "cleaning report",
+   "name": "report's cleaned count == rows in cleaned CSV: website_sessions",
+   "passed": true,
+   "detail": "report=15000 csv=15000",
+   "severity": "error"
+  },
+  {
+   "category": "cleaning report",
+   "name": "report's raw count == rows in raw CSV: website_sessions",
+   "passed": true,
+   "detail": "report=15000 csv=15000",
+   "severity": "error"
+  },
+  {
+   "category": "ground truth",
+   "name": "manifest raw row counts match raw CSVs",
+   "passed": true,
+   "detail": "",
+   "severity": "error"
+  },
+  {
+   "category": "ground truth",
+   "name": "no unexplained record loss: customers",
+   "passed": true,
+   "detail": "truth=2000 kept=2000 lost-by-design=0 unexplained=0",
+   "severity": "error"
+  },
+  {
+   "category": "ground truth",
+   "name": "no phantom records: customers",
+   "passed": true,
+   "detail": "phantom=0",
+   "severity": "error"
+  },
+  {
+   "category": "ground truth",
+   "name": "no valid value altered (cleaned == truth outside injected cells): customers",
+   "passed": true,
+   "detail": "cells compared=14000 unexpected diffs=0 sample=[]",
+   "severity": "error"
+  },
+  {
+   "category": "ground truth",
+   "name": "no unexplained record loss: products",
+   "passed": true,
+   "detail": "truth=150 kept=150 lost-by-design=0 unexplained=0",
+   "severity": "error"
+  },
+  {
+   "category": "ground truth",
+   "name": "no phantom records: products",
+   "passed": true,
+   "detail": "phantom=0",
+   "severity": "error"
+  },
+  {
+   "category": "ground truth",
+   "name": "no valid value altered (cleaned == truth outside injected cells): products",
+   "passed": true,
+   "detail": "cells compared=900 unexpected diffs=0 sample=[]",
+   "severity": "error"
+  },
+  {
+   "category": "ground truth",
+   "name": "no unexplained record loss: orders",
+   "passed": true,
+   "detail": "truth=5000 kept=4987 lost-by-design=13 unexplained=0",
+   "severity": "error"
+  },
+  {
+   "category": "ground truth",
+   "name": "no phantom records: orders",
+   "passed": true,
+   "detail": "phantom=0",
+   "severity": "error"
+  },
+  {
+   "category": "ground truth",
+   "name": "no valid value altered (cleaned == truth outside injected cells): orders",
+   "passed": true,
+   "detail": "cells compared=39896 unexpected diffs=0 sample=[]",
+   "severity": "error"
+  },
+  {
+   "category": "ground truth",
+   "name": "no unexplained record loss: payments",
+   "passed": true,
+   "detail": "truth=5020 kept=4987 lost-by-design=33 unexplained=0",
+   "severity": "error"
+  },
+  {
+   "category": "ground truth",
+   "name": "no phantom records: payments",
+   "passed": true,
+   "detail": "phantom=0",
+   "severity": "error"
+  },
+  {
+   "category": "ground truth",
+   "name": "no valid value altered (cleaned == truth outside injected cells): payments",
+   "passed": true,
+   "detail": "cells compared=24935 unexpected diffs=0 sample=[]",
+   "severity": "error"
+  },
+  {
+   "category": "ground truth",
+   "name": "no unexplained record loss: returns",
+   "passed": true,
+   "detail": "truth=298 kept=297 lost-by-design=1 unexplained=0",
+   "severity": "error"
+  },
+  {
+   "category": "ground truth",
+   "name": "no phantom records: returns",
+   "passed": true,
+   "detail": "phantom=0",
+   "severity": "error"
+  },
+  {
+   "category": "ground truth",
+   "name": "no valid value altered (cleaned == truth outside injected cells): returns",
+   "passed": true,
+   "detail": "cells compared=1188 unexpected diffs=0 sample=[]",
+   "severity": "error"
+  },
+  {
+   "category": "ground truth",
+   "name": "no unexplained record loss: marketing_campaigns",
+   "passed": true,
+   "detail": "truth=24 kept=24 lost-by-design=0 unexplained=0",
+   "severity": "error"
+  },
+  {
+   "category": "ground truth",
+   "name": "no phantom records: marketing_campaigns",
+   "passed": true,
+   "detail": "phantom=0",
+   "severity": "error"
+  },
+  {
+   "category": "ground truth",
+   "name": "no valid value altered (cleaned == truth outside injected cells): marketing_campaigns",
+   "passed": true,
+   "detail": "cells compared=192 unexpected diffs=0 sample=[]",
+   "severity": "error"
+  },
+  {
+   "category": "ground truth",
+   "name": "no unexplained record loss: website_sessions",
+   "passed": true,
+   "detail": "truth=15000 kept=15000 lost-by-design=0 unexplained=0",
+   "severity": "error"
+  },
+  {
+   "category": "ground truth",
+   "name": "no phantom records: website_sessions",
+   "passed": true,
+   "detail": "phantom=0",
+   "severity": "error"
+  },
+  {
+   "category": "ground truth",
+   "name": "no valid value altered (cleaned == truth outside injected cells): website_sessions",
+   "passed": true,
+   "detail": "cells compared=120000 unexpected diffs=0 sample=[]",
+   "severity": "error"
+  },
+  {
+   "category": "detection",
+   "name": "CUST_AGE_MISSING: detected (40) == actually injected (40)",
+   "passed": true,
+   "detail": "",
+   "severity": "error"
+  },
+  {
+   "category": "resolution",
+   "name": "CUST_AGE_MISSING: all 40 resolved, none unresolved/damaged/collateral",
+   "passed": true,
+   "detail": "unresolved=0 damaged=0 collateral=0",
+   "severity": "error"
+  },
+  {
+   "category": "detection",
+   "name": "CUST_AGE_OUTLIER: detected (6) == actually injected (6)",
+   "passed": true,
+   "detail": "",
+   "severity": "error"
+  },
+  {
+   "category": "resolution",
+   "name": "CUST_AGE_OUTLIER: all 6 resolved, none unresolved/damaged/collateral",
+   "passed": true,
+   "detail": "unresolved=0 damaged=0 collateral=0",
+   "severity": "error"
+  },
+  {
+   "category": "detection",
+   "name": "CUST_STATE_CASING: detected (78) == actually injected (78)",
+   "passed": true,
+   "detail": "",
+   "severity": "error"
+  },
+  {
+   "category": "resolution",
+   "name": "CUST_STATE_CASING: all 78 resolved, none unresolved/damaged/collateral",
+   "passed": true,
+   "detail": "unresolved=0 damaged=0 collateral=0",
+   "severity": "error"
+  },
+  {
+   "category": "detection",
+   "name": "CUST_CITY_MISSING: detected (20) == actually injected (20)",
+   "passed": true,
+   "detail": "",
+   "severity": "error"
+  },
+  {
+   "category": "resolution",
+   "name": "CUST_CITY_MISSING: all 20 resolved, none unresolved/damaged/collateral",
+   "passed": true,
+   "detail": "unresolved=0 damaged=0 collateral=0",
+   "severity": "error"
+  },
+  {
+   "category": "detection",
+   "name": "CUST_DUPLICATE_ROWS: detected (15) == actually injected (15)",
+   "passed": true,
+   "detail": "",
+   "severity": "error"
+  },
+  {
+   "category": "resolution",
+   "name": "CUST_DUPLICATE_ROWS: all 15 resolved, none unresolved/damaged/collateral",
+   "passed": true,
+   "detail": "unresolved=0 damaged=0 collateral=0",
+   "severity": "error"
+  },
+  {
+   "category": "detection",
+   "name": "PROD_CATEGORY_CASING: detected (11) == actually injected (11)",
+   "passed": true,
+   "detail": "",
+   "severity": "error"
+  },
+  {
+   "category": "resolution",
+   "name": "PROD_CATEGORY_CASING: all 11 resolved, none unresolved/damaged/collateral",
+   "passed": true,
+   "detail": "unresolved=0 damaged=0 collateral=0",
+   "severity": "error"
+  },
+  {
+   "category": "detection",
+   "name": "PROD_BRAND_MISSING: detected (4) == actually injected (4)",
+   "passed": true,
+   "detail": "",
+   "severity": "error"
+  },
+  {
+   "category": "resolution",
+   "name": "PROD_BRAND_MISSING: all 4 resolved, none unresolved/damaged/collateral",
+   "passed": true,
+   "detail": "unresolved=0 damaged=0 collateral=0",
+   "severity": "error"
+  },
+  {
+   "category": "detection",
+   "name": "ORD_NEGATIVE_QTY: detected (8) == actually injected (8)",
+   "passed": true,
+   "detail": "",
+   "severity": "error"
+  },
+  {
+   "category": "resolution",
+   "name": "ORD_NEGATIVE_QTY: all 8 resolved, none unresolved/damaged/collateral",
+   "passed": true,
+   "detail": "unresolved=0 damaged=0 collateral=0",
+   "severity": "error"
+  },
+  {
+   "category": "detection",
+   "name": "ORD_INVALID_DATE: detected (5) == actually injected (5)",
+   "passed": true,
+   "detail": "",
+   "severity": "error"
+  },
+  {
+   "category": "resolution",
+   "name": "ORD_INVALID_DATE: all 5 resolved, none unresolved/damaged/collateral",
+   "passed": true,
+   "detail": "unresolved=0 damaged=0 collateral=0",
+   "severity": "error"
+  },
+  {
+   "category": "detection",
+   "name": "ORD_ORPHAN_CUSTOMER: detected (4) == actually injected (4)",
+   "passed": true,
+   "detail": "",
+   "severity": "error"
+  },
+  {
+   "category": "resolution",
+   "name": "ORD_ORPHAN_CUSTOMER: all 4 resolved, none unresolved/damaged/collateral",
+   "passed": true,
+   "detail": "unresolved=0 damaged=0 collateral=0",
+   "severity": "error"
+  },
+  {
+   "category": "detection",
+   "name": "ORD_ORPHAN_PRODUCT: detected (4) == actually injected (4)",
+   "passed": true,
+   "detail": "",
+   "severity": "error"
+  },
+  {
+   "category": "resolution",
+   "name": "ORD_ORPHAN_PRODUCT: all 4 resolved, none unresolved/damaged/collateral",
+   "passed": true,
+   "detail": "unresolved=0 damaged=0 collateral=0",
+   "severity": "error"
+  },
+  {
+   "category": "detection",
+   "name": "ORD_DUPLICATE_ROWS: detected (20) == actually injected (20)",
+   "passed": true,
+   "detail": "",
+   "severity": "error"
+  },
+  {
+   "category": "resolution",
+   "name": "ORD_DUPLICATE_ROWS: all 20 resolved, none unresolved/damaged/collateral",
+   "passed": true,
+   "detail": "unresolved=0 damaged=0 collateral=0",
+   "severity": "error"
+  },
+  {
+   "category": "detection",
+   "name": "PAY_DUPLICATE_PER_ORDER: detected (20) == actually injected (20)",
+   "passed": true,
+   "detail": "",
+   "severity": "error"
+  },
+  {
+   "category": "resolution",
+   "name": "PAY_DUPLICATE_PER_ORDER: all 20 resolved, none unresolved/damaged/collateral",
+   "passed": true,
+   "detail": "unresolved=0 damaged=0 collateral=0",
+   "severity": "error"
+  },
+  {
+   "category": "detection",
+   "name": "PAY_AMOUNT_MISSING: detected (50) == actually injected (50)",
+   "passed": true,
+   "detail": "",
+   "severity": "error"
+  },
+  {
+   "category": "resolution",
+   "name": "PAY_AMOUNT_MISSING: all 50 resolved, none unresolved/damaged/collateral",
+   "passed": true,
+   "detail": "unresolved=0 damaged=0 collateral=0",
+   "severity": "error"
+  },
+  {
+   "category": "detection",
+   "name": "RET_NEGATIVE_REFUND: detected (3) == actually injected (3)",
+   "passed": true,
+   "detail": "",
+   "severity": "error"
+  },
+  {
+   "category": "resolution",
+   "name": "RET_NEGATIVE_REFUND: all 3 resolved, none unresolved/damaged/collateral",
+   "passed": true,
+   "detail": "unresolved=0 damaged=0 collateral=0",
+   "severity": "error"
+  },
+  {
+   "category": "detection",
+   "name": "SESS_DEVICE_MISSING: detected (150) == actually injected (150)",
+   "passed": true,
+   "detail": "",
+   "severity": "error"
+  },
+  {
+   "category": "resolution",
+   "name": "SESS_DEVICE_MISSING: all 150 resolved, none unresolved/damaged/collateral",
+   "passed": true,
+   "detail": "unresolved=0 damaged=0 collateral=0",
+   "severity": "error"
+  }
+ ],
+ "elapsed_total_s": 58
+}

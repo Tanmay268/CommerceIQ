@@ -80,8 +80,10 @@ def clean_customers() -> pd.DataFrame:
     df = df.drop_duplicates()
     log(f"- Removed {dupes} exact duplicate rows")
 
+    state_before = df["state"].copy()
     df["state"] = df["state"].apply(normalize_state)
-    log("- Normalized inconsistent state casing/spelling (e.g. 'TAMILNADU' -> 'Tamil Nadu')")
+    state_fixed = (state_before != df["state"]).sum()
+    log(f"- Normalized {state_fixed} inconsistent state casing/spelling values (e.g. 'TAMILNADU' -> 'Tamil Nadu')")
 
     missing_city = df["city"].isna().sum()
     df["city"] = df["city"].fillna("Unknown")
@@ -114,9 +116,11 @@ def clean_products() -> pd.DataFrame:
     log(f"- Removed {dupes} exact duplicate rows")
 
     before = df["category"].nunique()
+    category_before = df["category"].copy()
     df["category"] = df["category"].apply(normalize_category)
+    category_fixed = (category_before != df["category"]).sum()
     after = df["category"].nunique()
-    log(f"- Standardized category text: {before} distinct raw spellings -> {after} canonical categories")
+    log(f"- Standardized {category_fixed} category values: {before} distinct raw spellings -> {after} canonical categories")
 
     missing_brand = df["brand"].isna().sum()
     df["brand"] = df["brand"].fillna("Unknown")
@@ -173,6 +177,14 @@ def clean_payments(orders: pd.DataFrame, products: pd.DataFrame) -> pd.DataFrame
     df = df[df["order_id"].isin(orders["order_id"])]
     orphan = before - len(df)
     log(f"- Dropped {orphan} rows referencing an order_id no longer present after order cleaning")
+
+    # One payment row is generated per order row, so every duplicated order left a
+    # second payment for the same order_id behind (different payment_id, so
+    # drop_duplicates() can't see it). Keep the first payment per order.
+    before = len(df)
+    df = df.drop_duplicates(subset="order_id", keep="first")
+    dup_payments = before - len(df)
+    log(f"- Removed {dup_payments} duplicate payment rows (same order_id paid twice, left over from duplicated orders)")
 
     price_lookup = products.drop_duplicates("product_id").set_index("product_id")["selling_price"].to_dict()
     order_lookup = orders.set_index("order_id")[["product_id", "quantity", "discount"]]

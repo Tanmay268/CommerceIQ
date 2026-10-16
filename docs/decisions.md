@@ -74,6 +74,66 @@ known-correct answer.
 "messiness" is fully controlled and doesn't risk the pipeline breaking in
 unpredictable ways.
 
+**Caveat found later (see 1.4):** the *nominal* counts the generator prints
+overstate what it actually corrupts, and a few injectors always pick the same
+value, so the injected problems are less varied than they look.
+
+---
+
+### 1.4 Validate the pipeline against a recorded ground truth
+**Decision:** `generate_data.py` now also writes `data/ground_truth/` (every
+table as it looked *before* corruption, plus a manifest listing each cell it
+changed). `src/validate_pipeline.py` runs the whole pipeline twice from an
+empty, throwaway Postgres container and scores the result against that truth.
+
+**Why:** "I injected 15 duplicates and the cleaner removed 15" is a claim, not
+evidence — it says nothing about whether cleaning damaged valid data, dropped
+real records, or behaves the same twice. The ground truth makes each of those
+measurable. The recording is pure bookkeeping (no extra random draws), so the
+raw CSVs stayed byte-identical.
+
+**What it found** (all fixed except where noted):
+- **Duplicate payments.** The generator creates one payment per *order row*, so
+  each of the 20 duplicated orders also got a second payment with the same
+  `order_id`. `drop_duplicates()` could not see them (different `payment_id`),
+  so the cleaned `payments` had 5,007 rows for 4,987 orders. No current query,
+  dashboard page or Power BI table reads `payments`, so no reported number was
+  wrong — but any future `SUM(amount)` would have double-counted 20 orders.
+  Fixed in `clean_data.py` (keep the first payment per order); now 4,987.
+- **Non-deterministic export.** Two runs from an empty database produced
+  identical tables but different `DimCustomer.csv` / `DimChannel.csv`, because
+  the export queries had no `ORDER BY`. Added.
+- **The report didn't count two fixes.** State-casing and category-casing
+  fixes were logged without a number. They are counted now (78 and 11).
+- **Nominal ≠ actual.** The generator's summary says ~100 state values and 12
+  categories are corrupted; only 78 and 11 actually changed (some injector
+  variants return the original value). Real total: 418 injected, not 441.
+- **Low variety (not changed).** Each `random.choice([...])` is evaluated once,
+  so all 6 age outliers are `0` and all 5 bad order dates are the same empty
+  string. The cleaner is therefore tested against less variety than the docs
+  suggest.
+- **Future-dated events (not changed).** 11 payments and 7 returns are dated
+  after the dataset's "today" because the lag isn't capped. Left as-is because
+  capping would change the committed dataset; reported as warnings.
+
+**What it showed about the cleaning:** all 418 injected issues were detected
+(418/418); 185 were restored to the exact true value, 220 were replaced by a
+documented stand-in (`'Unknown'` / median age, true value unrecoverable), 13
+were dropped on purpose; none were left unresolved or damaged, and 0 of
+201,111 valid cells compared against the truth were altered. The 13 dropped
+rows are legitimate orders (0.26% of 5,000) whose date/FK was corrupted.
+
+**Alternatives considered:** asserting only the generator's printed counts
+(circular — it can't catch the payments bug); validating against the Neon
+database (would drop the tables behind the live dashboard); a mocked or
+SQLite database (wouldn't exercise the real schema, FKs or loader).
+
+**Trade-off accepted:** the validator needs Docker and takes about a minute
+for two runs, so it lives outside `run_all.py`. The ground truth is only as
+good as the generator's own bookkeeping — a corruption it fails to record is
+invisible to the validator; the "cells outside injected cells must equal the
+truth" check limits, but doesn't eliminate, that risk.
+
 ---
 
 ## 2. Database & infrastructure decisions
