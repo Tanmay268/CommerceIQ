@@ -201,7 +201,8 @@ synthetic data.
 **Decision:** `src/rfm.py` computes RFM scores and maps them to named
 segments (Champions, At Risk, etc.) using pandas — even though the exact
 same metric is also demonstrated in pure SQL (`sql/05_advanced_analysis.sql`,
-using `NTILE()` window functions).
+using the same tie-aware rank formula — originally `NTILE()`, which split tied
+values arbitrarily; see 3.6).
 
 **Why:** The RFM *metrics* (recency/frequency/monetary, quintile scoring)
 are naturally set-based and SQL does them well. But the *score-to-segment
@@ -214,6 +215,44 @@ problem, rather than forcing one language to do both.
 in two places conceptually (SQL computes the same numbers separately, for
 demonstration) — a minor duplication, clearly commented in the SQL file so
 it's not mistaken for the dashboard's actual data source.
+
+---
+
+### 3.6 Segments and recommendations validated; tie-aware scoring, a new segment, statistically gated advice
+**Decision:** `src/validate_segmentation.py` tests RFM scoring/segments, churn tiers and every recommendation; the
+defects it found were fixed in `rfm.py`, `generate_insights.py`, `churn.py` (constants only) and `sql/05` Q26.
+
+**What it found (real data, before the fix):**
+- **Recent customers labelled "Lost".** The segment rules were an `if` chain with gaps: any combination not matched above
+  (e.g. recency score 3 with one order, or recency ≥ 4 with 3 orders and low spend) fell through to "Lost Customers". 174 of the
+  408 "Lost" customers (43%) had a recency score of 3 or more, and 13 of the 125 score combinations were affected. Fix: an
+  eighth segment, **Need Attention**, for the residual recent customers; "Lost" is now only recency ≤ 2 with a single order.
+- **Ties split arbitrarily.** Frequency was scored with `rank(method='first')`, so two customers with the same order count got
+  different scores depending on `customer_id` order: 516 customers, and 41 of 136 identical (recency score, order count, spend
+  score) cells contained more than one segment. `pd.qcut` on recency also raised "Bin edges must be unique" when many customers
+  shared a value, and the whole step crashed on an empty order set. Fix: scoring is a function of the value's rank only —
+  `min(5, 5·(2·rank_min + ties − 2) // (2N) + 1)` in integer arithmetic — so equal values score equally, nothing raises, and one
+  customer (or all-identical customers) score a neutral 3. The same formula is reproduced in SQL (Q26), so the pure-SQL scores now
+  equal `customer_rfm` for every customer. Cost: the frequency score has gaps (no customer scores 2 because 520 share exactly
+  2 orders) and bucket sizes are uneven — the honest consequence of ties. 406 of 1,800 customers changed segment.
+- **Recommendations without evidence.** On the real data two of four were noise: "shift budget toward Email" (8.38% vs 8.29%
+  conversion, p = 0.90) and "investigate the Desktop checkout" (32.0% vs 32.4%, p = 0.91). Also: "Organic" was excluded by a
+  hard-coded name (a zero-spend channel with another name, or a NULL channel, would have won); there were no minimum sample sizes;
+  a channel or device could be compared with itself; "lowest margin among top categories" was computed over all categories, and
+  an 'Unknown' or tiny category could win. Fix: channels must carry spend and ≥ 100 sessions, devices need ≥ 50 cart sessions,
+  categories need ≥ 5% of revenue and a margin ≥ 2 pp below the blended margin, placeholders (`Unknown`, NULL, …) never win, and a rate
+  difference must pass a pooled two-proportion z-test at a Bonferroni-adjusted 5% level — otherwise the finding says "No
+  recommendation" and why. Every finding now carries its sources, exact SQL, returned rows and decision rule
+  (`reports/business_insights_evidence.json`), and the validator re-runs the SQL and reproduces the numbers from `data/cleaned`.
+- **Churn tiers: no defect.** 52 (days, orders) combinations at 29/30/31, 89/90/91 and 179/180/181 days, 30 boundary customers
+  through the database, cancelled-after and cancelled-only customers, and Q29 all matched. The thresholds are now named constants in
+  `churn.py`, and a test fails if Q29's SQL drifts from them.
+
+**Trade-offs accepted:** the 5% / 2 pp / 100-session / 50-cart thresholds are judgement calls (documented in `generate_insights.py`);
+the new segment changes counts on the dashboard and Power BI (regenerated here, but notebook 02's saved outputs were not re-executed);
+suppressing recommendations means the insights page now often says less. That is the point, but it is a visible change.
+
+**Not validated:** whether the segment *definitions* suit the business, or whether the recommended actions would work.
 
 ---
 
@@ -257,6 +296,19 @@ advanced add-on to the core project. To respect that, `forecasting.py`
 reads from the core pipeline's output and writes to its own table, but no
 other module (RFM, churn, SQL, dashboard core pages) depends on it — if it
 were removed or broke, everything else would keep working.
+
+**Accuracy, measured (preliminary):** `src/backtest_forecast.py` does a rolling-origin backtest
+(train on earlier months only, forecast the next 1–3) over the 11 usable months: 5 origins,
+12 forecast points per method. Holt's MAE is ₹476k / WAPE 8.3%; the 3-month moving average it
+was compared with scores ₹433k / 7.5%, naive 4.5%, historical mean 4.3% and drift 3.6%. **Holt
+beat none of the four baselines** (error ~10% above the moving average, ~2.3× the best baseline),
+and it was not better at the two other training-window sizes tried. So "the forecast landed near
+the baseline" below was a sanity check, not evidence of accuracy. Probable cause: the generator
+builds in no trend, and Holt extrapolates one from noise (hypothesis; 12 points can't prove it).
+No-leakage and partial-month checks pass; keeping the partial first month in training
+doubles Holt's error (WAPE 16.0% vs 8.3%), which gives the bug fix below a number. **Not done:**
+swapping the production model. With this little data the evidence is too thin to say a simpler
+method is better in general; the forecast should be presented as indicative.
 
 **Bug found and fixed during build:** The first forecast came out
 oddly high (₹6.9-7.2M vs. a ₹5.5M moving-average baseline). Root cause:
@@ -376,6 +428,48 @@ at real production volume, filtering should be pushed down into SQL
 `WHERE` clauses instead of pulled into memory. This is a deliberate,
 scale-appropriate choice, not an oversight (see `decisions.md §6.2` below
 for how this would change).
+
+**Measured (see 4.4):** at the current volume this is the *faster* design for one user; it
+degrades linearly with data and does not scale with concurrent sessions.
+
+---
+
+### 4.4 Benchmark: in-memory vs SQL-side filtering, and do the indexes help?
+**Decision:** keep the in-memory design and the existing schema indexes for this dataset; do not merge the
+SQL-side experiment. Document the measured crossover so the change is made when the data says so.
+
+**Method:** `src/benchmark_performance.py` on throw-away Postgres containers at 1× (the real data), 10× and
+50× (250k orders, 750k sessions — the most this 15 GB laptop could hold next to the in-memory design).
+The experiment is on branch `experiment/sql-side-filters` (`dashboard/sql_backend.py`, Executive page only):
+6 aggregate queries with bound-parameter filters per interaction. Its results equal the in-memory ones on
+25 filter scenarios × 3 scales before any timing was taken.
+
+**Result (Executive page, 1× / 10× / 50×):**
+- Cold load: in-memory 1.1 / 3.6 / 17.1 s; SQL-side 0.8 / 1.1 / 2.6 s. Memory added: 41 / 198 / 906 MB vs a flat 25 MB.
+  Filter change: 0.23 / 0.50 / 1.88 s vs 0.09 / 0.23 / 0.43 s.
+- One session, sustained: in-memory is faster at every scale (100 / 20 / 3.8 ops/s vs 48 / 13 / 2.8) — no query round trips.
+- 16 concurrent sessions: in-memory p95 588 / 1,419 / 6,670 ms, 78 / 18 / 3.5 ops/s; SQL-side p95 107 / 543 / 3,057 ms,
+  217 / 84 / 13.8 ops/s. In-memory throughput does not rise with sessions (one process, GIL). SQL-side moves the work to the
+  database: ≈ 2.3 / 9.9 / 10.9 cores busy (of 16 threads) at 16 sessions. 0 errors in any run.
+- **Indexes:** 4 of 13 queries improved at every scale — the selective lookups (50×: customer's orders 24 → 0.1 ms, one
+  month's revenue 32 → 16 ms, one week of sessions 36 → 11 ms, one order's payments 26 → 0.1 ms). The 9 aggregate / full-scan
+  queries, including the dashboard's loader query, were unchanged (50×: Q1 601 → 583 ms): the planner chose sequential scans and
+  was right to. Extra candidate indexes helped one query (a covering index on sessions, −72%) and did nothing for the rest.
+  Schema indexes cost 30 MB of 213 MB (50×) and 2.9 s to build.
+
+**Why not switch:** at the real 1× volume the in-memory design wins for a single user and uses 41 MB. The shipped app
+issues no selective queries, so its indexes currently serve only ad-hoc SQL. In the closed-loop test the SQL-side design wins
+on throughput and p95 from 4 sessions at *every* scale, but those sessions click with zero think time, which is far heavier
+than real users. As a rough capacity model (an estimate, not a measurement): if a user triggers one recompute per ~10 s, the
+in-memory design's sustained throughput at 16 sessions (78 / 18 / 3.5 ops/s) supports on the order of 780 / 180 / 35 users at
+1× / 10× / 50×. So the in-memory design is ample for the current data and a handful of users, and starts to be the wrong choice
+around 10×–50× data (cold load and memory, which scale linearly) or a few dozen simultaneous users.
+
+**What I did not test / caveats:** one laptop with other applications open (1.9–2.8 GB RAM free), warm caches only,
+simulated sessions in one process (no browser or websocket), uniform synthetic data (selective queries look better than on
+skewed keys), one page ported to SQL. The in-memory baseline is not tuned (it copies the whole 28-column frame on every
+filter); categorical dtypes or column pruning could narrow the gap, and the SQL-side version re-scans `orders` six times
+per interaction (a single grouping-sets query or a materialised view would cut database load). Both are unmeasured.
 
 ---
 

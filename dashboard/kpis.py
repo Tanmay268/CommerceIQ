@@ -46,6 +46,24 @@ def executive_kpis(sales_completed: pd.DataFrame, returns_all: pd.DataFrame) -> 
             "refunds": refunds, "net_revenue": revenue - refunds}
 
 
+def executive_charts(sales_completed: pd.DataFrame) -> dict:
+    """The four aggregates behind the Executive page charts."""
+    monthly = (
+        sales_completed.assign(month=sales_completed["order_date"].dt.to_period("M").dt.to_timestamp())
+        .groupby("month", as_index=False)["revenue"].sum()
+    )
+    by_category = sales_completed.groupby("category", as_index=False)["revenue"].sum().sort_values("revenue", ascending=False)
+    top_products = (
+        sales_completed.groupby("product_name", as_index=False)["revenue"].sum()
+        .sort_values("revenue", ascending=False).head(10)
+    )
+    by_state = (
+        sales_completed.groupby("state", as_index=False)["revenue"].sum()
+        .sort_values("revenue", ascending=False).head(10)
+    )
+    return {"monthly": monthly, "by_category": by_category, "top_products": top_products, "by_state": by_state}
+
+
 def customer_kpis(sales_completed: pd.DataFrame, customers_all: pd.DataFrame) -> dict:
     filtered_customer_ids = set(sales_completed["customer_id"].unique())
     customers = customers_all[customers_all["customer_id"].isin(filtered_customer_ids)]

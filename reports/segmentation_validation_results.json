@@ -1,0 +1,1026 @@
+{
+ "generated": "2026-10-17T00:34:21",
+ "counters": {
+  "cases": 836,
+  "crashes_prevented": 2,
+  "tie_splits_fixed": 1,
+  "triples_misclassified_before": 13,
+  "recs_prevented": 18,
+  "findings_traced": 4,
+  "numbers_traced": 24,
+  "recs_prevented_real": 2,
+  "comparisons": 3800,
+  "customers_checked": 3800,
+  "no_purchase_customers": 200,
+  "lost_recent_before": 174,
+  "tie_affected_before": 516,
+  "resegmented": 406
+ },
+ "extras": {
+  "findings": [
+   {
+    "id": "F1",
+    "title": "Category revenue vs. margin",
+    "status": "recommend",
+    "reason": null,
+    "headline": "**Electronics** generates the highest revenue (\u20b954,036,431), but **Sports** has the lowest margin of the 4 categories with at least 5% of revenue (26.8% vs 29.9% blended; 6.0% of revenue)."
+   },
+   {
+    "id": "F2",
+    "title": "Retention risk",
+    "status": "recommend",
+    "reason": null,
+    "headline": "**10.5%** of customers (211 of 2,000) are classified **At Risk** (more than 90 and up to 180 days since their last order, 3+ completed orders) \u2014 high-value customers going quiet."
+   },
+   {
+    "id": "F3",
+    "title": "Channel efficiency vs. volume",
+    "status": "none",
+    "reason": "difference between Email and Google Ads is within noise",
+    "headline": "Among paid/owned channels, **Email** converts at 8.38% (2,314 sessions) vs **Google Ads** at 8.29% (3,317 sessions, the highest traffic). The difference is not statistically significant (p = 0.90, threshold 0.013). For context, **Organic** (no spend, so not a budget target) converts at 8.82%."
+   },
+   {
+    "id": "F4",
+    "title": "Checkout completion by device",
+    "status": "none",
+    "reason": "completion-rate gap between Desktop and Tablet is within noise",
+    "headline": "**Desktop** has the lowest cart-to-purchase completion rate (32.0%) vs **Tablet** at 32.4%. The difference is not statistically significant (p = 0.91, threshold 0.017)."
+   }
+  ],
+  "legacy_real": {
+   "channel_shift_to": "Email",
+   "device_to_investigate": "Desktop",
+   "channel_p": 0.900974283323736,
+   "device_p": 0.9105877783127737
+  },
+  "rfm_before_after": {
+   "customers": 1800,
+   "segments_before": {
+    "Lost Customers": 408,
+    "At Risk": 403,
+    "Loyal Customers": 293,
+    "Champions": 272,
+    "New Customers": 184,
+    "Potential Loyalists": 160,
+    "Can't Lose Them": 80
+   },
+   "segments_after": {
+    "Loyal Customers": 335,
+    "At Risk": 316,
+    "Lost Customers": 310,
+    "Champions": 290,
+    "Need Attention": 201,
+    "Potential Loyalists": 162,
+    "Can't Lose Them": 96,
+    "New Customers": 90
+   },
+   "lost_before": 408,
+   "lost_but_recency_ge3_before": 174,
+   "customers_with_tie_dependent_frequency_score_before": 516,
+   "identical_cells_with_multiple_segments_before": "41 of 136",
+   "customers_whose_segment_changed": 406
+  }
+ },
+ "prevented": [
+  "F1: an 'Unknown' category with the lowest margin is not recommended (valid lowest = Home)",
+  "F1: a NULL category with the lowest margin is not recommended",
+  "F1: a tiny category (<5% of revenue) with the lowest margin neither wins nor blocks the real answer (Home)",
+  "F1: margins within 2 pp of each other -> no recommendation",
+  "F1: fewer than 3 valid categories -> no recommendation",
+  "F1: every category missing/placeholder -> no recommendation",
+  "F2: zero customers At Risk -> no recommendation (old text would read '0.0% ... 0 of 175')",
+  "F2: empty risk table -> no recommendation, no division by zero",
+  "F3: a zero-spend channel that is not literally named 'Organic' ('Referral') cannot receive budget",
+  "F3: sessions with a NULL channel (15% conversion) are not a channel to shift budget to",
+  "F3: a paid channel with only 40 sessions (50% conversion) is excluded for small sample",
+  "F3: best channel is also the highest-traffic one -> no recommendation (old text compared the channel with itself)",
+  "F3: Email 8.39% vs Google Ads 8.30% (p ~ 0.9) is noise -> no budget shift",
+  "F3: when Organic has the most traffic the comparison anchor is the highest-traffic PAID channel (Google Ads), not Organic",
+  "F3: only one channel with enough traffic -> no recommendation",
+  "F4: 32.0% vs 32.5% completion is noise -> no 'investigate checkout' recommendation",
+  "F4: only one device -> no recommendation (old text compared the device with itself)",
+  "F4: a device with 12 cart sessions (0% completion) is excluded for small sample"
+ ],
+ "checks": [
+  {
+   "section": "A scoring",
+   "name": "hand-calculated: 10 distinct values",
+   "passed": true,
+   "kind": "check",
+   "expected": "[1, 1, 2, 2, 3, 3, 4, 4, 5, 5]",
+   "actual": "[1, 1, 2, 2, 3, 3, 4, 4, 5, 5]",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A scoring",
+   "name": "hand-calculated: tie straddling the 2/3 boundary: [1,2,3,4,4,5,6,7,8,9]",
+   "passed": true,
+   "kind": "check",
+   "expected": "[1, 1, 2, 3, 3, 3, 4, 4, 5, 5]",
+   "actual": "[1, 1, 2, 3, 3, 3, 4, 4, 5, 5]",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A scoring",
+   "name": "hand-calculated: tie straddling the 4/5 boundary: [1..7,8,8,9]... N=10",
+   "passed": true,
+   "kind": "check",
+   "expected": "[1, 1, 2, 2, 3, 3, 4, 5, 5, 5]",
+   "actual": "[1, 1, 2, 2, 3, 3, 4, 5, 5, 5]",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A scoring",
+   "name": "hand-calculated: all 10 values identical",
+   "passed": true,
+   "kind": "check",
+   "expected": "[3, 3, 3, 3, 3, 3, 3, 3, 3, 3]",
+   "actual": "[3, 3, 3, 3, 3, 3, 3, 3, 3, 3]",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A scoring",
+   "name": "hand-calculated: 9 identical + 1 higher",
+   "passed": true,
+   "kind": "check",
+   "expected": "[3, 3, 3, 3, 3, 3, 3, 3, 3, 5]",
+   "actual": "[3, 3, 3, 3, 3, 3, 3, 3, 3, 5]",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A scoring",
+   "name": "hand-calculated: single customer",
+   "passed": true,
+   "kind": "check",
+   "expected": "[3]",
+   "actual": "[3]",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A scoring",
+   "name": "hand-calculated: two customers",
+   "passed": true,
+   "kind": "check",
+   "expected": "[2, 4]",
+   "actual": "[2, 4]",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A scoring",
+   "name": "hand-calculated: three customers",
+   "passed": true,
+   "kind": "check",
+   "expected": "[1, 3, 5]",
+   "actual": "[1, 3, 5]",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A scoring",
+   "name": "hand-calculated: two identical customers",
+   "passed": true,
+   "kind": "check",
+   "expected": "[3, 3]",
+   "actual": "[3, 3]",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A scoring",
+   "name": "hand-calculated: recency (lower is better), 5 customers",
+   "passed": true,
+   "kind": "check",
+   "expected": "[5, 4, 3, 2, 1]",
+   "actual": "[5, 4, 3, 2, 1]",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A scoring",
+   "name": "hand-calculated: recency with a tie (the tied pair shares the mid-rank score)",
+   "passed": true,
+   "kind": "check",
+   "expected": "[5, 4, 4, 2, 1]",
+   "actual": "[5, 4, 4, 2, 1]",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A scoring",
+   "name": "hand-calculated: 90 identical + 10 distinct higher (heavy ties)",
+   "passed": true,
+   "kind": "check",
+   "expected": "[3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]",
+   "actual": "[3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A scoring",
+   "name": "hand-calculated: unsorted input keeps order",
+   "passed": true,
+   "kind": "check",
+   "expected": "[5, 1, 3]",
+   "actual": "[5, 1, 3]",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A scoring",
+   "name": "empty input returns an empty result (no exception)",
+   "passed": true,
+   "kind": "check",
+   "expected": "None",
+   "actual": "None",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A scoring",
+   "name": "old pd.qcut RAISED on 'all customers share one recency value'; new scoring returns scores",
+   "passed": true,
+   "kind": "fix",
+   "expected": "old raises, new ok",
+   "actual": "(True, True)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A scoring",
+   "name": "old pd.qcut RAISED on '60% of customers share one value'; new scoring returns scores",
+   "passed": true,
+   "kind": "fix",
+   "expected": "old raises, new ok",
+   "actual": "(True, True)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A scoring",
+   "name": "old rank-first scoring gave equal frequencies different scores; new scoring gives equal values equal scores",
+   "passed": true,
+   "kind": "fix",
+   "expected": "old splits, new consistent",
+   "actual": "{'old': [1, 1, 2, 2, 3, 3, 4, 4, 5, 5], 'new': [2, 2, 2, 2, 4, 4, 4, 4, 5, 5]}",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "A scoring",
+   "name": "200 random frames x 2 directions (400 cases): scores in 1..5, equal values equal scores, monotone in value",
+   "passed": true,
+   "kind": "check",
+   "expected": "[]",
+   "actual": "[]",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B segments",
+   "name": "all 125 (r,f,m) triples match the independently written rule table (incl. every boundary 1|2, 2|3, 3|4, 4|5)",
+   "passed": true,
+   "kind": "check",
+   "expected": "[]",
+   "actual": "[]",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B segments",
+   "name": "properties over all 125 triples: every triple gets a known segment; 'Lost' only for r<=2 and a single order; recent (r>=3) is never lapsing; lapsed (r<=2) is never active",
+   "passed": true,
+   "kind": "check",
+   "expected": "[]",
+   "actual": "[]",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B segments",
+   "name": "old rules labelled 13 of 125 score combinations with recency >= 3 as 'Lost Customers'; all 13 are now placed in a non-lost segment",
+   "passed": true,
+   "kind": "fix",
+   "expected": "all re-segmented",
+   "actual": "(13, 13)",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B segments",
+   "name": "20-customer fixture: every customer gets the hand-derived scores and segment",
+   "passed": true,
+   "kind": "check",
+   "expected": "[]",
+   "actual": "[]",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B segments",
+   "name": "the fixture exercises all 8 segments",
+   "passed": true,
+   "kind": "check",
+   "expected": "['At Risk', \"Can't Lose Them\", 'Champions', 'Lost Customers', 'Loyal Customers', 'Need Attention', 'New Customers', 'Potential Loyalists']",
+   "actual": "['At Risk', \"Can't Lose Them\", 'Champions', 'Lost Customers', 'Loyal Customers', 'Need Attention', 'New Customers', 'Potential Loyalists']",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B segments",
+   "name": "three customers identical in recency, frequency and monetary value receive identical scores and segment",
+   "passed": true,
+   "kind": "check",
+   "expected": "1 distinct",
+   "actual": "[{'recency_days': 45, 'frequency': 3, 'monetary': 2500.0, 'r_score': 5, 'f_score': 1, 'm_score': 1, 'rfm_segment': 'New Customers'}, {'recency_days': 45, 'frequency': 3, 'monetary': 2500.0, 'r_score': 5, 'f_score': 1, 'm_score': 1, 'rfm_segment': 'New Customers'}, {'recency_days': 45, 'frequency': 3, 'monetary': 2500.0, 'r_score': 5, 'f_score': 1, 'm_score': 1, 'rfm_segment': 'New Customers'}]",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B segments",
+   "name": "two customers with exactly equal spend get equal monetary scores",
+   "passed": true,
+   "kind": "check",
+   "expected": "equal",
+   "actual": "{'W': 1, 'X': 3, 'Y': 3, 'Z': 5}",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B segments",
+   "name": "no orders at all: build_rfm returns an empty frame with the right columns (old code crashed in qcut)",
+   "passed": true,
+   "kind": "fix",
+   "expected": "['customer_id', 'recency_days', 'frequency', 'monetary', 'r_score', 'f_score', 'm_score', 'rfm_segment']",
+   "actual": "['customer_id', 'recency_days', 'frequency', 'monetary', 'r_score', 'f_score', 'm_score', 'rfm_segment']",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B segments",
+   "name": "a single customer gets neutral scores (3,3,3) rather than an arbitrary extreme",
+   "passed": true,
+   "kind": "check",
+   "expected": "(3, 3, 3)",
+   "actual": "(np.int64(3), np.int64(3), np.int64(3))",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B segments",
+   "name": "three customers: scores 5/3/1 by rank and no crash",
+   "passed": true,
+   "kind": "check",
+   "expected": "r=[5,3,1] m=[5,3,1]",
+   "actual": "([5, 3, 1], [5, 3, 1])",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "B segments",
+   "name": "order on the analysis date -> recency 0; future-dated order -> negative recency, still scored (flagged by data checks, not crashed)",
+   "passed": true,
+   "kind": "check",
+   "expected": "0 and -3",
+   "actual": "{'F': -3, 'G': 0}",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "D recommendations",
+   "name": "F1: an 'Unknown' category with the lowest margin is not recommended (valid lowest = Home)",
+   "passed": true,
+   "kind": "rec",
+   "expected": "see note",
+   "actual": "new=Home legacy=Unknown",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "D recommendations",
+   "name": "F1: a NULL category with the lowest margin is not recommended",
+   "passed": true,
+   "kind": "rec",
+   "expected": "see note",
+   "actual": "new=Home legacy=None",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "D recommendations",
+   "name": "F1: a tiny category (<5% of revenue) with the lowest margin neither wins nor blocks the real answer (Home)",
+   "passed": true,
+   "kind": "rec",
+   "expected": "see note",
+   "actual": "new=Home legacy=Misc",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "D recommendations",
+   "name": "F1: margins within 2 pp of each other -> no recommendation",
+   "passed": true,
+   "kind": "rec",
+   "expected": "see note",
+   "actual": "gap=0.40 pp",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "D recommendations",
+   "name": "F1: top-revenue category is also the lowest-margin one -> sentence says so (no 'X ... but X')",
+   "passed": true,
+   "kind": "rec",
+   "expected": "see note",
+   "actual": "**A** generates the highest revenue (\u20b95,000) and also has the lowest margin of the 3 categ",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "D recommendations",
+   "name": "F1: fewer than 3 valid categories -> no recommendation",
+   "passed": true,
+   "kind": "rec",
+   "expected": "see note",
+   "actual": "none",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "D recommendations",
+   "name": "F1: every category missing/placeholder -> no recommendation",
+   "passed": true,
+   "kind": "rec",
+   "expected": "see note",
+   "actual": "none",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "D recommendations",
+   "name": "F1: clean data -> recommends Home (25% vs 30.9% blended, 17% of revenue)",
+   "passed": true,
+   "kind": "rec",
+   "expected": "see note",
+   "actual": "recommend",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "D recommendations",
+   "name": "F2: 25 of 200 -> 12.5%, recommends win-back",
+   "passed": true,
+   "kind": "rec",
+   "expected": "see note",
+   "actual": "recommend",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "D recommendations",
+   "name": "F2: zero customers At Risk -> no recommendation (old text would read '0.0% ... 0 of 175')",
+   "passed": true,
+   "kind": "rec",
+   "expected": "see note",
+   "actual": "none",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "D recommendations",
+   "name": "F2: empty risk table -> no recommendation, no division by zero",
+   "passed": true,
+   "kind": "rec",
+   "expected": "see note",
+   "actual": "none",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "D recommendations",
+   "name": "F3: Organic (highest conversion, zero spend) is never a budget target, and not the comparison anchor",
+   "passed": true,
+   "kind": "rec",
+   "expected": "see note",
+   "actual": "best=Google Ads anchor=Google Ads",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "D recommendations",
+   "name": "F3: a zero-spend channel that is not literally named 'Organic' ('Referral') cannot receive budget",
+   "passed": true,
+   "kind": "rec",
+   "expected": "see note",
+   "actual": "legacy picked Referral",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "D recommendations",
+   "name": "F3: sessions with a NULL channel (15% conversion) are not a channel to shift budget to",
+   "passed": true,
+   "kind": "rec",
+   "expected": "see note",
+   "actual": "legacy picked None",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "D recommendations",
+   "name": "F3: a paid channel with only 40 sessions (50% conversion) is excluded for small sample",
+   "passed": true,
+   "kind": "rec",
+   "expected": "see note",
+   "actual": "legacy picked Affiliate",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "D recommendations",
+   "name": "F3: best channel is also the highest-traffic one -> no recommendation (old text compared the channel with itself)",
+   "passed": true,
+   "kind": "rec",
+   "expected": "see note",
+   "actual": "best=Google Ads traffic=Google Ads",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "D recommendations",
+   "name": "F3: Email 8.39% vs Google Ads 8.30% (p ~ 0.9) is noise -> no budget shift",
+   "passed": true,
+   "kind": "rec",
+   "expected": "see note",
+   "actual": "p=0.91",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "D recommendations",
+   "name": "F3: positive control - Email 14.0% vs Google Ads 8.0% on thousands of sessions is significant -> recommends Email",
+   "passed": true,
+   "kind": "rec",
+   "expected": "see note",
+   "actual": "p=2.043233607276534e-12",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "D recommendations",
+   "name": "F3: when Organic has the most traffic the comparison anchor is the highest-traffic PAID channel (Google Ads), not Organic",
+   "passed": true,
+   "kind": "rec",
+   "expected": "see note",
+   "actual": "legacy anchor=Organic",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "D recommendations",
+   "name": "F3: only one channel with enough traffic -> no recommendation",
+   "passed": true,
+   "kind": "rec",
+   "expected": "see note",
+   "actual": "none",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "D recommendations",
+   "name": "F4: Mobile 32.0% vs Desktop 35.0% (2000 vs 1200 carts) - borderline gap tested, not assumed",
+   "passed": true,
+   "kind": "rec",
+   "expected": "see note",
+   "actual": "p=0.081 status=none",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "D recommendations",
+   "name": "F4: 32.0% vs 32.5% completion is noise -> no 'investigate checkout' recommendation",
+   "passed": true,
+   "kind": "rec",
+   "expected": "see note",
+   "actual": "p=0.77",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "D recommendations",
+   "name": "F4: positive control - Mobile 25.0% vs Desktop 43.3% -> recommends investigating Mobile",
+   "passed": true,
+   "kind": "rec",
+   "expected": "see note",
+   "actual": "p=4.546614989613974e-27",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "D recommendations",
+   "name": "F4: only one device -> no recommendation (old text compared the device with itself)",
+   "passed": true,
+   "kind": "rec",
+   "expected": "see note",
+   "actual": "legacy Mobile vs Mobile",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "D recommendations",
+   "name": "F4: a device with 12 cart sessions (0% completion) is excluded for small sample",
+   "passed": true,
+   "kind": "rec",
+   "expected": "see note",
+   "actual": "legacy worst=Smart TV",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "D recommendations",
+   "name": "F4: 'Unknown' and NULL devices never win (placeholder with 5% completion)",
+   "passed": true,
+   "kind": "rec",
+   "expected": "see note",
+   "actual": "worst=Mobile",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "D recommendations",
+   "name": "F4: the 'Unknown' exclusion lives in the decision logic, not only in the SQL (old: only WHERE device <> 'Unknown')",
+   "passed": true,
+   "kind": "rec",
+   "expected": "see note",
+   "actual": "none",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "C churn",
+   "name": "thresholds in src/churn.py (30/90/180 days, 3 orders) are the ones sql/05 Q29 uses",
+   "passed": true,
+   "kind": "query",
+   "expected": "in sync",
+   "actual": "see Q29",
+   "note": "",
+   "ref": 29
+  },
+  {
+   "section": "C churn",
+   "name": "classify(): 52 (days, orders) combinations incl. 29/30/31, 89/90/91, 179/180/181 days and 2/3/4 orders match the hand table",
+   "passed": true,
+   "kind": "check",
+   "expected": "[]",
+   "actual": "[]",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "C churn",
+   "name": "no completed order (NaN days) -> 'Never Purchased'",
+   "passed": true,
+   "kind": "check",
+   "expected": "Never Purchased",
+   "actual": "Never Purchased",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "C churn",
+   "name": "future-dated last order (negative days) -> 'Active' (no crash)",
+   "passed": true,
+   "kind": "check",
+   "expected": "Active",
+   "actual": "Active",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "C churn",
+   "name": "compute_risk() on a database: 30 customers placed exactly at 29/30/31, 89/90/91, 179/180/181 days with 2/3/4 orders, plus cancelled-after, cancelled-only and no-order customers, all match the hand table",
+   "passed": true,
+   "kind": "check",
+   "expected": "[]",
+   "actual": "[]",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "C churn",
+   "name": "sql/05 Q29 lists exactly the customers churn.py tiers 'At Risk' (91..180 days, >= 3 orders) - none at 90 or 181 days, none with 2 orders",
+   "passed": true,
+   "kind": "query",
+   "expected": "['B179_3', 'B179_4', 'B180_3', 'B180_4', 'B91_3', 'B91_4', 'BCANC']",
+   "actual": "['B179_3', 'B179_4', 'B180_3', 'B180_4', 'B91_3', 'B91_4', 'BCANC']",
+   "note": "",
+   "ref": 29
+  },
+  {
+   "section": "E traceability",
+   "name": "F1: stored SQL re-executes against the database to the stored evidence rows",
+   "passed": true,
+   "kind": "trace",
+   "expected": "6",
+   "actual": "6",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "E traceability",
+   "name": "F1: business_insights.md displays the SQL, sources and rows for this finding",
+   "passed": true,
+   "kind": "trace",
+   "expected": "True",
+   "actual": "True",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "E traceability",
+   "name": "F2: stored SQL re-executes against the database to the stored evidence rows",
+   "passed": true,
+   "kind": "trace",
+   "expected": "5",
+   "actual": "5",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "E traceability",
+   "name": "F2: business_insights.md displays the SQL, sources and rows for this finding",
+   "passed": true,
+   "kind": "trace",
+   "expected": "True",
+   "actual": "True",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "E traceability",
+   "name": "F3: stored SQL re-executes against the database to the stored evidence rows",
+   "passed": true,
+   "kind": "trace",
+   "expected": "6",
+   "actual": "6",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "E traceability",
+   "name": "F3: business_insights.md displays the SQL, sources and rows for this finding",
+   "passed": true,
+   "kind": "trace",
+   "expected": "True",
+   "actual": "True",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "E traceability",
+   "name": "F4: stored SQL re-executes against the database to the stored evidence rows",
+   "passed": true,
+   "kind": "trace",
+   "expected": "4",
+   "actual": "4",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "E traceability",
+   "name": "F4: business_insights.md displays the SQL, sources and rows for this finding",
+   "passed": true,
+   "kind": "trace",
+   "expected": "True",
+   "actual": "True",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "E traceability",
+   "name": "F1 evidence equals an independent pandas groupby of data/cleaned (revenue and cost per category)",
+   "passed": true,
+   "kind": "trace",
+   "expected": "True",
+   "actual": "True",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "E traceability",
+   "name": "F1 decision (status, top and lowest category) reproduced from the independent data",
+   "passed": true,
+   "kind": "trace",
+   "expected": "Sports",
+   "actual": "Sports",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "E traceability",
+   "name": "F2 'At Risk' count (211) equals an independent pure-Python count from the orders CSV (211) and total customers (2000) equals the customers CSV",
+   "passed": true,
+   "kind": "trace",
+   "expected": "211",
+   "actual": "211",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "E traceability",
+   "name": "F3 evidence (sessions, purchases, spend per channel) equals an independent pandas recomputation",
+   "passed": true,
+   "kind": "trace",
+   "expected": "True",
+   "actual": "True",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "E traceability",
+   "name": "F4 evidence (cart sessions and purchases per device) equals an independent pandas recomputation",
+   "passed": true,
+   "kind": "trace",
+   "expected": "True",
+   "actual": "True",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "E traceability",
+   "name": "F3 and F4 decisions reproduced from the independent data",
+   "passed": true,
+   "kind": "trace",
+   "expected": "('none', 'none')",
+   "actual": "('none', 'none')",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "E traceability",
+   "name": "F1: all 6 numbers in the displayed text are explained by independently recomputed values",
+   "passed": true,
+   "kind": "trace",
+   "expected": "[]",
+   "actual": "[]",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "E traceability",
+   "name": "F2: all 7 numbers in the displayed text are explained by independently recomputed values",
+   "passed": true,
+   "kind": "trace",
+   "expected": "[]",
+   "actual": "[]",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "E traceability",
+   "name": "F3: all 7 numbers in the displayed text are explained by independently recomputed values",
+   "passed": true,
+   "kind": "trace",
+   "expected": "[]",
+   "actual": "[]",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "E traceability",
+   "name": "F4: all 4 numbers in the displayed text are explained by independently recomputed values",
+   "passed": true,
+   "kind": "trace",
+   "expected": "[]",
+   "actual": "[]",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "E traceability",
+   "name": "'Recommendation:' appears in business_insights.md exactly for findings with status 'recommend' (2 of 4)",
+   "passed": true,
+   "kind": "trace",
+   "expected": "2",
+   "actual": "2",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "E traceability",
+   "name": "no displayed recommendation names a missing or placeholder value",
+   "passed": true,
+   "kind": "trace",
+   "expected": "[]",
+   "actual": "[]",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "E traceability",
+   "name": "on the real data the old logic would have shown 'shift budget toward Email' (p = 0.90) and 'investigate the Desktop checkout' (p = 0.91); both are now suppressed as noise",
+   "passed": true,
+   "kind": "fix",
+   "expected": "2",
+   "actual": "2",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "E traceability",
+   "name": "customer_rfm equals an independent pure-Python recomputation (separate scoring loop + separately written segment table) for all 1800 customers with orders",
+   "passed": true,
+   "kind": "trace",
+   "expected": "0",
+   "actual": "0",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "E traceability",
+   "name": "sql/05 Q26 (pure-SQL scores) equals customer_rfm for every customer",
+   "passed": true,
+   "kind": "query",
+   "expected": "True",
+   "actual": "True",
+   "note": "",
+   "ref": 26
+  },
+  {
+   "section": "E traceability",
+   "name": "no 'Lost Customers' with recency score >= 3",
+   "passed": true,
+   "kind": "trace",
+   "expected": "0",
+   "actual": "0",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "E traceability",
+   "name": "customers identical in (recency score, order count, spend score) always share one segment",
+   "passed": true,
+   "kind": "trace",
+   "expected": "0",
+   "actual": "0",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "E traceability",
+   "name": "every distinct order count maps to exactly one frequency score",
+   "passed": true,
+   "kind": "trace",
+   "expected": "0",
+   "actual": "0",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "E traceability",
+   "name": "the 200 customers without a completed order have no RFM row and risk tier 'Never Purchased'",
+   "passed": true,
+   "kind": "trace",
+   "expected": "True",
+   "actual": "True",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "E traceability",
+   "name": "customer_risk tier equals the hand-written rule table applied to an independent recomputation for all 2000 customers",
+   "passed": true,
+   "kind": "trace",
+   "expected": "0",
+   "actual": "0",
+   "note": "",
+   "ref": null
+  },
+  {
+   "section": "E traceability",
+   "name": "sql/05 Q29 on the real data lists exactly the At Risk customers",
+   "passed": true,
+   "kind": "query",
+   "expected": "211",
+   "actual": "211",
+   "note": "",
+   "ref": 29
+  },
+  {
+   "section": "E traceability",
+   "name": "Power BI DimCustomer labels customers without orders 'No Orders' / 'Never Purchased'",
+   "passed": true,
+   "kind": "trace",
+   "expected": "True",
+   "actual": "True",
+   "note": "",
+   "ref": null
+  }
+ ]
+}

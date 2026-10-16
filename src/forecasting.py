@@ -10,6 +10,10 @@ against a 3-month moving-average baseline. With only 12 months of history
 there isn't enough data for reliable seasonal decomposition, so a seasonal
 model (e.g. Prophet/SARIMA) would be overfitting - trend-only smoothing is
 the honest choice at this data volume.
+
+Accuracy: see src/backtest_forecast.py / reports/forecast_backtest.md. On the 11 usable months,
+a rolling-origin backtest found Holt NOT better than naive / moving-average / drift baselines
+(preliminary: 12 forecast points). Treat the forecast as indicative.
 """
 
 from pathlib import Path
@@ -48,6 +52,15 @@ def get_monthly_revenue(engine) -> pd.Series:
     series = df.set_index("month")["revenue"]
     series.index = series.index.to_period("M").to_timestamp()
 
+    return trim_partial_months(series)
+
+
+def trim_partial_months(series: pd.Series) -> pd.Series:
+    """Drop the first and last monthly buckets when they are partial.
+
+    Depends only on ANALYSIS_DATE and the index - never on revenue values - so applying it
+    to a series cannot leak information about the values being forecast.
+    """
     # Drop the current, still-in-progress month: the dataset only has orders
     # up to ANALYSIS_DATE, so the latest month is a partial month and would
     # look like an artificial revenue dip to the trend model if left in.

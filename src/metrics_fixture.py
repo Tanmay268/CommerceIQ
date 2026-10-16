@@ -284,11 +284,14 @@ EXPECTED_SQL = {
 # RFM by hand (analysis date 2026-08-21).  Recency = days from last completed order:
 #   C1 last 2026-03-31 -> 143d | C2 03-15 -> 159d | C3 03-31 -> 143d | C4 04-30 -> 113d | C6 01-30 -> 203d
 #   frequency C1 3, C2 2, C3 2, C4 3, C6 1  | monetary C1 560, C2 460, C3 240, C4 200, C6 180
-# src/rfm.py: r = qcut(recency) reversed -> bins {113}=5, {143,143}=4, {159}=2, {203}=1;
-#             f = qcut(rank(first)) -> ranks by customer order C6 1, C2 2, C3 3, C1 4, C4 5;  m = rank 1..5 by monetary
+# src/rfm.py tie-aware score = min(5, 5*(2*rank_min + ties - 2) // (2*N) + 1), N = 5 customers:
+#   r (ranks of -recency): C6 203d rank1 -> 5*1//10+1 = 1 | C2 159d rank2 -> 15//10+1 = 2 |
+#                          C1,C3 143d rank3 ties2 -> 5*(6+2-2)//10+1 = 4 (both) | C4 113d rank5 -> 45//10+1 = 5
+#   f: C6 freq1 rank1 -> 1 | C2,C3 freq2 rank2 ties2 -> 5*(4+2-2)//10+1 = 3 (both) | C1,C4 freq3 rank4 ties2 -> 5*(8+2-2)//10+1 = 5 (both)
+#   m (distinct): C6 180 ->1, C4 200 ->2 (15//10+1), C3 240 ->3, C2 460 ->4, C1 560 ->5
 EXPECTED_RFM = {  # customer -> (recency_days, frequency, monetary, r, f, m, segment)
-    "C1": (143, 3, 560.0, 4, 4, 5, "Champions"),            # r>=4,f>=4,m>=4
-    "C2": (159, 2, 460.0, 2, 2, 4, "At Risk"),              # r<=2 and f>=2
+    "C1": (143, 3, 560.0, 4, 5, 5, "Champions"),            # r>=4,f>=4,m>=4
+    "C2": (159, 2, 460.0, 2, 3, 4, "At Risk"),              # r<=2 and f>=2
     "C3": (143, 2, 240.0, 4, 3, 3, "Potential Loyalists"),  # r>=3,f>=2,m>=3 (f=3 so not "New")
     "C4": (113, 3, 200.0, 5, 5, 2, "Loyal Customers"),      # r>=3,f>=4 but m=2 so not Champions
     "C6": (203, 1, 180.0, 1, 1, 1, "Lost Customers"),       # falls through every rule

@@ -21,17 +21,24 @@ from db import get_engine
 
 ANALYSIS_DATE = date(2026, 8, 21)
 
+# Thresholds (days since the last completed order). Single source of truth: sql/05 Q29 mirrors them
+# and src/validate_segmentation.py checks the two stay in sync.
+ACTIVE_MAX_DAYS = 30          # <= 30            -> Active
+AT_RISK_MIN_DAYS = 90         # >  90 and orders >= AT_RISK_MIN_ORDERS -> At Risk
+AT_RISK_MIN_ORDERS = 3
+LOST_MIN_DAYS = 180           # >  180           -> Lost (checked first)
+
 
 def classify(row) -> str:
     days = row["days_since_last_order"]
     orders = row["total_orders"]
     if pd.isna(days):
         return "Never Purchased"
-    if days > 180:
+    if days > LOST_MIN_DAYS:
         return "Lost"
-    if days > 90 and orders >= 3:
+    if days > AT_RISK_MIN_DAYS and orders >= AT_RISK_MIN_ORDERS:
         return "At Risk"
-    if days <= 30:
+    if days <= ACTIVE_MAX_DAYS:
         return "Active"
     return "Watch"
 

@@ -75,10 +75,14 @@ and fixed mid-build.
 | Website sessions | ~15,000 |
 | History window | 1 year |
 | SQL queries | 31, across 5 domain files |
-| RFM segments | 7 (Champions, Loyal Customers, Potential Loyalists, New Customers, At Risk, Can't Lose Them, Lost Customers) |
+| RFM segments | 8 (Champions, Loyal Customers, Potential Loyalists, New Customers, Need Attention, At Risk, Can't Lose Them, Lost Customers) |
 | Churn/risk tiers | 5 (Active, Watch, At Risk, Lost, Never Purchased) |
 | Dashboard pages | 4 (Executive, Customer Analytics, Product Analytics, Marketing & Funnel) |
 | Forecast method | Holt linear trend exponential smoothing (statsmodels) |
+| Performance (1× / 10× / 50× data) | Executive page cold load 1.1 / 3.6 / 17.1 s, memory +41 / 198 / 906 MB (in-memory design); SQL-side experiment 0.8 / 1.1 / 2.6 s, flat 25 MB. 16 sessions p95: 588 / 1,419 / 6,670 ms in-memory vs 107 / 543 / 3,057 ms SQL-side; 0 errors |
+| Segmentation validation | 92 checks, 836 designed edge cases + 3,800 customer-level comparisons; found 174 of 408 'Lost' customers had ordered recently, 516 customers with tie-dependent frequency scores (406 of 1,800 re-segmented after the fix), 2 of 4 written recommendations were statistical noise (p = 0.90, 0.91) |
+| Index effect (13 queries) | 4 faster (selective lookups, up to 100%), 9 no measurable difference — consistently at 1×, 10× and 50× |
+| Forecast accuracy (preliminary) | Rolling-origin backtest, 5 origins / 12 points per method: Holt WAPE 8.3% (MAE ₹476k) vs moving average 7.5%, naive 4.5%, mean 4.3%, drift 3.6% — Holt beat none |
 | Database | PostgreSQL 16, via Docker locally / hosted Postgres (Neon/Supabase) in production |
 | Dashboard stack | Streamlit + Plotly |
 | Seed | 42 (fully reproducible generation) |
@@ -123,6 +127,20 @@ and fixed mid-build.
 > to the ₹5.85M baseline — which is the sanity-check relationship you'd
 > expect for a low-trend series, so I could tell the fix actually worked
 > rather than just producing a different wrong number.
+>
+> Afterwards I realised that "close to a moving average" is only a sanity check, so I backtested it —
+> see the accuracy question below.
+
+**Q: How accurate is your revenue forecast?**
+> I measured it with a rolling-origin backtest: fit on earlier months only, forecast the next one to three,
+> compare with what happened, and do that at every origin so nothing from the future leaks in. With only
+> 11 usable months that is 5 origins and 12 forecast points per method, so it's preliminary. Holt's WAPE was
+> 8.3% (MAE about ₹476k). That is *worse* than every baseline: the 3-month moving average I'd compared it
+> with scored 7.5%, naive 4.5%, the historical mean 4.3% and drift 3.6%. My best explanation is that my
+> generator has no trend in it, so a trend model extrapolates noise — but with 12 points that's a
+> hypothesis. The honest answer is "indicative, not proven, and no better than a simple baseline on this data".
+> What the exercise did confirm is that excluding the partial months matters: leaving the partial first
+> month in doubles the error (16.0% vs 8.3% WAPE).
 
 **Q: What would you do differently / improve next?**
 > Three things: (1) move dashboard filtering from in-memory pandas to SQL
@@ -180,11 +198,36 @@ and fixed mid-build.
 **Q: Explain your RFM segmentation logic.**
 > For each customer: Recency = days since their last order, Frequency =
 > total order count, Monetary = total revenue. Each metric gets scored
-> 1-5 using quintiles (`pd.qcut`) — recency is inverted, since *fewer*
+> 1-5 using a rank-based quintile score — recency is inverted, since *fewer*
 > days since last order is *better*, so it gets score 5. Then I map score
-> combinations to 7 named segments using explicit business rules — e.g.
+> combinations to 8 named segments using explicit business rules — e.g.
 > high scores on all three dimensions is "Champions"; high recency and
 > frequency but low monetary is different from high everything, etc.
+>
+> Validating it changed the design. I originally used `pd.qcut`, which crashes when many
+> customers share a value and, for frequency, split ties by row order — so customers with
+> the same order count got different scores. I replaced it with a tie-aware integer formula.
+> I also found the rule chain had gaps that dumped 174 recently-active customers into "Lost
+> Customers", so I added a "Need Attention" segment for them.
+
+**Q: How did you test your customer segmentation?**
+> I tested the pieces separately. For scoring, I worked out expected scores by hand for ties straddling a
+> quantile boundary, all-identical values, and one to three customers, and checked invariants on 200 random frames:
+> equal values must get equal scores. For the segment rules, I wrote an independent rule table and compared all 125
+> score combinations, plus a 20-customer fixture designed to land in every segment. For churn I tested every threshold
+> one day before, at, and after — 29/30/31, 89/90/91, 179/180/181 days with 2, 3 and 4 orders — through the real
+> database code, and found no defect there. That testing found the segmentation bugs: 174 of 408 'Lost' customers had
+> actually ordered recently, and tied customers were scored differently. Then I recomputed all 1,800 customers' RFM and
+> 2,000 churn tiers independently in plain Python and compared.
+
+**Q: How do you make sure the recommendations you generate are valid?**
+> Each recommendation is a function that can decline to recommend. A channel only qualifies for a budget shift if it
+> actually has spend and enough sessions — I'd hard-coded 'Organic' by name before, which a differently-named zero-spend channel
+> or a NULL channel would have slipped past. Missing or 'Unknown' categories and devices can't win. And a claim like
+> 'Email converts better' needs a two-proportion test with a multiple-comparison correction. That last one mattered:
+> two of my four recommendations — shift budget to Email, investigate Desktop checkout — were based on gaps of 0.1 and
+> 0.4 percentage points (p about 0.9), pure noise. They now say 'No recommendation' with the numbers. Every
+> finding also lists its SQL and the rows it returned, and a test re-runs that SQL and reproduces the figures independently.
 
 **Q: Why rule-based churn scoring instead of a machine learning model?**
 > Two reasons. First, the brief was explicit that for a data-analytics
@@ -322,6 +365,27 @@ deliverable?**
 > `kpis.py` as pure functions, which is what lets the validation suite test the
 > exact code the pages run.
 
+**Q: Did you actually measure performance, or is "it wouldn't scale" an assumption?**
+> I measured it. I built the same database at 1x, 10x and 50x the real size (50x is 250k orders and 750k sessions —
+> about as much as my laptop could hold) and benchmarked the shipped design, which caches whole tables in memory and filters
+> in pandas, against an experimental branch that pushes filters into SQL. Results on the Executive page: the in-memory design's
+> cold load goes from 1.1 s to 17 s and its memory from 41 MB to 906 MB, and its throughput doesn't increase with more
+> concurrent sessions because it's one Python process. The SQL-side version keeps app memory flat and gives 2.5–4x the throughput
+> at 16 sessions — but it's *slower* for a single user at every scale and it shifted the load onto the database, which used
+> around 11 of 16 hardware threads at the top end. So the honest conclusion is a trade-off with a crossover, not "SQL is faster":
+> I kept the in-memory design because at the real data size it's faster per user, and I wrote down when I'd switch. One caveat I'd
+> raise myself: my simulated sessions click back-to-back with no think time, which is much heavier than real users — with a
+> click every ~10 seconds the in-memory design's measured throughput works out to roughly 780 users at the current size but only
+> about 35 at 50x, and that second number is an estimate, not something I measured.
+
+**Q: Did adding indexes improve the queries?**
+> Only some, and I verified with the plan rather than assuming. With EXPLAIN (ANALYZE, BUFFERS) on the same data under three index
+> configurations, 4 of 13 queries got faster — the selective lookups, like one customer's orders (24 ms to 0.1 ms at 50x). The
+> other 9, which are the aggregate queries the dashboard actually runs, were unchanged because the planner correctly chose
+> sequential scans. I only called a difference real if it was over 10% and the run ranges didn't overlap. Extra candidate indexes
+> helped one query and did nothing for the rest, so I didn't add them. The caveat is that everything was warm in memory, which
+> understates what an index saves on a cold or larger-than-RAM database.
+
 **Q: How does your dashboard perform, and how would that change at
 scale?**
 > Each page's queries are cached for 5 minutes with `st.cache_data`, so I
@@ -410,6 +474,18 @@ scale?**
   inputs the data doesn't contain). The fixture is
   what exposed them — say that, don't claim the dashboard was wrong on its own numbers.
 - The Power BI measures were checked by replicating the DAX in pandas; they were not run in Power BI.
+- The performance numbers are from one laptop with other applications open, warm caches, synthetic data scaled up from a real
+  1x set (uniform, so selective queries look better than on skewed keys), and simulated in-process sessions — no browser or
+  websocket. Quote ratios and the crossover, not absolute milliseconds, and don't say the app is "production scale": 50x is
+  250k orders.
+- Don't say indexes "speed up the dashboard": none of the dashboard's own queries improved. They speed up selective lookups.
+- The SQL-side experiment covers one page and the in-memory baseline is untuned; don't claim SQL-side is better in general.
+- The insights page now often says "No recommendation". That is deliberate (two of four recommendations were noise), but
+  don't present the project as producing four actionable insights: on this synthetic data only two (category margin, at-risk
+  customers) survive. The significance thresholds (5% revenue share, 2 pp margin gap, 100 sessions, 50 carts) are judgement calls.
+- Changing the RFM scoring moved 406 of 1,800 customers into different segments, and notebook 02's saved outputs predate it.
+- Do not claim the forecast is accurate. The backtest (11 months, 12 forecast points) shows Holt is *no better than*
+  simple baselines on this synthetic data (WAPE 8.3% vs 3.6–7.5%). Say "indicative" and cite the sample size.
 - The Power BI `.pbix` file itself was never opened/verified by me — only
   the exported CSVs and the DAX guide were built and checked against the
   documented schema.

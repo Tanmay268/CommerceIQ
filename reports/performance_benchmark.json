@@ -1,0 +1,3213 @@
+{
+ "machine": {
+  "cpu": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+  "logical_cpus": 16,
+  "physical_cpus": 8,
+  "ram_gb": 15.2,
+  "ram_free_gb_at_start": 2.3,
+  "os": "Windows-11-10.0.26200-SP0",
+  "python": "3.13.7",
+  "docker_mem_gb": null
+ },
+ "scales": {
+  "1": {
+   "rows": {
+    "customers": 2000,
+    "products": 150,
+    "orders": 4987,
+    "payments": 4987,
+    "returns": 297,
+    "marketing_campaigns": 24,
+    "website_sessions": 15000,
+    "customer_rfm": 1800,
+    "customer_risk": 2000,
+    "_db_bytes": 12870159
+   },
+   "build_s": 1.3344419999921229,
+   "indexes": {
+    "configs": {
+     "pk only": {
+      "Q1 monthly revenue (full scan)": {
+       "median_ms": 9.031,
+       "min_ms": 8.878,
+       "max_ms": 10.293,
+       "runs": 7,
+       "planning_ms": 0.186,
+       "shared_hit": 59,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on orders",
+        "Seq Scan on products"
+       ],
+       "indexes_used": []
+      },
+      "Q5 revenue by category": {
+       "median_ms": 9.857,
+       "min_ms": 9.647,
+       "max_ms": 11.84,
+       "runs": 7,
+       "planning_ms": 0.298,
+       "shared_hit": 59,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on orders",
+        "Seq Scan on products"
+       ],
+       "indexes_used": []
+      },
+      "Q6 top states (3-way join)": {
+       "median_ms": 8.555,
+       "min_ms": 8.293,
+       "max_ms": 9.678,
+       "runs": 7,
+       "planning_ms": 0.262,
+       "shared_hit": 83,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on customers",
+        "Seq Scan on orders",
+        "Seq Scan on products"
+       ],
+       "indexes_used": []
+      },
+      "Q7 repeat-customer rate": {
+       "median_ms": 1.584,
+       "min_ms": 1.422,
+       "max_ms": 2.553,
+       "runs": 7,
+       "planning_ms": 0.124,
+       "shared_hit": 81,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on customers",
+        "Seq Scan on orders"
+       ],
+       "indexes_used": []
+      },
+      "Q10 cohort retention": {
+       "median_ms": 16.1,
+       "min_ms": 11.688,
+       "max_ms": 33.324,
+       "runs": 7,
+       "planning_ms": 0.486,
+       "shared_hit": 138,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on customers",
+        "Seq Scan on orders"
+       ],
+       "indexes_used": []
+      },
+      "Q17 return rate by product": {
+       "median_ms": 2.869,
+       "min_ms": 2.496,
+       "max_ms": 4.206,
+       "runs": 7,
+       "planning_ms": 0.303,
+       "shared_hit": 119,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on orders",
+        "Seq Scan on products",
+        "Seq Scan on returns"
+       ],
+       "indexes_used": []
+      },
+      "Q23 channel conversion (sessions)": {
+       "median_ms": 3.421,
+       "min_ms": 3.299,
+       "max_ms": 5.48,
+       "runs": 7,
+       "planning_ms": 0.071,
+       "shared_hit": 157,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on website_sessions"
+       ],
+       "indexes_used": []
+      },
+      "Q28 funnel (sessions)": {
+       "median_ms": 2.059,
+       "min_ms": 2.004,
+       "max_ms": 2.129,
+       "runs": 7,
+       "planning_ms": 0.095,
+       "shared_hit": 157,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on website_sessions"
+       ],
+       "indexes_used": []
+      },
+      "S1 revenue, one month (selective)": {
+       "median_ms": 0.671,
+       "min_ms": 0.594,
+       "max_ms": 0.886,
+       "runs": 7,
+       "planning_ms": 0.139,
+       "shared_hit": 59,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on orders",
+        "Seq Scan on products"
+       ],
+       "indexes_used": []
+      },
+      "S2 one customer's orders (selective)": {
+       "median_ms": 0.256,
+       "min_ms": 0.245,
+       "max_ms": 0.32,
+       "runs": 7,
+       "planning_ms": 0.087,
+       "shared_hit": 59,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on orders",
+        "Seq Scan on products"
+       ],
+       "indexes_used": []
+      },
+      "S3 sessions, one week by channel (selective)": {
+       "median_ms": 0.842,
+       "min_ms": 0.821,
+       "max_ms": 1.004,
+       "runs": 7,
+       "planning_ms": 0.036,
+       "shared_hit": 157,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on website_sessions"
+       ],
+       "indexes_used": []
+      },
+      "S4 payments for one order (selective)": {
+       "median_ms": 0.336,
+       "min_ms": 0.305,
+       "max_ms": 0.345,
+       "runs": 7,
+       "planning_ms": 0.028,
+       "shared_hit": 62,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on orders",
+        "Seq Scan on payments"
+       ],
+       "indexes_used": []
+      },
+      "L dashboard loader (fact_sales join)": {
+       "median_ms": 3.622,
+       "min_ms": 3.526,
+       "max_ms": 3.712,
+       "runs": 7,
+       "planning_ms": 0.226,
+       "shared_hit": 83,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on customers",
+        "Seq Scan on orders",
+        "Seq Scan on products"
+       ],
+       "indexes_used": []
+      }
+     },
+     "schema indexes": {
+      "Q1 monthly revenue (full scan)": {
+       "median_ms": 9.121,
+       "min_ms": 8.751,
+       "max_ms": 10.033,
+       "runs": 7,
+       "planning_ms": 0.208,
+       "shared_hit": 59,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on orders",
+        "Seq Scan on products"
+       ],
+       "indexes_used": []
+      },
+      "Q5 revenue by category": {
+       "median_ms": 9.903,
+       "min_ms": 9.584,
+       "max_ms": 10.281,
+       "runs": 7,
+       "planning_ms": 0.236,
+       "shared_hit": 59,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on orders",
+        "Seq Scan on products"
+       ],
+       "indexes_used": []
+      },
+      "Q6 top states (3-way join)": {
+       "median_ms": 8.677,
+       "min_ms": 8.298,
+       "max_ms": 9.304,
+       "runs": 7,
+       "planning_ms": 0.324,
+       "shared_hit": 83,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on customers",
+        "Seq Scan on orders",
+        "Seq Scan on products"
+       ],
+       "indexes_used": []
+      },
+      "Q7 repeat-customer rate": {
+       "median_ms": 1.54,
+       "min_ms": 1.491,
+       "max_ms": 2.203,
+       "runs": 7,
+       "planning_ms": 0.13,
+       "shared_hit": 81,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on customers",
+        "Seq Scan on orders"
+       ],
+       "indexes_used": []
+      },
+      "Q10 cohort retention": {
+       "median_ms": 11.929,
+       "min_ms": 11.049,
+       "max_ms": 17.198,
+       "runs": 7,
+       "planning_ms": 0.356,
+       "shared_hit": 87,
+       "shared_read": 0,
+       "scans": [
+        "Index Only Scan on orders using idx_orders_order_date",
+        "Seq Scan on customers",
+        "Seq Scan on orders"
+       ],
+       "indexes_used": [
+        "idx_orders_order_date"
+       ]
+      },
+      "Q17 return rate by product": {
+       "median_ms": 2.361,
+       "min_ms": 2.176,
+       "max_ms": 3.658,
+       "runs": 7,
+       "planning_ms": 0.291,
+       "shared_hit": 119,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on orders",
+        "Seq Scan on products",
+        "Seq Scan on returns"
+       ],
+       "indexes_used": []
+      },
+      "Q23 channel conversion (sessions)": {
+       "median_ms": 3.268,
+       "min_ms": 3.144,
+       "max_ms": 3.511,
+       "runs": 7,
+       "planning_ms": 0.081,
+       "shared_hit": 157,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on website_sessions"
+       ],
+       "indexes_used": []
+      },
+      "Q28 funnel (sessions)": {
+       "median_ms": 2.251,
+       "min_ms": 2.112,
+       "max_ms": 2.844,
+       "runs": 7,
+       "planning_ms": 0.121,
+       "shared_hit": 157,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on website_sessions"
+       ],
+       "indexes_used": []
+      },
+      "S1 revenue, one month (selective)": {
+       "median_ms": 0.284,
+       "min_ms": 0.264,
+       "max_ms": 0.341,
+       "runs": 7,
+       "planning_ms": 0.116,
+       "shared_hit": 62,
+       "shared_read": 0,
+       "scans": [
+        "Bitmap Heap Scan on orders",
+        "Seq Scan on products"
+       ],
+       "indexes_used": [
+        "idx_orders_order_date"
+       ]
+      },
+      "S2 one customer's orders (selective)": {
+       "median_ms": 0.048,
+       "min_ms": 0.046,
+       "max_ms": 0.053,
+       "runs": 7,
+       "planning_ms": 0.105,
+       "shared_hit": 10,
+       "shared_read": 0,
+       "scans": [
+        "Bitmap Heap Scan on orders",
+        "Seq Scan on products"
+       ],
+       "indexes_used": [
+        "idx_orders_customer_id"
+       ]
+      },
+      "S3 sessions, one week by channel (selective)": {
+       "median_ms": 0.163,
+       "min_ms": 0.139,
+       "max_ms": 0.188,
+       "runs": 7,
+       "planning_ms": 0.038,
+       "shared_hit": 140,
+       "shared_read": 0,
+       "scans": [
+        "Bitmap Heap Scan on website_sessions"
+       ],
+       "indexes_used": [
+        "idx_sessions_session_date"
+       ]
+      },
+      "S4 payments for one order (selective)": {
+       "median_ms": 0.101,
+       "min_ms": 0.089,
+       "max_ms": 0.121,
+       "runs": 7,
+       "planning_ms": 0.034,
+       "shared_hit": 15,
+       "shared_read": 0,
+       "scans": [
+        "Index Scan on payments using idx_payments_order_id",
+        "Seq Scan on orders"
+       ],
+       "indexes_used": [
+        "idx_payments_order_id"
+       ]
+      },
+      "L dashboard loader (fact_sales join)": {
+       "median_ms": 3.627,
+       "min_ms": 3.487,
+       "max_ms": 4.458,
+       "runs": 7,
+       "planning_ms": 0.276,
+       "shared_hit": 83,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on customers",
+        "Seq Scan on orders",
+        "Seq Scan on products"
+       ],
+       "indexes_used": []
+      }
+     },
+     "schema + candidates": {
+      "Q1 monthly revenue (full scan)": {
+       "median_ms": 8.691,
+       "min_ms": 8.522,
+       "max_ms": 9.615,
+       "runs": 7,
+       "planning_ms": 0.172,
+       "shared_hit": 59,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on orders",
+        "Seq Scan on products"
+       ],
+       "indexes_used": []
+      },
+      "Q5 revenue by category": {
+       "median_ms": 9.413,
+       "min_ms": 9.238,
+       "max_ms": 10.816,
+       "runs": 7,
+       "planning_ms": 0.297,
+       "shared_hit": 59,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on orders",
+        "Seq Scan on products"
+       ],
+       "indexes_used": []
+      },
+      "Q6 top states (3-way join)": {
+       "median_ms": 8.385,
+       "min_ms": 8.229,
+       "max_ms": 9.519,
+       "runs": 7,
+       "planning_ms": 0.544,
+       "shared_hit": 83,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on customers",
+        "Seq Scan on orders",
+        "Seq Scan on products"
+       ],
+       "indexes_used": []
+      },
+      "Q7 repeat-customer rate": {
+       "median_ms": 1.372,
+       "min_ms": 1.321,
+       "max_ms": 1.486,
+       "runs": 7,
+       "planning_ms": 0.068,
+       "shared_hit": 81,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on customers",
+        "Seq Scan on orders"
+       ],
+       "indexes_used": []
+      },
+      "Q10 cohort retention": {
+       "median_ms": 10.817,
+       "min_ms": 10.661,
+       "max_ms": 11.763,
+       "runs": 7,
+       "planning_ms": 0.352,
+       "shared_hit": 87,
+       "shared_read": 0,
+       "scans": [
+        "Index Only Scan on orders using idx_orders_order_date",
+        "Seq Scan on customers",
+        "Seq Scan on orders"
+       ],
+       "indexes_used": [
+        "idx_orders_order_date"
+       ]
+      },
+      "Q17 return rate by product": {
+       "median_ms": 2.108,
+       "min_ms": 2.094,
+       "max_ms": 2.214,
+       "runs": 7,
+       "planning_ms": 0.214,
+       "shared_hit": 119,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on orders",
+        "Seq Scan on products",
+        "Seq Scan on returns"
+       ],
+       "indexes_used": []
+      },
+      "Q23 channel conversion (sessions)": {
+       "median_ms": 3.148,
+       "min_ms": 3.087,
+       "max_ms": 4.535,
+       "runs": 7,
+       "planning_ms": 0.079,
+       "shared_hit": 157,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on website_sessions"
+       ],
+       "indexes_used": []
+      },
+      "Q28 funnel (sessions)": {
+       "median_ms": 1.939,
+       "min_ms": 1.876,
+       "max_ms": 2.12,
+       "runs": 7,
+       "planning_ms": 0.069,
+       "shared_hit": 157,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on website_sessions"
+       ],
+       "indexes_used": []
+      },
+      "S1 revenue, one month (selective)": {
+       "median_ms": 0.305,
+       "min_ms": 0.282,
+       "max_ms": 0.36,
+       "runs": 7,
+       "planning_ms": 0.128,
+       "shared_hit": 62,
+       "shared_read": 0,
+       "scans": [
+        "Bitmap Heap Scan on orders",
+        "Seq Scan on products"
+       ],
+       "indexes_used": [
+        "idx_orders_order_date"
+       ]
+      },
+      "S2 one customer's orders (selective)": {
+       "median_ms": 0.049,
+       "min_ms": 0.047,
+       "max_ms": 0.053,
+       "runs": 7,
+       "planning_ms": 0.109,
+       "shared_hit": 10,
+       "shared_read": 0,
+       "scans": [
+        "Bitmap Heap Scan on orders",
+        "Seq Scan on products"
+       ],
+       "indexes_used": [
+        "cand_orders_cust_date"
+       ]
+      },
+      "S3 sessions, one week by channel (selective)": {
+       "median_ms": 0.072,
+       "min_ms": 0.071,
+       "max_ms": 0.075,
+       "runs": 7,
+       "planning_ms": 0.041,
+       "shared_hit": 4,
+       "shared_read": 0,
+       "scans": [
+        "Index Only Scan on website_sessions using cand_sessions_date_channel"
+       ],
+       "indexes_used": [
+        "cand_sessions_date_channel"
+       ]
+      },
+      "S4 payments for one order (selective)": {
+       "median_ms": 0.088,
+       "min_ms": 0.087,
+       "max_ms": 0.103,
+       "runs": 7,
+       "planning_ms": 0.036,
+       "shared_hit": 15,
+       "shared_read": 0,
+       "scans": [
+        "Index Scan on payments using idx_payments_order_id",
+        "Seq Scan on orders"
+       ],
+       "indexes_used": [
+        "idx_payments_order_id"
+       ]
+      },
+      "L dashboard loader (fact_sales join)": {
+       "median_ms": 3.915,
+       "min_ms": 3.571,
+       "max_ms": 4.272,
+       "runs": 7,
+       "planning_ms": 0.287,
+       "shared_hit": 83,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on customers",
+        "Seq Scan on orders",
+        "Seq Scan on products"
+       ],
+       "indexes_used": []
+      }
+     }
+    },
+    "index_sizes_mb": {
+     "pk only": {
+      "total": 0,
+      "build_s": 1.200009137392044e-06,
+      "per_index": {}
+     },
+     "schema indexes": {
+      "total": 0.7578125,
+      "build_s": 0.08963940001558512,
+      "per_index": {
+       "idx_orders_customer_id": 0.09375,
+       "idx_orders_product_id": 0.0546875,
+       "idx_orders_order_date": 0.0625,
+       "idx_payments_order_id": 0.125,
+       "idx_returns_order_id": 0.015625,
+       "idx_sessions_customer_id": 0.1640625,
+       "idx_sessions_session_date": 0.125,
+       "idx_sessions_channel": 0.1171875
+      }
+     },
+     "schema + candidates": {
+      "total": 1.6015625,
+      "build_s": 0.10225419999915175,
+      "per_index": {
+       "idx_orders_customer_id": 0.09375,
+       "idx_orders_product_id": 0.0546875,
+       "idx_orders_order_date": 0.0625,
+       "idx_payments_order_id": 0.125,
+       "idx_returns_order_id": 0.015625,
+       "idx_sessions_customer_id": 0.1640625,
+       "idx_sessions_session_date": 0.125,
+       "idx_sessions_channel": 0.1171875,
+       "cand_orders_status_date": 0.0859375,
+       "cand_orders_cust_date": 0.2578125,
+       "cand_sessions_date_channel": 0.5
+      }
+     }
+    },
+    "comparison": {
+     "Q1 monthly revenue (full scan)": {
+      "schema_vs_none": {
+       "ratio": 1.009965673790278,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      },
+      "candidates_vs_schema": {
+       "ratio": 0.952856046486131,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      }
+     },
+     "Q5 revenue by category": {
+      "schema_vs_none": {
+       "ratio": 1.0046667343004971,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      },
+      "candidates_vs_schema": {
+       "ratio": 0.9505200444309805,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      }
+     },
+     "Q6 top states (3-way join)": {
+      "schema_vs_none": {
+       "ratio": 1.014260666277031,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      },
+      "candidates_vs_schema": {
+       "ratio": 0.9663478160654604,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      }
+     },
+     "Q7 repeat-customer rate": {
+      "schema_vs_none": {
+       "ratio": 0.9722222222222222,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      },
+      "candidates_vs_schema": {
+       "ratio": 0.890909090909091,
+       "verdict": "11% faster",
+       "plan_changed": false
+      }
+     },
+     "Q10 cohort retention": {
+      "schema_vs_none": {
+       "ratio": 0.7409316770186335,
+       "verdict": "no measurable difference",
+       "plan_changed": true
+      },
+      "candidates_vs_schema": {
+       "ratio": 0.9067817922709364,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      }
+     },
+     "Q17 return rate by product": {
+      "schema_vs_none": {
+       "ratio": 0.822934820494946,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      },
+      "candidates_vs_schema": {
+       "ratio": 0.892842016094875,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      }
+     },
+     "Q23 channel conversion (sessions)": {
+      "schema_vs_none": {
+       "ratio": 0.9552762350190003,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      },
+      "candidates_vs_schema": {
+       "ratio": 0.96328029375765,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      }
+     },
+     "Q28 funnel (sessions)": {
+      "schema_vs_none": {
+       "ratio": 1.0932491500728507,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      },
+      "candidates_vs_schema": {
+       "ratio": 0.8613949355841849,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      }
+     },
+     "S1 revenue, one month (selective)": {
+      "schema_vs_none": {
+       "ratio": 0.4232488822652756,
+       "verdict": "58% faster",
+       "plan_changed": true
+      },
+      "candidates_vs_schema": {
+       "ratio": 1.073943661971831,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      }
+     },
+     "S2 one customer's orders (selective)": {
+      "schema_vs_none": {
+       "ratio": 0.1875,
+       "verdict": "81% faster",
+       "plan_changed": true
+      },
+      "candidates_vs_schema": {
+       "ratio": 1.0208333333333333,
+       "verdict": "no measurable difference",
+       "plan_changed": true
+      }
+     },
+     "S3 sessions, one week by channel (selective)": {
+      "schema_vs_none": {
+       "ratio": 0.19358669833729217,
+       "verdict": "81% faster",
+       "plan_changed": true
+      },
+      "candidates_vs_schema": {
+       "ratio": 0.4417177914110429,
+       "verdict": "56% faster",
+       "plan_changed": true
+      }
+     },
+     "S4 payments for one order (selective)": {
+      "schema_vs_none": {
+       "ratio": 0.3005952380952381,
+       "verdict": "70% faster",
+       "plan_changed": true
+      },
+      "candidates_vs_schema": {
+       "ratio": 0.8712871287128712,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      }
+     },
+     "L dashboard loader (fact_sales join)": {
+      "schema_vs_none": {
+       "ratio": 1.0013804527885146,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      },
+      "candidates_vs_schema": {
+       "ratio": 1.0794044665012408,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      }
+     }
+    }
+   },
+   "verify": {
+    "scale": 1,
+    "scenarios_checked": 25,
+    "mismatches": [],
+    "inmemory_load_s": 0.1239785999932792,
+    "inmemory_frames_mb": 8.34847640991211,
+    "rows": {
+     "sales": 4987,
+     "sessions": 15000
+    },
+    "sql_statement_ms_default_view": {
+     "1. SELECT COALESCE(SUM(o.quantity * p.selling_price * (1 - o.di": 11.08820000081323,
+     "2. SELECT COUNT(DISTINCT r.order_id), COALESCE(SUM(r.refund_amo": 3.2213999947998673,
+     "3. SELECT DATE_TRUNC('month', o.order_date)::date, SUM(o.quanti": 4.957800003467128,
+     "4. SELECT p.category, SUM(o.quantity * p.selling_price * (1 - o": 4.259599983925,
+     "5. SELECT p.product_name, SUM(o.quantity * p.selling_price * (1": 4.554200015263632,
+     "6. SELECT c.state, SUM(o.quantity * p.selling_price * (1 - o.di": 4.202100011752918
+    },
+    "sql_default_view_total_ms": 32.283300010021776
+   },
+   "pages_inmemory": {
+    "backend": "inmemory",
+    "baseline_rss_mb": 114.00390625,
+    "pages": [
+     {
+      "page": "Executive",
+      "cold_s": 1.1253932999970857,
+      "warm_s": [
+       0.103898700006539,
+       0.10016599998925813,
+       0.10097810000297613,
+       0.10048959997948259,
+       0.09877730000880547
+      ],
+      "warm_median_s": 0.10048959997948259,
+      "rss_after_cold_mb": 155.05078125,
+      "rss_after_warm_mb": 159.84765625,
+      "error": [],
+      "filter_change_s": [
+       0.23316570001770742,
+       0.2236036999966018,
+       0.22858409999753349,
+       0.23520830000052229,
+       0.24258680001366884
+      ],
+      "filter_change_median_s": 0.23316570001770742
+     },
+     {
+      "page": "Customer Analytics",
+      "cold_s": 0.7109964000119362,
+      "warm_s": [
+       0.2729220000037458,
+       0.2517187000194099,
+       0.22120929998345673,
+       0.2164725000038743,
+       0.2575469999865163
+      ],
+      "warm_median_s": 0.2517187000194099,
+      "rss_after_cold_mb": 166.703125,
+      "rss_after_warm_mb": 166.80078125,
+      "error": []
+     },
+     {
+      "page": "Product Analytics",
+      "cold_s": 0.554895100009162,
+      "warm_s": [
+       0.21127070000511594,
+       0.16965900000650436,
+       0.1572094000002835,
+       0.1568433000065852,
+       0.16550450000795536
+      ],
+      "warm_median_s": 0.16550450000795536,
+      "rss_after_cold_mb": 170.2578125,
+      "rss_after_warm_mb": 171.55859375,
+      "error": []
+     },
+     {
+      "page": "Marketing & Funnel",
+      "cold_s": 0.5604018000012729,
+      "warm_s": [
+       0.16497610000078566,
+       0.1720383000210859,
+       0.16232039997703396,
+       0.17806770000606775,
+       0.18893529998604208
+      ],
+      "warm_median_s": 0.1720383000210859,
+      "rss_after_cold_mb": 169.7890625,
+      "rss_after_warm_mb": 169.9765625,
+      "error": []
+     }
+    ]
+   },
+   "pages_sql": {
+    "backend": "sql",
+    "baseline_rss_mb": 113.91015625,
+    "pages": [
+     {
+      "page": "Executive (SQL-side)",
+      "cold_s": 0.8186148999957368,
+      "warm_s": [
+       0.10943789998418652,
+       0.15753029999905266,
+       0.10553949998575263,
+       0.10597810000763275,
+       0.10400199997820891
+      ],
+      "warm_median_s": 0.10597810000763275,
+      "rss_after_cold_mb": 138.91015625,
+      "rss_after_warm_mb": 142.2890625,
+      "error": [],
+      "filter_change_s": [
+       0.08839540000190027,
+       0.08160789997782558,
+       0.08280140001443215,
+       0.08690729999216273,
+       0.15145889998530038
+      ],
+      "filter_change_median_s": 0.08690729999216273
+     }
+    ]
+   },
+   "concurrency": [
+    {
+     "mode": "inmemory",
+     "scale": 1,
+     "threads": 1,
+     "duration_s": 10.007287600019481,
+     "ok_ops": 1004,
+     "errors": 0,
+     "error_rate_pct": 0.0,
+     "throughput_ops_s": 100.3268857785246,
+     "p50_ms": 9.956800000509247,
+     "p95_ms": 18.081080018600904,
+     "p99_ms": 22.42475301056402,
+     "max_ms": 30.330599984154105,
+     "load_s": 0.12037620000774041,
+     "rss_base_mb": 103.41796875,
+     "rss_loaded_mb": 119.9609375,
+     "rss_peak_mb": 123.0859375,
+     "app_cpu_pct_mean": 98.795,
+     "app_cpu_pct_max": 102.9,
+     "db_cpu_pct_mean": 0.7433333333333333,
+     "db_cpu_pct_max": 4.26,
+     "db_mem_mb_max": 61.29,
+     "db_stat_samples": 6
+    },
+    {
+     "mode": "inmemory",
+     "scale": 1,
+     "threads": 4,
+     "duration_s": 10.039255900017451,
+     "ok_ops": 813,
+     "errors": 0,
+     "error_rate_pct": 0.0,
+     "throughput_ops_s": 80.98209748778162,
+     "p50_ms": 39.12939998554066,
+     "p95_ms": 128.86408000485972,
+     "p99_ms": 163.34056000458077,
+     "max_ms": 217.40179997868836,
+     "load_s": 0.12012480001430959,
+     "rss_base_mb": 103.40234375,
+     "rss_loaded_mb": 120.23828125,
+     "rss_peak_mb": 126.19921875,
+     "app_cpu_pct_mean": 112.365,
+     "app_cpu_pct_max": 136.6,
+     "db_cpu_pct_mean": 0.7533333333333333,
+     "db_cpu_pct_max": 4.13,
+     "db_mem_mb_max": 60.46,
+     "db_stat_samples": 6
+    },
+    {
+     "mode": "inmemory",
+     "scale": 1,
+     "threads": 16,
+     "duration_s": 10.248714899993502,
+     "ok_ops": 795,
+     "errors": 0,
+     "error_rate_pct": 0.0,
+     "throughput_ops_s": 77.57070108375287,
+     "p50_ms": 148.7898000050336,
+     "p95_ms": 588.3433500042884,
+     "p99_ms": 731.2601079995509,
+     "max_ms": 874.1398999991361,
+     "load_s": 0.11974890000419691,
+     "rss_base_mb": 103.65625,
+     "rss_loaded_mb": 120.51953125,
+     "rss_peak_mb": 135.85546875,
+     "app_cpu_pct_mean": 110.005,
+     "app_cpu_pct_max": 125.8,
+     "db_cpu_pct_mean": 0.7516666666666667,
+     "db_cpu_pct_max": 4.29,
+     "db_mem_mb_max": 60.23,
+     "db_stat_samples": 6
+    },
+    {
+     "mode": "sql",
+     "scale": 1,
+     "threads": 1,
+     "duration_s": 10.024296099989442,
+     "ok_ops": 484,
+     "errors": 0,
+     "error_rate_pct": 0.0,
+     "throughput_ops_s": 48.282691889010515,
+     "p50_ms": 19.2152000090573,
+     "p95_ms": 36.83480501786107,
+     "p99_ms": 41.70672601176193,
+     "max_ms": 45.278500008862466,
+     "load_s": 0.0,
+     "rss_base_mb": 103.28125,
+     "rss_loaded_mb": 103.28125,
+     "rss_peak_mb": 104.7265625,
+     "app_cpu_pct_mean": 27.634999999999998,
+     "app_cpu_pct_max": 53.1,
+     "db_cpu_pct_mean": 42.056666666666665,
+     "db_cpu_pct_max": 47.61,
+     "db_mem_mb_max": 60.68,
+     "db_stat_samples": 6
+    },
+    {
+     "mode": "sql",
+     "scale": 1,
+     "threads": 4,
+     "duration_s": 10.038202299998375,
+     "ok_ops": 1637,
+     "errors": 0,
+     "error_rate_pct": 0.0,
+     "throughput_ops_s": 163.07700832053015,
+     "p50_ms": 23.13970000250265,
+     "p95_ms": 40.87463998002931,
+     "p99_ms": 48.29130000085568,
+     "max_ms": 85.9593000204768,
+     "load_s": 0.0,
+     "rss_base_mb": 103.1875,
+     "rss_loaded_mb": 103.19921875,
+     "rss_peak_mb": 105.45703125,
+     "app_cpu_pct_mean": 86.375,
+     "app_cpu_pct_max": 106.1,
+     "db_cpu_pct_mean": 144.96,
+     "db_cpu_pct_max": 185.27,
+     "db_mem_mb_max": 69.73,
+     "db_stat_samples": 6
+    },
+    {
+     "mode": "sql",
+     "scale": 1,
+     "threads": 16,
+     "duration_s": 10.057927799993195,
+     "ok_ops": 2180,
+     "errors": 0,
+     "error_rate_pct": 0.0,
+     "throughput_ops_s": 216.74444710186475,
+     "p50_ms": 73.11750001099426,
+     "p95_ms": 107.11860501032785,
+     "p99_ms": 122.56930401228601,
+     "max_ms": 151.77830000175163,
+     "load_s": 0.0,
+     "rss_base_mb": 103.01953125,
+     "rss_loaded_mb": 103.046875,
+     "rss_peak_mb": 107.27734375,
+     "app_cpu_pct_mean": 116.365,
+     "app_cpu_pct_max": 134.1,
+     "db_cpu_pct_mean": 234.77166666666668,
+     "db_cpu_pct_max": 332.43,
+     "db_mem_mb_max": 103.2,
+     "db_stat_samples": 6
+    }
+   ]
+  },
+  "10": {
+   "rows": {
+    "customers": 20000,
+    "products": 600,
+    "orders": 50000,
+    "payments": 50000,
+    "returns": 3081,
+    "marketing_campaigns": 24,
+    "website_sessions": 150000,
+    "customer_rfm": 18145,
+    "customer_risk": 20000,
+    "_db_bytes": 52396559
+   },
+   "build_s": 8.804563399986364,
+   "indexes": {
+    "configs": {
+     "pk only": {
+      "Q1 monthly revenue (full scan)": {
+       "median_ms": 105.158,
+       "min_ms": 103.784,
+       "max_ms": 105.412,
+       "runs": 7,
+       "planning_ms": 0.218,
+       "shared_hit": 575,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on orders",
+        "Seq Scan on products"
+       ],
+       "indexes_used": []
+      },
+      "Q5 revenue by category": {
+       "median_ms": 115.031,
+       "min_ms": 114.361,
+       "max_ms": 122.297,
+       "runs": 7,
+       "planning_ms": 0.311,
+       "shared_hit": 575,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on orders",
+        "Seq Scan on products"
+       ],
+       "indexes_used": []
+      },
+      "Q6 top states (3-way join)": {
+       "median_ms": 107.633,
+       "min_ms": 106.745,
+       "max_ms": 109.114,
+       "runs": 7,
+       "planning_ms": 0.248,
+       "shared_hit": 809,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on customers",
+        "Seq Scan on orders",
+        "Seq Scan on products"
+       ],
+       "indexes_used": []
+      },
+      "Q7 repeat-customer rate": {
+       "median_ms": 14.678,
+       "min_ms": 13.744,
+       "max_ms": 15.432,
+       "runs": 7,
+       "planning_ms": 0.129,
+       "shared_hit": 801,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on customers",
+        "Seq Scan on orders"
+       ],
+       "indexes_used": []
+      },
+      "Q10 cohort retention": {
+       "median_ms": 150.072,
+       "min_ms": 148.921,
+       "max_ms": 154.66,
+       "runs": 7,
+       "planning_ms": 0.426,
+       "shared_hit": 1368,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on customers",
+        "Seq Scan on orders"
+       ],
+       "indexes_used": []
+      },
+      "Q17 return rate by product": {
+       "median_ms": 22.789,
+       "min_ms": 21.688,
+       "max_ms": 22.895,
+       "runs": 7,
+       "planning_ms": 0.376,
+       "shared_hit": 1169,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on orders",
+        "Seq Scan on products",
+        "Seq Scan on returns"
+       ],
+       "indexes_used": []
+      },
+      "Q23 channel conversion (sessions)": {
+       "median_ms": 31.29,
+       "min_ms": 30.867,
+       "max_ms": 31.566,
+       "runs": 7,
+       "planning_ms": 0.112,
+       "shared_hit": 1632,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on website_sessions"
+       ],
+       "indexes_used": []
+      },
+      "Q28 funnel (sessions)": {
+       "median_ms": 25.428,
+       "min_ms": 25.201,
+       "max_ms": 26.504,
+       "runs": 7,
+       "planning_ms": 0.12,
+       "shared_hit": 1624,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on website_sessions"
+       ],
+       "indexes_used": []
+      },
+      "S1 revenue, one month (selective)": {
+       "median_ms": 6.119,
+       "min_ms": 5.709,
+       "max_ms": 8.473,
+       "runs": 7,
+       "planning_ms": 0.142,
+       "shared_hit": 575,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on orders",
+        "Seq Scan on products"
+       ],
+       "indexes_used": []
+      },
+      "S2 one customer's orders (selective)": {
+       "median_ms": 2.428,
+       "min_ms": 2.271,
+       "max_ms": 3.354,
+       "runs": 7,
+       "planning_ms": 0.187,
+       "shared_hit": 575,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on orders",
+        "Seq Scan on products"
+       ],
+       "indexes_used": []
+      },
+      "S3 sessions, one week by channel (selective)": {
+       "median_ms": 9.021,
+       "min_ms": 7.899,
+       "max_ms": 9.977,
+       "runs": 7,
+       "planning_ms": 0.08,
+       "shared_hit": 1624,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on website_sessions"
+       ],
+       "indexes_used": []
+      },
+      "S4 payments for one order (selective)": {
+       "median_ms": 2.487,
+       "min_ms": 2.336,
+       "max_ms": 2.561,
+       "runs": 7,
+       "planning_ms": 0.031,
+       "shared_hit": 540,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on orders",
+        "Seq Scan on payments"
+       ],
+       "indexes_used": []
+      },
+      "L dashboard loader (fact_sales join)": {
+       "median_ms": 35.847,
+       "min_ms": 35.23,
+       "max_ms": 38.756,
+       "runs": 7,
+       "planning_ms": 0.395,
+       "shared_hit": 809,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on customers",
+        "Seq Scan on orders",
+        "Seq Scan on products"
+       ],
+       "indexes_used": []
+      }
+     },
+     "schema indexes": {
+      "Q1 monthly revenue (full scan)": {
+       "median_ms": 104.484,
+       "min_ms": 102.972,
+       "max_ms": 106.449,
+       "runs": 7,
+       "planning_ms": 0.273,
+       "shared_hit": 575,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on orders",
+        "Seq Scan on products"
+       ],
+       "indexes_used": []
+      },
+      "Q5 revenue by category": {
+       "median_ms": 116.374,
+       "min_ms": 113.124,
+       "max_ms": 127.07,
+       "runs": 7,
+       "planning_ms": 0.246,
+       "shared_hit": 575,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on orders",
+        "Seq Scan on products"
+       ],
+       "indexes_used": []
+      },
+      "Q6 top states (3-way join)": {
+       "median_ms": 107.827,
+       "min_ms": 102.923,
+       "max_ms": 110.945,
+       "runs": 7,
+       "planning_ms": 0.483,
+       "shared_hit": 809,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on customers",
+        "Seq Scan on orders",
+        "Seq Scan on products"
+       ],
+       "indexes_used": []
+      },
+      "Q7 repeat-customer rate": {
+       "median_ms": 14.762,
+       "min_ms": 14.485,
+       "max_ms": 16.597,
+       "runs": 7,
+       "planning_ms": 0.171,
+       "shared_hit": 801,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on customers",
+        "Seq Scan on orders"
+       ],
+       "indexes_used": []
+      },
+      "Q10 cohort retention": {
+       "median_ms": 142.979,
+       "min_ms": 141.646,
+       "max_ms": 149.337,
+       "runs": 7,
+       "planning_ms": 0.466,
+       "shared_hit": 807,
+       "shared_read": 0,
+       "scans": [
+        "Index Only Scan on orders using idx_orders_order_date",
+        "Seq Scan on customers",
+        "Seq Scan on orders"
+       ],
+       "indexes_used": [
+        "idx_orders_order_date"
+       ]
+      },
+      "Q17 return rate by product": {
+       "median_ms": 21.777,
+       "min_ms": 21.319,
+       "max_ms": 22.788,
+       "runs": 7,
+       "planning_ms": 0.395,
+       "shared_hit": 1169,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on orders",
+        "Seq Scan on products",
+        "Seq Scan on returns"
+       ],
+       "indexes_used": []
+      },
+      "Q23 channel conversion (sessions)": {
+       "median_ms": 31.848,
+       "min_ms": 30.952,
+       "max_ms": 32.322,
+       "runs": 7,
+       "planning_ms": 0.116,
+       "shared_hit": 1632,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on website_sessions"
+       ],
+       "indexes_used": []
+      },
+      "Q28 funnel (sessions)": {
+       "median_ms": 27.257,
+       "min_ms": 26.26,
+       "max_ms": 28.575,
+       "runs": 7,
+       "planning_ms": 0.156,
+       "shared_hit": 1624,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on website_sessions"
+       ],
+       "indexes_used": []
+      },
+      "S1 revenue, one month (selective)": {
+       "median_ms": 3.12,
+       "min_ms": 2.752,
+       "max_ms": 3.933,
+       "runs": 7,
+       "planning_ms": 0.198,
+       "shared_hit": 578,
+       "shared_read": 0,
+       "scans": [
+        "Bitmap Heap Scan on orders",
+        "Seq Scan on products"
+       ],
+       "indexes_used": [
+        "idx_orders_order_date"
+       ]
+      },
+      "S2 one customer's orders (selective)": {
+       "median_ms": 0.088,
+       "min_ms": 0.085,
+       "max_ms": 0.191,
+       "runs": 7,
+       "planning_ms": 0.106,
+       "shared_hit": 18,
+       "shared_read": 0,
+       "scans": [
+        "Bitmap Heap Scan on orders",
+        "Seq Scan on products"
+       ],
+       "indexes_used": [
+        "idx_orders_customer_id"
+       ]
+      },
+      "S3 sessions, one week by channel (selective)": {
+       "median_ms": 1.551,
+       "min_ms": 1.331,
+       "max_ms": 2.065,
+       "runs": 7,
+       "planning_ms": 0.081,
+       "shared_hit": 1314,
+       "shared_read": 0,
+       "scans": [
+        "Bitmap Heap Scan on website_sessions"
+       ],
+       "indexes_used": [
+        "idx_sessions_session_date"
+       ]
+      },
+      "S4 payments for one order (selective)": {
+       "median_ms": 0.11,
+       "min_ms": 0.089,
+       "max_ms": 0.246,
+       "runs": 7,
+       "planning_ms": 0.068,
+       "shared_hit": 15,
+       "shared_read": 0,
+       "scans": [
+        "Index Scan on payments using idx_payments_order_id",
+        "Seq Scan on orders"
+       ],
+       "indexes_used": [
+        "idx_payments_order_id"
+       ]
+      },
+      "L dashboard loader (fact_sales join)": {
+       "median_ms": 36.269,
+       "min_ms": 35.607,
+       "max_ms": 39.128,
+       "runs": 7,
+       "planning_ms": 0.477,
+       "shared_hit": 809,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on customers",
+        "Seq Scan on orders",
+        "Seq Scan on products"
+       ],
+       "indexes_used": []
+      }
+     },
+     "schema + candidates": {
+      "Q1 monthly revenue (full scan)": {
+       "median_ms": 104.385,
+       "min_ms": 103.191,
+       "max_ms": 107.251,
+       "runs": 7,
+       "planning_ms": 0.223,
+       "shared_hit": 575,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on orders",
+        "Seq Scan on products"
+       ],
+       "indexes_used": []
+      },
+      "Q5 revenue by category": {
+       "median_ms": 114.716,
+       "min_ms": 113.348,
+       "max_ms": 118.553,
+       "runs": 7,
+       "planning_ms": 0.383,
+       "shared_hit": 575,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on orders",
+        "Seq Scan on products"
+       ],
+       "indexes_used": []
+      },
+      "Q6 top states (3-way join)": {
+       "median_ms": 104.321,
+       "min_ms": 103.136,
+       "max_ms": 107.225,
+       "runs": 7,
+       "planning_ms": 0.633,
+       "shared_hit": 809,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on customers",
+        "Seq Scan on orders",
+        "Seq Scan on products"
+       ],
+       "indexes_used": []
+      },
+      "Q7 repeat-customer rate": {
+       "median_ms": 13.91,
+       "min_ms": 13.725,
+       "max_ms": 15.565,
+       "runs": 7,
+       "planning_ms": 0.141,
+       "shared_hit": 801,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on customers",
+        "Seq Scan on orders"
+       ],
+       "indexes_used": []
+      },
+      "Q10 cohort retention": {
+       "median_ms": 142.458,
+       "min_ms": 141.461,
+       "max_ms": 184.031,
+       "runs": 7,
+       "planning_ms": 0.659,
+       "shared_hit": 807,
+       "shared_read": 0,
+       "scans": [
+        "Index Only Scan on orders using idx_orders_order_date",
+        "Seq Scan on customers",
+        "Seq Scan on orders"
+       ],
+       "indexes_used": [
+        "idx_orders_order_date"
+       ]
+      },
+      "Q17 return rate by product": {
+       "median_ms": 21.917,
+       "min_ms": 21.659,
+       "max_ms": 23.006,
+       "runs": 7,
+       "planning_ms": 0.468,
+       "shared_hit": 1169,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on orders",
+        "Seq Scan on products",
+        "Seq Scan on returns"
+       ],
+       "indexes_used": []
+      },
+      "Q23 channel conversion (sessions)": {
+       "median_ms": 30.854,
+       "min_ms": 30.227,
+       "max_ms": 35.556,
+       "runs": 7,
+       "planning_ms": 0.108,
+       "shared_hit": 1632,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on website_sessions"
+       ],
+       "indexes_used": []
+      },
+      "Q28 funnel (sessions)": {
+       "median_ms": 25.422,
+       "min_ms": 25.086,
+       "max_ms": 25.656,
+       "runs": 7,
+       "planning_ms": 0.198,
+       "shared_hit": 1624,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on website_sessions"
+       ],
+       "indexes_used": []
+      },
+      "S1 revenue, one month (selective)": {
+       "median_ms": 2.65,
+       "min_ms": 2.593,
+       "max_ms": 3.993,
+       "runs": 7,
+       "planning_ms": 0.125,
+       "shared_hit": 578,
+       "shared_read": 0,
+       "scans": [
+        "Bitmap Heap Scan on orders",
+        "Seq Scan on products"
+       ],
+       "indexes_used": [
+        "idx_orders_order_date"
+       ]
+      },
+      "S2 one customer's orders (selective)": {
+       "median_ms": 0.096,
+       "min_ms": 0.084,
+       "max_ms": 0.193,
+       "runs": 7,
+       "planning_ms": 0.213,
+       "shared_hit": 18,
+       "shared_read": 0,
+       "scans": [
+        "Bitmap Heap Scan on orders",
+        "Seq Scan on products"
+       ],
+       "indexes_used": [
+        "idx_orders_customer_id"
+       ]
+      },
+      "S3 sessions, one week by channel (selective)": {
+       "median_ms": 0.527,
+       "min_ms": 0.515,
+       "max_ms": 1.022,
+       "runs": 7,
+       "planning_ms": 0.044,
+       "shared_hit": 16,
+       "shared_read": 0,
+       "scans": [
+        "Index Only Scan on website_sessions using cand_sessions_date_channel"
+       ],
+       "indexes_used": [
+        "cand_sessions_date_channel"
+       ]
+      },
+      "S4 payments for one order (selective)": {
+       "median_ms": 0.103,
+       "min_ms": 0.088,
+       "max_ms": 0.197,
+       "runs": 7,
+       "planning_ms": 0.04,
+       "shared_hit": 15,
+       "shared_read": 0,
+       "scans": [
+        "Index Scan on payments using idx_payments_order_id",
+        "Seq Scan on orders"
+       ],
+       "indexes_used": [
+        "idx_payments_order_id"
+       ]
+      },
+      "L dashboard loader (fact_sales join)": {
+       "median_ms": 35.304,
+       "min_ms": 34.305,
+       "max_ms": 35.812,
+       "runs": 7,
+       "planning_ms": 0.31,
+       "shared_hit": 809,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on customers",
+        "Seq Scan on orders",
+        "Seq Scan on products"
+       ],
+       "indexes_used": []
+      }
+     }
+    },
+    "index_sizes_mb": {
+     "pk only": {
+      "total": 0,
+      "build_s": 4.00003045797348e-07,
+      "per_index": {}
+     },
+     "schema indexes": {
+      "total": 6.140625,
+      "build_s": 0.5443107000028249,
+      "per_index": {
+       "idx_orders_customer_id": 0.7578125,
+       "idx_orders_product_id": 0.3515625,
+       "idx_orders_order_date": 0.34375,
+       "idx_payments_order_id": 1.0859375,
+       "idx_returns_order_id": 0.0859375,
+       "idx_sessions_customer_id": 1.46875,
+       "idx_sessions_session_date": 1.03125,
+       "idx_sessions_channel": 1.015625
+      }
+     },
+     "schema + candidates": {
+      "total": 13.75,
+      "build_s": 0.7653792999917641,
+      "per_index": {
+       "idx_orders_customer_id": 0.7578125,
+       "idx_orders_product_id": 0.3515625,
+       "idx_orders_order_date": 0.34375,
+       "idx_payments_order_id": 1.0859375,
+       "idx_returns_order_id": 0.0859375,
+       "idx_sessions_customer_id": 1.46875,
+       "idx_sessions_session_date": 1.03125,
+       "idx_sessions_channel": 1.015625,
+       "cand_orders_status_date": 0.3984375,
+       "cand_orders_cust_date": 2.390625,
+       "cand_sessions_date_channel": 4.8203125
+      }
+     }
+    },
+    "comparison": {
+     "Q1 monthly revenue (full scan)": {
+      "schema_vs_none": {
+       "ratio": 0.9935905970064094,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      },
+      "candidates_vs_schema": {
+       "ratio": 0.9990524865051109,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      }
+     },
+     "Q5 revenue by category": {
+      "schema_vs_none": {
+       "ratio": 1.011675113665012,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      },
+      "candidates_vs_schema": {
+       "ratio": 0.9857528313884545,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      }
+     },
+     "Q6 top states (3-way join)": {
+      "schema_vs_none": {
+       "ratio": 1.0018024211905272,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      },
+      "candidates_vs_schema": {
+       "ratio": 0.967484952748384,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      }
+     },
+     "Q7 repeat-customer rate": {
+      "schema_vs_none": {
+       "ratio": 1.0057228505245945,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      },
+      "candidates_vs_schema": {
+       "ratio": 0.9422842433274624,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      }
+     },
+     "Q10 cohort retention": {
+      "schema_vs_none": {
+       "ratio": 0.9527360200437124,
+       "verdict": "no measurable difference",
+       "plan_changed": true
+      },
+      "candidates_vs_schema": {
+       "ratio": 0.9963561082396715,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      }
+     },
+     "Q17 return rate by product": {
+      "schema_vs_none": {
+       "ratio": 0.9555926104699636,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      },
+      "candidates_vs_schema": {
+       "ratio": 1.0064288010286082,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      }
+     },
+     "Q23 channel conversion (sessions)": {
+      "schema_vs_none": {
+       "ratio": 1.0178331735378716,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      },
+      "candidates_vs_schema": {
+       "ratio": 0.968789248932429,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      }
+     },
+     "Q28 funnel (sessions)": {
+      "schema_vs_none": {
+       "ratio": 1.071928582664779,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      },
+      "candidates_vs_schema": {
+       "ratio": 0.9326778442235022,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      }
+     },
+     "S1 revenue, one month (selective)": {
+      "schema_vs_none": {
+       "ratio": 0.5098872364765485,
+       "verdict": "49% faster",
+       "plan_changed": true
+      },
+      "candidates_vs_schema": {
+       "ratio": 0.8493589743589743,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      }
+     },
+     "S2 one customer's orders (selective)": {
+      "schema_vs_none": {
+       "ratio": 0.036243822075782535,
+       "verdict": "96% faster",
+       "plan_changed": true
+      },
+      "candidates_vs_schema": {
+       "ratio": 1.090909090909091,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      }
+     },
+     "S3 sessions, one week by channel (selective)": {
+      "schema_vs_none": {
+       "ratio": 0.17193215829730626,
+       "verdict": "83% faster",
+       "plan_changed": true
+      },
+      "candidates_vs_schema": {
+       "ratio": 0.3397807865892973,
+       "verdict": "66% faster",
+       "plan_changed": true
+      }
+     },
+     "S4 payments for one order (selective)": {
+      "schema_vs_none": {
+       "ratio": 0.044229995979091274,
+       "verdict": "96% faster",
+       "plan_changed": true
+      },
+      "candidates_vs_schema": {
+       "ratio": 0.9363636363636363,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      }
+     },
+     "L dashboard loader (fact_sales join)": {
+      "schema_vs_none": {
+       "ratio": 1.0117722543030099,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      },
+      "candidates_vs_schema": {
+       "ratio": 0.9733932559486064,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      }
+     }
+    }
+   },
+   "verify": {
+    "scale": 10,
+    "scenarios_checked": 25,
+    "mismatches": [],
+    "inmemory_load_s": 1.255083600000944,
+    "inmemory_frames_mb": 83.45826148986816,
+    "rows": {
+     "sales": 50000,
+     "sessions": 150000
+    },
+    "sql_statement_ms_default_view": {
+     "1. SELECT COALESCE(SUM(o.quantity * p.selling_price * (1 - o.di": 108.12089999672025,
+     "2. SELECT COUNT(DISTINCT r.order_id), COALESCE(SUM(r.refund_amo": 21.202900010393932,
+     "3. SELECT DATE_TRUNC('month', o.order_date)::date, SUM(o.quanti": 39.7324999794364,
+     "4. SELECT p.category, SUM(o.quantity * p.selling_price * (1 - o": 32.98840002389625,
+     "5. SELECT p.product_name, SUM(o.quantity * p.selling_price * (1": 33.72019997914322,
+     "6. SELECT c.state, SUM(o.quantity * p.selling_price * (1 - o.di": 33.26250001555309
+    },
+    "sql_default_view_total_ms": 269.02740000514314
+   },
+   "pages_inmemory": {
+    "backend": "inmemory",
+    "baseline_rss_mb": 113.9140625,
+    "pages": [
+     {
+      "page": "Executive",
+      "cold_s": 3.61874980002176,
+      "warm_s": [
+       0.7735485000011977,
+       0.5947596000041813,
+       0.56158169999253,
+       0.5568700000003446,
+       0.5710394000052474
+      ],
+      "warm_median_s": 0.5710394000052474,
+      "rss_after_cold_mb": 311.5703125,
+      "rss_after_warm_mb": 278.7109375,
+      "error": [],
+      "filter_change_s": [
+       0.5005676999862771,
+       0.49148450000211596,
+       0.5828301000001375,
+       0.5107875999819953,
+       0.4929128999938257
+      ],
+      "filter_change_median_s": 0.5005676999862771
+     },
+     {
+      "page": "Customer Analytics",
+      "cold_s": 3.6416821000166237,
+      "warm_s": [
+       0.8732899999886286,
+       0.7731020999781322,
+       0.7186806999961846,
+       0.6740711999882478,
+       0.6252126000181306
+      ],
+      "warm_median_s": 0.7186806999961846,
+      "rss_after_cold_mb": 326.3515625,
+      "rss_after_warm_mb": 293.171875,
+      "error": []
+     },
+     {
+      "page": "Product Analytics",
+      "cold_s": 2.9157620999903884,
+      "warm_s": [
+       0.68333800000255,
+       0.6073746000183746,
+       0.6215147999755573,
+       0.5214619000034872,
+       0.5185207999893464
+      ],
+      "warm_median_s": 0.6073746000183746,
+      "rss_after_cold_mb": 330.9296875,
+      "rss_after_warm_mb": 300.69140625,
+      "error": []
+     },
+     {
+      "page": "Marketing & Funnel",
+      "cold_s": 3.041341599979205,
+      "warm_s": [
+       0.7467354999971576,
+       0.6295479999971576,
+       0.6405358999909367,
+       0.6611789999878965,
+       0.6657771000172943
+      ],
+      "warm_median_s": 0.6611789999878965,
+      "rss_after_cold_mb": 338.59765625,
+      "rss_after_warm_mb": 317.421875,
+      "error": []
+     }
+    ]
+   },
+   "pages_sql": {
+    "backend": "sql",
+    "baseline_rss_mb": 113.84765625,
+    "pages": [
+     {
+      "page": "Executive (SQL-side)",
+      "cold_s": 1.08887949999189,
+      "warm_s": [
+       0.3528275999997277,
+       0.45361580001190305,
+       0.4327055999892764,
+       0.41957060000277124,
+       0.4363207999849692
+      ],
+      "warm_median_s": 0.4327055999892764,
+      "rss_after_cold_mb": 139.0234375,
+      "rss_after_warm_mb": 141.921875,
+      "error": [],
+      "filter_change_s": [
+       0.2269879000086803,
+       0.23294029998942278,
+       0.24253360001603141,
+       0.22607040000730194,
+       0.2317414999997709
+      ],
+      "filter_change_median_s": 0.2317414999997709
+     }
+    ]
+   },
+   "concurrency": [
+    {
+     "mode": "inmemory",
+     "scale": 10,
+     "threads": 1,
+     "duration_s": 10.02902859999449,
+     "ok_ops": 202,
+     "errors": 0,
+     "error_rate_pct": 0.0,
+     "throughput_ops_s": 20.14153195256727,
+     "p50_ms": 49.63550002139527,
+     "p95_ms": 98.0838899995433,
+     "p99_ms": 196.0160850017565,
+     "max_ms": 206.8583999935072,
+     "load_s": 1.2014314999978524,
+     "rss_base_mb": 103.1875,
+     "rss_loaded_mb": 214.69921875,
+     "rss_peak_mb": 242.95703125,
+     "app_cpu_pct_mean": 98.995,
+     "app_cpu_pct_max": 102.4,
+     "db_cpu_pct_mean": 1.9314285714285715,
+     "db_cpu_pct_max": 12.63,
+     "db_mem_mb_max": 109.1,
+     "db_stat_samples": 7
+    },
+    {
+     "mode": "inmemory",
+     "scale": 10,
+     "threads": 4,
+     "duration_s": 10.142516699997941,
+     "ok_ops": 180,
+     "errors": 0,
+     "error_rate_pct": 0.0,
+     "throughput_ops_s": 17.74707455005093,
+     "p50_ms": 212.83699999912642,
+     "p95_ms": 459.00613998382994,
+     "p99_ms": 570.9525970241524,
+     "max_ms": 629.5168999931775,
+     "load_s": 1.2336407999973744,
+     "rss_base_mb": 103.30859375,
+     "rss_loaded_mb": 214.9765625,
+     "rss_peak_mb": 254.32421875,
+     "app_cpu_pct_mean": 115.97,
+     "app_cpu_pct_max": 128.0,
+     "db_cpu_pct_mean": 4.235714285714286,
+     "db_cpu_pct_max": 28.06,
+     "db_mem_mb_max": 107.3,
+     "db_stat_samples": 7
+    },
+    {
+     "mode": "inmemory",
+     "scale": 10,
+     "threads": 16,
+     "duration_s": 10.64430889999494,
+     "ok_ops": 196,
+     "errors": 0,
+     "error_rate_pct": 0.0,
+     "throughput_ops_s": 18.413595644532,
+     "p50_ms": 920.6841499981238,
+     "p95_ms": 1419.1014750103932,
+     "p99_ms": 1588.2489100025857,
+     "max_ms": 1909.925000014482,
+     "load_s": 1.2113535999960732,
+     "rss_base_mb": 103.26953125,
+     "rss_loaded_mb": 214.83984375,
+     "rss_peak_mb": 296.52734375,
+     "app_cpu_pct_mean": 113.505,
+     "app_cpu_pct_max": 130.2,
+     "db_cpu_pct_mean": 3.3314285714285714,
+     "db_cpu_pct_max": 22.81,
+     "db_mem_mb_max": 107.0,
+     "db_stat_samples": 7
+    },
+    {
+     "mode": "sql",
+     "scale": 10,
+     "threads": 1,
+     "duration_s": 10.03044719999889,
+     "ok_ops": 132,
+     "errors": 0,
+     "error_rate_pct": 0.0,
+     "throughput_ops_s": 13.159931692777828,
+     "p50_ms": 70.17920001817401,
+     "p95_ms": 174.01644000492524,
+     "p99_ms": 258.79226600722166,
+     "max_ms": 275.1642999937758,
+     "load_s": 0.0,
+     "rss_base_mb": 103.3046875,
+     "rss_loaded_mb": 103.34765625,
+     "rss_peak_mb": 104.67578125,
+     "app_cpu_pct_mean": 9.67,
+     "app_cpu_pct_max": 21.8,
+     "db_cpu_pct_mean": 73.74,
+     "db_cpu_pct_max": 85.23,
+     "db_mem_mb_max": 109.4,
+     "db_stat_samples": 6
+    },
+    {
+     "mode": "sql",
+     "scale": 10,
+     "threads": 4,
+     "duration_s": 10.148172100016382,
+     "ok_ops": 456,
+     "errors": 0,
+     "error_rate_pct": 0.0,
+     "throughput_ops_s": 44.93420051471771,
+     "p50_ms": 76.19434999651276,
+     "p95_ms": 232.7986999807763,
+     "p99_ms": 321.0147150064586,
+     "max_ms": 418.3451999851968,
+     "load_s": 0.0,
+     "rss_base_mb": 103.3359375,
+     "rss_loaded_mb": 103.33984375,
+     "rss_peak_mb": 105.35546875,
+     "app_cpu_pct_mean": 26.23,
+     "app_cpu_pct_max": 53.1,
+     "db_cpu_pct_mean": 243.03285714285713,
+     "db_cpu_pct_max": 340.01,
+     "db_mem_mb_max": 127.8,
+     "db_stat_samples": 7
+    },
+    {
+     "mode": "sql",
+     "scale": 10,
+     "threads": 16,
+     "duration_s": 10.173963500012178,
+     "ok_ops": 856,
+     "errors": 0,
+     "error_rate_pct": 0.0,
+     "throughput_ops_s": 84.13633487076845,
+     "p50_ms": 157.90814999490976,
+     "p95_ms": 542.6177499975893,
+     "p99_ms": 792.7023349999222,
+     "max_ms": 860.6649000139441,
+     "load_s": 0.0,
+     "rss_base_mb": 103.21484375,
+     "rss_loaded_mb": 103.21484375,
+     "rss_peak_mb": 107.23046875,
+     "app_cpu_pct_mean": 52.089999999999996,
+     "app_cpu_pct_max": 68.7,
+     "db_cpu_pct_mean": 994.6871428571428,
+     "db_cpu_pct_max": 1425.51,
+     "db_mem_mb_max": 196.4,
+     "db_stat_samples": 7
+    }
+   ]
+  },
+  "50": {
+   "rows": {
+    "customers": 100000,
+    "products": 1200,
+    "orders": 250000,
+    "payments": 250000,
+    "returns": 14957,
+    "marketing_campaigns": 24,
+    "website_sessions": 750000,
+    "customer_rfm": 90500,
+    "customer_risk": 100000,
+    "_db_bytes": 223247383
+   },
+   "build_s": 42.0138297000085,
+   "indexes": {
+    "configs": {
+     "pk only": {
+      "Q1 monthly revenue (full scan)": {
+       "median_ms": 601.173,
+       "min_ms": 594.362,
+       "max_ms": 642.39,
+       "runs": 7,
+       "planning_ms": 0.25,
+       "shared_hit": 2863,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on orders",
+        "Seq Scan on products"
+       ],
+       "indexes_used": []
+      },
+      "Q5 revenue by category": {
+       "median_ms": 634.28,
+       "min_ms": 629.468,
+       "max_ms": 672.0,
+       "runs": 7,
+       "planning_ms": 0.224,
+       "shared_hit": 2863,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on orders",
+        "Seq Scan on products"
+       ],
+       "indexes_used": []
+      },
+      "Q6 top states (3-way join)": {
+       "median_ms": 726.727,
+       "min_ms": 693.658,
+       "max_ms": 780.326,
+       "runs": 7,
+       "planning_ms": 0.397,
+       "shared_hit": 4047,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on customers",
+        "Seq Scan on orders",
+        "Seq Scan on products"
+       ],
+       "indexes_used": []
+      },
+      "Q7 repeat-customer rate": {
+       "median_ms": 108.594,
+       "min_ms": 91.941,
+       "max_ms": 150.234,
+       "runs": 7,
+       "planning_ms": 0.121,
+       "shared_hit": 4032,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on customers",
+        "Seq Scan on orders"
+       ],
+       "indexes_used": []
+      },
+      "Q10 cohort retention": {
+       "median_ms": 1126.406,
+       "min_ms": 1090.089,
+       "max_ms": 1272.373,
+       "runs": 7,
+       "planning_ms": 0.364,
+       "shared_hit": 6880,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on customers",
+        "Seq Scan on orders"
+       ],
+       "indexes_used": []
+      },
+      "Q17 return rate by product": {
+       "median_ms": 102.394,
+       "min_ms": 101.84,
+       "max_ms": 103.286,
+       "runs": 7,
+       "planning_ms": 0.448,
+       "shared_hit": 5847,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on orders",
+        "Seq Scan on products",
+        "Seq Scan on returns"
+       ],
+       "indexes_used": []
+      },
+      "Q23 channel conversion (sessions)": {
+       "median_ms": 77.757,
+       "min_ms": 77.344,
+       "max_ms": 77.966,
+       "runs": 7,
+       "planning_ms": 0.082,
+       "shared_hit": 6190,
+       "shared_read": 1658,
+       "scans": [
+        "Seq Scan on website_sessions"
+       ],
+       "indexes_used": []
+      },
+      "Q28 funnel (sessions)": {
+       "median_ms": 58.662,
+       "min_ms": 57.943,
+       "max_ms": 66.193,
+       "runs": 7,
+       "planning_ms": 0.135,
+       "shared_hit": 6705,
+       "shared_read": 1127,
+       "scans": [
+        "Seq Scan on website_sessions"
+       ],
+       "indexes_used": []
+      },
+      "S1 revenue, one month (selective)": {
+       "median_ms": 32.069,
+       "min_ms": 31.932,
+       "max_ms": 32.833,
+       "runs": 7,
+       "planning_ms": 0.242,
+       "shared_hit": 2942,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on orders",
+        "Seq Scan on products"
+       ],
+       "indexes_used": []
+      },
+      "S2 one customer's orders (selective)": {
+       "median_ms": 24.199,
+       "min_ms": 23.721,
+       "max_ms": 27.319,
+       "runs": 7,
+       "planning_ms": 0.136,
+       "shared_hit": 2883,
+       "shared_read": 0,
+       "scans": [
+        "Index Scan on products using products_pkey",
+        "Seq Scan on orders"
+       ],
+       "indexes_used": [
+        "products_pkey"
+       ]
+      },
+      "S3 sessions, one week by channel (selective)": {
+       "median_ms": 35.74,
+       "min_ms": 34.766,
+       "max_ms": 35.922,
+       "runs": 7,
+       "planning_ms": 0.114,
+       "shared_hit": 6977,
+       "shared_read": 871,
+       "scans": [
+        "Seq Scan on website_sessions"
+       ],
+       "indexes_used": []
+      },
+      "S4 payments for one order (selective)": {
+       "median_ms": 25.836,
+       "min_ms": 24.953,
+       "max_ms": 27.86,
+       "runs": 7,
+       "planning_ms": 0.104,
+       "shared_hit": 2524,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on orders",
+        "Seq Scan on payments"
+       ],
+       "indexes_used": []
+      },
+      "L dashboard loader (fact_sales join)": {
+       "median_ms": 197.685,
+       "min_ms": 190.3,
+       "max_ms": 244.455,
+       "runs": 7,
+       "planning_ms": 0.346,
+       "shared_hit": 4047,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on customers",
+        "Seq Scan on orders",
+        "Seq Scan on products"
+       ],
+       "indexes_used": []
+      }
+     },
+     "schema indexes": {
+      "Q1 monthly revenue (full scan)": {
+       "median_ms": 582.508,
+       "min_ms": 578.733,
+       "max_ms": 586.381,
+       "runs": 7,
+       "planning_ms": 0.206,
+       "shared_hit": 2863,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on orders",
+        "Seq Scan on products"
+       ],
+       "indexes_used": []
+      },
+      "Q5 revenue by category": {
+       "median_ms": 636.825,
+       "min_ms": 626.512,
+       "max_ms": 691.636,
+       "runs": 7,
+       "planning_ms": 0.316,
+       "shared_hit": 2863,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on orders",
+        "Seq Scan on products"
+       ],
+       "indexes_used": []
+      },
+      "Q6 top states (3-way join)": {
+       "median_ms": 709.245,
+       "min_ms": 692.5,
+       "max_ms": 747.377,
+       "runs": 7,
+       "planning_ms": 0.47,
+       "shared_hit": 4047,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on customers",
+        "Seq Scan on orders",
+        "Seq Scan on products"
+       ],
+       "indexes_used": []
+      },
+      "Q7 repeat-customer rate": {
+       "median_ms": 90.55,
+       "min_ms": 87.59,
+       "max_ms": 94.426,
+       "runs": 7,
+       "planning_ms": 0.158,
+       "shared_hit": 4032,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on customers",
+        "Seq Scan on orders"
+       ],
+       "indexes_used": []
+      },
+      "Q10 cohort retention": {
+       "median_ms": 1043.006,
+       "min_ms": 1025.33,
+       "max_ms": 1104.235,
+       "runs": 7,
+       "planning_ms": 0.38,
+       "shared_hit": 4040,
+       "shared_read": 0,
+       "scans": [
+        "Index Only Scan on orders using idx_orders_order_date",
+        "Seq Scan on customers",
+        "Seq Scan on orders"
+       ],
+       "indexes_used": [
+        "idx_orders_order_date"
+       ]
+      },
+      "Q17 return rate by product": {
+       "median_ms": 101.597,
+       "min_ms": 101.172,
+       "max_ms": 105.988,
+       "runs": 7,
+       "planning_ms": 0.537,
+       "shared_hit": 5847,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on orders",
+        "Seq Scan on products",
+        "Seq Scan on returns"
+       ],
+       "indexes_used": []
+      },
+      "Q23 channel conversion (sessions)": {
+       "median_ms": 77.21,
+       "min_ms": 76.661,
+       "max_ms": 78.483,
+       "runs": 7,
+       "planning_ms": 0.114,
+       "shared_hit": 7251,
+       "shared_read": 597,
+       "scans": [
+        "Seq Scan on website_sessions"
+       ],
+       "indexes_used": []
+      },
+      "Q28 funnel (sessions)": {
+       "median_ms": 58.221,
+       "min_ms": 57.765,
+       "max_ms": 66.374,
+       "runs": 7,
+       "planning_ms": 0.131,
+       "shared_hit": 7491,
+       "shared_read": 341,
+       "scans": [
+        "Seq Scan on website_sessions"
+       ],
+       "indexes_used": []
+      },
+      "S1 revenue, one month (selective)": {
+       "median_ms": 15.971,
+       "min_ms": 15.306,
+       "max_ms": 19.282,
+       "runs": 7,
+       "planning_ms": 0.253,
+       "shared_hit": 2869,
+       "shared_read": 0,
+       "scans": [
+        "Bitmap Heap Scan on orders",
+        "Seq Scan on products"
+       ],
+       "indexes_used": [
+        "idx_orders_order_date"
+       ]
+      },
+      "S2 one customer's orders (selective)": {
+       "median_ms": 0.053,
+       "min_ms": 0.05,
+       "max_ms": 0.076,
+       "runs": 7,
+       "planning_ms": 0.122,
+       "shared_hit": 39,
+       "shared_read": 0,
+       "scans": [
+        "Bitmap Heap Scan on orders",
+        "Index Scan on products using products_pkey"
+       ],
+       "indexes_used": [
+        "idx_orders_customer_id",
+        "products_pkey"
+       ]
+      },
+      "S3 sessions, one week by channel (selective)": {
+       "median_ms": 11.172,
+       "min_ms": 9.552,
+       "max_ms": 17.975,
+       "runs": 7,
+       "planning_ms": 0.112,
+       "shared_hit": 6697,
+       "shared_read": 0,
+       "scans": [
+        "Bitmap Heap Scan on website_sessions"
+       ],
+       "indexes_used": [
+        "idx_sessions_session_date"
+       ]
+      },
+      "S4 payments for one order (selective)": {
+       "median_ms": 0.091,
+       "min_ms": 0.09,
+       "max_ms": 0.2,
+       "runs": 7,
+       "planning_ms": 0.038,
+       "shared_hit": 16,
+       "shared_read": 0,
+       "scans": [
+        "Index Scan on payments using idx_payments_order_id",
+        "Seq Scan on orders"
+       ],
+       "indexes_used": [
+        "idx_payments_order_id"
+       ]
+      },
+      "L dashboard loader (fact_sales join)": {
+       "median_ms": 193.837,
+       "min_ms": 186.96,
+       "max_ms": 235.904,
+       "runs": 7,
+       "planning_ms": 0.285,
+       "shared_hit": 4047,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on customers",
+        "Seq Scan on orders",
+        "Seq Scan on products"
+       ],
+       "indexes_used": []
+      }
+     },
+     "schema + candidates": {
+      "Q1 monthly revenue (full scan)": {
+       "median_ms": 589.241,
+       "min_ms": 584.603,
+       "max_ms": 634.452,
+       "runs": 7,
+       "planning_ms": 0.224,
+       "shared_hit": 2863,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on orders",
+        "Seq Scan on products"
+       ],
+       "indexes_used": []
+      },
+      "Q5 revenue by category": {
+       "median_ms": 645.397,
+       "min_ms": 635.968,
+       "max_ms": 697.35,
+       "runs": 7,
+       "planning_ms": 0.238,
+       "shared_hit": 2863,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on orders",
+        "Seq Scan on products"
+       ],
+       "indexes_used": []
+      },
+      "Q6 top states (3-way join)": {
+       "median_ms": 702.742,
+       "min_ms": 676.17,
+       "max_ms": 760.62,
+       "runs": 7,
+       "planning_ms": 0.533,
+       "shared_hit": 4047,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on customers",
+        "Seq Scan on orders",
+        "Seq Scan on products"
+       ],
+       "indexes_used": []
+      },
+      "Q7 repeat-customer rate": {
+       "median_ms": 86.332,
+       "min_ms": 85.302,
+       "max_ms": 101.952,
+       "runs": 7,
+       "planning_ms": 0.181,
+       "shared_hit": 4032,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on customers",
+        "Seq Scan on orders"
+       ],
+       "indexes_used": []
+      },
+      "Q10 cohort retention": {
+       "median_ms": 1049.925,
+       "min_ms": 1031.873,
+       "max_ms": 1081.895,
+       "runs": 7,
+       "planning_ms": 0.58,
+       "shared_hit": 4040,
+       "shared_read": 0,
+       "scans": [
+        "Index Only Scan on orders using idx_orders_order_date",
+        "Seq Scan on customers",
+        "Seq Scan on orders"
+       ],
+       "indexes_used": [
+        "idx_orders_order_date"
+       ]
+      },
+      "Q17 return rate by product": {
+       "median_ms": 102.038,
+       "min_ms": 101.122,
+       "max_ms": 103.316,
+       "runs": 7,
+       "planning_ms": 0.568,
+       "shared_hit": 5847,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on orders",
+        "Seq Scan on products",
+        "Seq Scan on returns"
+       ],
+       "indexes_used": []
+      },
+      "Q23 channel conversion (sessions)": {
+       "median_ms": 76.964,
+       "min_ms": 76.373,
+       "max_ms": 102.01,
+       "runs": 7,
+       "planning_ms": 0.151,
+       "shared_hit": 7848,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on website_sessions"
+       ],
+       "indexes_used": []
+      },
+      "Q28 funnel (sessions)": {
+       "median_ms": 57.931,
+       "min_ms": 57.178,
+       "max_ms": 59.257,
+       "runs": 7,
+       "planning_ms": 0.155,
+       "shared_hit": 7832,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on website_sessions"
+       ],
+       "indexes_used": []
+      },
+      "S1 revenue, one month (selective)": {
+       "median_ms": 15.729,
+       "min_ms": 15.25,
+       "max_ms": 17.131,
+       "runs": 7,
+       "planning_ms": 0.228,
+       "shared_hit": 2869,
+       "shared_read": 0,
+       "scans": [
+        "Bitmap Heap Scan on orders",
+        "Seq Scan on products"
+       ],
+       "indexes_used": [
+        "idx_orders_order_date"
+       ]
+      },
+      "S2 one customer's orders (selective)": {
+       "median_ms": 0.032,
+       "min_ms": 0.03,
+       "max_ms": 0.065,
+       "runs": 7,
+       "planning_ms": 0.091,
+       "shared_hit": 39,
+       "shared_read": 0,
+       "scans": [
+        "Index Scan on orders using cand_orders_cust_date",
+        "Index Scan on products using products_pkey"
+       ],
+       "indexes_used": [
+        "cand_orders_cust_date",
+        "products_pkey"
+       ]
+      },
+      "S3 sessions, one week by channel (selective)": {
+       "median_ms": 3.134,
+       "min_ms": 2.653,
+       "max_ms": 4.339,
+       "runs": 7,
+       "planning_ms": 0.093,
+       "shared_hit": 63,
+       "shared_read": 0,
+       "scans": [
+        "Index Only Scan on website_sessions using cand_sessions_date_channel"
+       ],
+       "indexes_used": [
+        "cand_sessions_date_channel"
+       ]
+      },
+      "S4 payments for one order (selective)": {
+       "median_ms": 0.088,
+       "min_ms": 0.088,
+       "max_ms": 0.105,
+       "runs": 7,
+       "planning_ms": 0.035,
+       "shared_hit": 16,
+       "shared_read": 0,
+       "scans": [
+        "Index Scan on payments using idx_payments_order_id",
+        "Seq Scan on orders"
+       ],
+       "indexes_used": [
+        "idx_payments_order_id"
+       ]
+      },
+      "L dashboard loader (fact_sales join)": {
+       "median_ms": 196.444,
+       "min_ms": 190.251,
+       "max_ms": 213.056,
+       "runs": 7,
+       "planning_ms": 0.277,
+       "shared_hit": 4047,
+       "shared_read": 0,
+       "scans": [
+        "Seq Scan on customers",
+        "Seq Scan on orders",
+        "Seq Scan on products"
+       ],
+       "indexes_used": []
+      }
+     }
+    },
+    "index_sizes_mb": {
+     "pk only": {
+      "total": 0,
+      "build_s": 5.00003807246685e-07,
+      "per_index": {}
+     },
+     "schema indexes": {
+      "total": 30.3671875,
+      "build_s": 2.8558094000036363,
+      "per_index": {
+       "idx_orders_customer_id": 3.7421875,
+       "idx_orders_product_id": 1.6875,
+       "idx_orders_order_date": 1.75,
+       "idx_payments_order_id": 5.3828125,
+       "idx_returns_order_id": 0.3359375,
+       "idx_sessions_customer_id": 7.296875,
+       "idx_sessions_session_date": 5.1328125,
+       "idx_sessions_channel": 5.0390625
+      }
+     },
+     "schema + candidates": {
+      "total": 68.03125,
+      "build_s": 3.4824870000011288,
+      "per_index": {
+       "idx_orders_customer_id": 3.7421875,
+       "idx_orders_product_id": 1.6875,
+       "idx_orders_order_date": 1.75,
+       "idx_payments_order_id": 5.3828125,
+       "idx_returns_order_id": 0.3359375,
+       "idx_sessions_customer_id": 7.296875,
+       "idx_sessions_session_date": 5.1328125,
+       "idx_sessions_channel": 5.0390625,
+       "cand_orders_status_date": 1.78125,
+       "cand_orders_cust_date": 11.84375,
+       "cand_sessions_date_channel": 24.0390625
+      }
+     }
+    },
+    "comparison": {
+     "Q1 monthly revenue (full scan)": {
+      "schema_vs_none": {
+       "ratio": 0.9689523647934954,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      },
+      "candidates_vs_schema": {
+       "ratio": 1.0115586395379976,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      }
+     },
+     "Q5 revenue by category": {
+      "schema_vs_none": {
+       "ratio": 1.0040124235353474,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      },
+      "candidates_vs_schema": {
+       "ratio": 1.0134605268323322,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      }
+     },
+     "Q6 top states (3-way join)": {
+      "schema_vs_none": {
+       "ratio": 0.975944199128421,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      },
+      "candidates_vs_schema": {
+       "ratio": 0.9908310950376809,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      }
+     },
+     "Q7 repeat-customer rate": {
+      "schema_vs_none": {
+       "ratio": 0.8338398069874947,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      },
+      "candidates_vs_schema": {
+       "ratio": 0.9534180011043621,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      }
+     },
+     "Q10 cohort retention": {
+      "schema_vs_none": {
+       "ratio": 0.9259592012116414,
+       "verdict": "no measurable difference",
+       "plan_changed": true
+      },
+      "candidates_vs_schema": {
+       "ratio": 1.006633710640207,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      }
+     },
+     "Q17 return rate by product": {
+      "schema_vs_none": {
+       "ratio": 0.9922163408012187,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      },
+      "candidates_vs_schema": {
+       "ratio": 1.0043406793507683,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      }
+     },
+     "Q23 channel conversion (sessions)": {
+      "schema_vs_none": {
+       "ratio": 0.9929652635775555,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      },
+      "candidates_vs_schema": {
+       "ratio": 0.9968138842118898,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      }
+     },
+     "Q28 funnel (sessions)": {
+      "schema_vs_none": {
+       "ratio": 0.9924823565510893,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      },
+      "candidates_vs_schema": {
+       "ratio": 0.9950189794060562,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      }
+     },
+     "S1 revenue, one month (selective)": {
+      "schema_vs_none": {
+       "ratio": 0.4980198946022638,
+       "verdict": "50% faster",
+       "plan_changed": true
+      },
+      "candidates_vs_schema": {
+       "ratio": 0.9848475361592887,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      }
+     },
+     "S2 one customer's orders (selective)": {
+      "schema_vs_none": {
+       "ratio": 0.002190173147650729,
+       "verdict": "100% faster",
+       "plan_changed": true
+      },
+      "candidates_vs_schema": {
+       "ratio": 0.6037735849056604,
+       "verdict": "no measurable difference",
+       "plan_changed": true
+      }
+     },
+     "S3 sessions, one week by channel (selective)": {
+      "schema_vs_none": {
+       "ratio": 0.3125909345271405,
+       "verdict": "69% faster",
+       "plan_changed": true
+      },
+      "candidates_vs_schema": {
+       "ratio": 0.2805227354099534,
+       "verdict": "72% faster",
+       "plan_changed": true
+      }
+     },
+     "S4 payments for one order (selective)": {
+      "schema_vs_none": {
+       "ratio": 0.003522217061464623,
+       "verdict": "100% faster",
+       "plan_changed": true
+      },
+      "candidates_vs_schema": {
+       "ratio": 0.967032967032967,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      }
+     },
+     "L dashboard loader (fact_sales join)": {
+      "schema_vs_none": {
+       "ratio": 0.9805346890254697,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      },
+      "candidates_vs_schema": {
+       "ratio": 1.013449444636473,
+       "verdict": "no measurable difference",
+       "plan_changed": false
+      }
+     }
+    }
+   },
+   "verify": {
+    "scale": 50,
+    "scenarios_checked": 25,
+    "mismatches": [],
+    "inmemory_load_s": 9.830525100027444,
+    "inmemory_frames_mb": 417.46171474456787,
+    "rows": {
+     "sales": 250000,
+     "sessions": 750000
+    },
+    "sql_statement_ms_default_view": {
+     "1. SELECT COALESCE(SUM(o.quantity * p.selling_price * (1 - o.di": 639.1047000070103,
+     "2. SELECT COUNT(DISTINCT r.order_id), COALESCE(SUM(r.refund_amo": 143.78439998836257,
+     "3. SELECT DATE_TRUNC('month', o.order_date)::date, SUM(o.quanti": 118.87079998268746,
+     "4. SELECT p.category, SUM(o.quantity * p.selling_price * (1 - o": 101.52369999559596,
+     "5. SELECT p.product_name, SUM(o.quantity * p.selling_price * (1": 109.45429999264888,
+     "6. SELECT c.state, SUM(o.quantity * p.selling_price * (1 - o.di": 107.14730000472628
+    },
+    "sql_default_view_total_ms": 1219.8851999710314
+   },
+   "pages_inmemory": {
+    "backend": "inmemory",
+    "baseline_rss_mb": 114.0703125,
+    "pages": [
+     {
+      "page": "Executive",
+      "cold_s": 17.080632800003514,
+      "warm_s": [
+       2.5592877000162844,
+       2.2953462000004947,
+       2.2040803999989294,
+       2.2138128000078723,
+       2.2951576999912504
+      ],
+      "warm_median_s": 2.2951576999912504,
+      "rss_after_cold_mb": 1019.82421875,
+      "rss_after_warm_mb": 817.1328125,
+      "error": [],
+      "filter_change_s": [
+       1.9067360000044573,
+       1.7861506000044756,
+       1.8361202999949455,
+       1.8772376999841072,
+       2.140811899997061
+      ],
+      "filter_change_median_s": 1.8772376999841072
+     },
+     {
+      "page": "Customer Analytics",
+      "cold_s": 17.226365500013344,
+      "warm_s": [
+       3.6188133000105154,
+       3.4210804000031203,
+       3.035516700008884,
+       3.264493000024231,
+       3.098243500018725
+      ],
+      "warm_median_s": 3.264493000024231,
+      "rss_after_cold_mb": 1051.0625,
+      "rss_after_warm_mb": 883.2578125,
+      "error": []
+     },
+     {
+      "page": "Product Analytics",
+      "cold_s": 18.540311400021892,
+      "warm_s": [
+       2.167278200009605,
+       2.5523616000136826,
+       2.583379199990304,
+       2.6886263000196777,
+       2.508873399987351
+      ],
+      "warm_median_s": 2.5523616000136826,
+      "rss_after_cold_mb": 1037.45703125,
+      "rss_after_warm_mb": 829.75390625,
+      "error": []
+     },
+     {
+      "page": "Marketing & Funnel",
+      "cold_s": 18.746074099995894,
+      "warm_s": [
+       3.8041408999997657,
+       3.229841199994553,
+       3.340077000000747,
+       3.313724599982379,
+       3.1745188999921083
+      ],
+      "warm_median_s": 3.313724599982379,
+      "rss_after_cold_mb": 1072.421875,
+      "rss_after_warm_mb": 867.18359375,
+      "error": []
+     }
+    ]
+   },
+   "pages_sql": {
+    "backend": "sql",
+    "baseline_rss_mb": 113.98046875,
+    "pages": [
+     {
+      "page": "Executive (SQL-side)",
+      "cold_s": 2.6056762999796774,
+      "warm_s": [
+       1.4728815999988,
+       1.6129567000025418,
+       1.5835109000036027,
+       1.5159913999959826,
+       1.536547600000631
+      ],
+      "warm_median_s": 1.536547600000631,
+      "rss_after_cold_mb": 138.890625,
+      "rss_after_warm_mb": 142.4375,
+      "error": [],
+      "filter_change_s": [
+       0.4227330999856349,
+       0.4614224999968428,
+       0.4294790999847464,
+       0.41304059998947196,
+       0.49299499997869134
+      ],
+      "filter_change_median_s": 0.4294790999847464
+     }
+    ]
+   },
+   "concurrency": [
+    {
+     "mode": "inmemory",
+     "scale": 50,
+     "threads": 1,
+     "duration_s": 10.132714899984421,
+     "ok_ops": 38,
+     "errors": 0,
+     "error_rate_pct": 0.0,
+     "throughput_ops_s": 3.750228874993653,
+     "p50_ms": 265.58969999314286,
+     "p95_ms": 440.66297499666655,
+     "p99_ms": 1029.6713589929293,
+     "max_ms": 1267.3886999837123,
+     "load_s": 11.967815299984068,
+     "rss_base_mb": 103.36328125,
+     "rss_loaded_mb": 621.640625,
+     "rss_peak_mb": 704.390625,
+     "app_cpu_pct_mean": 97.76,
+     "app_cpu_pct_max": 102.3,
+     "db_cpu_pct_mean": 5.0042857142857144,
+     "db_cpu_pct_max": 65.23,
+     "db_mem_mb_max": 297.1,
+     "db_stat_samples": 14
+    },
+    {
+     "mode": "inmemory",
+     "scale": 50,
+     "threads": 4,
+     "duration_s": 11.537815100018634,
+     "ok_ops": 39,
+     "errors": 0,
+     "error_rate_pct": 0.0,
+     "throughput_ops_s": 3.3801893739774886,
+     "p50_ms": 1114.394899981562,
+     "p95_ms": 2039.7021599812435,
+     "p99_ms": 2411.3791299972204,
+     "max_ms": 2620.879399997648,
+     "load_s": 11.722235399996862,
+     "rss_base_mb": 103.41015625,
+     "rss_loaded_mb": 621.21484375,
+     "rss_peak_mb": 777.359375,
+     "app_cpu_pct_mean": 112.67,
+     "app_cpu_pct_max": 143.9,
+     "db_cpu_pct_mean": 3.5685714285714285,
+     "db_cpu_pct_max": 43.39,
+     "db_mem_mb_max": 297.6,
+     "db_stat_samples": 14
+    },
+    {
+     "mode": "inmemory",
+     "scale": 50,
+     "threads": 16,
+     "duration_s": 14.347783999983221,
+     "ok_ops": 50,
+     "errors": 0,
+     "error_rate_pct": 0.0,
+     "throughput_ops_s": 3.4848587071047676,
+     "p50_ms": 4148.668499998166,
+     "p95_ms": 6670.333600012235,
+     "p99_ms": 6884.633827007492,
+     "max_ms": 6956.412800005637,
+     "load_s": 11.702954700012924,
+     "rss_base_mb": 103.27734375,
+     "rss_loaded_mb": 620.80078125,
+     "rss_peak_mb": 934.22265625,
+     "app_cpu_pct_mean": 112.4,
+     "app_cpu_pct_max": 149.7,
+     "db_cpu_pct_mean": 3.0275000000000003,
+     "db_cpu_pct_max": 42.99,
+     "db_mem_mb_max": 297.2,
+     "db_stat_samples": 16
+    },
+    {
+     "mode": "sql",
+     "scale": 50,
+     "threads": 1,
+     "duration_s": 10.037742800021078,
+     "ok_ops": 28,
+     "errors": 0,
+     "error_rate_pct": 0.0,
+     "throughput_ops_s": 2.7894717525479136,
+     "p50_ms": 276.8330999970203,
+     "p95_ms": 901.3231800083304,
+     "p99_ms": 1054.4094740026048,
+     "max_ms": 1110.9916999994311,
+     "load_s": 0.0,
+     "rss_base_mb": 103.296875,
+     "rss_loaded_mb": 103.296875,
+     "rss_peak_mb": 104.4375,
+     "app_cpu_pct_mean": 3.265,
+     "app_cpu_pct_max": 12.5,
+     "db_cpu_pct_mean": 103.45428571428572,
+     "db_cpu_pct_max": 124.78,
+     "db_mem_mb_max": 291.9,
+     "db_stat_samples": 7
+    },
+    {
+     "mode": "sql",
+     "scale": 50,
+     "threads": 4,
+     "duration_s": 10.482431900018128,
+     "ok_ops": 92,
+     "errors": 0,
+     "error_rate_pct": 0.0,
+     "throughput_ops_s": 8.776589333229143,
+     "p50_ms": 305.05555000854656,
+     "p95_ms": 1180.4090550038381,
+     "p99_ms": 1554.4981049947098,
+     "max_ms": 1722.1696999913547,
+     "load_s": 0.0,
+     "rss_base_mb": 103.26171875,
+     "rss_loaded_mb": 103.26171875,
+     "rss_peak_mb": 104.93359375,
+     "app_cpu_pct_mean": 6.39,
+     "app_cpu_pct_max": 15.6,
+     "db_cpu_pct_mean": 380.53714285714284,
+     "db_cpu_pct_max": 555.26,
+     "db_mem_mb_max": 324.0,
+     "db_stat_samples": 7
+    },
+    {
+     "mode": "sql",
+     "scale": 50,
+     "threads": 16,
+     "duration_s": 11.598870799993165,
+     "ok_ops": 160,
+     "errors": 0,
+     "error_rate_pct": 0.0,
+     "throughput_ops_s": 13.794446266277427,
+     "p50_ms": 837.9076499841176,
+     "p95_ms": 3056.7272150044987,
+     "p99_ms": 4388.947792009567,
+     "max_ms": 4861.142100009602,
+     "load_s": 0.0,
+     "rss_base_mb": 103.48046875,
+     "rss_loaded_mb": 103.484375,
+     "rss_peak_mb": 107.1171875,
+     "app_cpu_pct_mean": 12.485,
+     "app_cpu_pct_max": 31.2,
+     "db_cpu_pct_mean": 1091.45,
+     "db_cpu_pct_max": 1553.36,
+     "db_mem_mb_max": 452.4,
+     "db_stat_samples": 8
+    }
+   ]
+  }
+ },
+ "args": {
+  "scales": [
+   1,
+   10,
+   50
+  ],
+  "duration": 10,
+  "threads": [
+   1,
+   4,
+   16
+  ]
+ },
+ "postgres": {
+  "version": "16.15 (Debian 16.15-1.pgdg13+2)",
+  "shared_buffers": "128MB",
+  "work_mem": "4MB",
+  "config": "stock postgres:16 defaults"
+ },
+ "elapsed_min": 11.8,
+ "generated": "2026-10-17T00:05:48"
+}

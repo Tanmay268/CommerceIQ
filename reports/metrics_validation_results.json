@@ -1,5 +1,5 @@
 {
- "generated": "2026-10-16T23:28:52",
+ "generated": "2026-10-17T00:37:04",
  "counters": {
   "kpi_reconciliations": 88
  },
@@ -316,11 +316,11 @@
   },
   {
    "section": "A fixture",
-   "name": "Q26 RFM raw metrics and NTILE scores match hand calculation (f and m equal src/rfm.py)",
+   "name": "Q26 RFM raw metrics and tie-aware scores match hand calculation (and equal src/rfm.py)",
    "passed": true,
    "kind": "query",
    "expected": "None",
-   "actual": "[['C1', 143, 3, 560.0, 3, 4, 5], ['C2', 159, 2, 460.0, 2, 2, 4], ['C3', 143, 2, 240.0, 4, 3, 3], ['C4', 113, 3, 200.0, 5, 5, 2], ['C6', 203, 1, 180.0, 1, 1, 1]]",
+   "actual": "[['C1', 143, 3, 560.0, 4, 5, 5], ['C2', 159, 2, 460.0, 2, 3, 4], ['C3', 143, 2, 240.0, 4, 3, 3], ['C4', 113, 3, 200.0, 5, 5, 2], ['C6', 203, 1, 180.0, 1, 1, 1]]",
    "note": "",
    "ref": 26
   },
@@ -329,8 +329,8 @@
    "name": "src/rfm.py: recency, frequency, monetary, scores and segment for every customer",
    "passed": true,
    "kind": "check",
-   "expected": "{'C1': (143, 3, 560.0, 4, 4, 5, 'Champions'), 'C2': (159, 2, 460.0, 2, 2, 4, 'At Risk'), 'C3': (143, 2, 240.0, 4, 3, 3, 'Potential Loyalists'), 'C4': (113, 3, 200.0, 5, 5, 2, 'Loyal Customers'), 'C6': (203, 1, 180.0, 1, 1, 1, 'Lost Customers')}",
-   "actual": "{'C1': (143, 3, 560.0, 4, 4, 5, 'Champions'), 'C2': (159, 2, 460.0, 2, 2, 4, 'At Risk'), 'C3': (143, 2, 240.0, 4, 3, 3, 'Potential Loyalists'), 'C4': (113, 3, 200.0, 5, 5, 2, 'Loyal Customers'), 'C6': (203, 1, 180.0, 1, 1, 1, 'Lost Customers')}",
+   "expected": "{'C1': (143, 3, 560.0, 4, 5, 5, 'Champions'), 'C2': (159, 2, 460.0, 2, 3, 4, 'At Risk'), 'C3': (143, 2, 240.0, 4, 3, 3, 'Potential Loyalists'), 'C4': (113, 3, 200.0, 5, 5, 2, 'Loyal Customers'), 'C6': (203, 1, 180.0, 1, 1, 1, 'Lost Customers')}",
+   "actual": "{'C1': (143, 3, 560.0, 4, 5, 5, 'Champions'), 'C2': (159, 2, 460.0, 2, 3, 4, 'At Risk'), 'C3': (143, 2, 240.0, 4, 3, 3, 'Potential Loyalists'), 'C4': (113, 3, 200.0, 5, 5, 2, 'Loyal Customers'), 'C6': (203, 1, 180.0, 1, 1, 1, 'Lost Customers')}",
    "note": "",
    "ref": null
   },
@@ -2036,11 +2036,11 @@
   },
   {
    "section": "C cross-check",
-   "name": "Q26 (NTILE) vs src/rfm.py (qcut): score agreement r=99.2% f=100.0% m=100.0% (1800 customers) - f and m must be 100%, r >= 99% (recency differs only where values tie)",
+   "name": "Q26 (tie-aware SQL) vs src/rfm.py: score agreement r=100.0% f=100.0% m=100.0% (1800 customers) - must be 100% on all three",
    "passed": true,
    "kind": "info",
-   "expected": "f=m=100, r>=99",
-   "actual": "{'r': 99.22222222222223, 'f': 100.0, 'm': 100.0}",
+   "expected": "100/100/100",
+   "actual": "{'r': 100.0, 'f': 100.0, 'm': 100.0}",
    "note": "",
    "ref": null
   },
@@ -2241,7 +2241,7 @@
  },
  "rfm": {
   "rfm_agreement_pct": {
-   "r": 99.22222222222223,
+   "r": 100.0,
    "f": 100.0,
    "m": 100.0
   }

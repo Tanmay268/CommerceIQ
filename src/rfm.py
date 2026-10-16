@@ -1,15 +1,23 @@
 """
 RFM (Recency / Frequency / Monetary) customer segmentation.
 
-Reads orders + customers from Postgres, computes RFM metrics per customer,
-scores each dimension into quintiles (1-5) via pd.qcut, maps the score
-combination to a business segment (Champions, Loyal Customers, Potential
-Loyalists, New Customers, At Risk, Can't Lose Them, Lost Customers), and
-writes the result to the customer_rfm table.
+Reads orders + customers from Postgres, computes RFM metrics per customer, scores each
+dimension 1-5, maps the score combination to a business segment (Champions, Loyal Customers,
+Potential Loyalists, New Customers, Need Attention, At Risk, Can't Lose Them, Lost Customers),
+and writes the result to the customer_rfm table.
 
-This mirrors the PDF's "most important feature" (section 11) and is kept
-in pandas (not raw SQL) so the score-to-segment mapping logic - which is
-business-rule-heavy, not set-based - stays readable.
+Scoring is TIE-AWARE and exact (integer arithmetic): a customer's score depends only on how
+their value ranks, so customers with the same value always get the same score, and the
+function never fails on duplicate quantile boundaries. (The earlier version used pd.qcut:
+it raised "Bin edges must be unique" when many customers shared a value, and for frequency
+it broke ties by customer order, so two customers with identical order counts could land in
+different segments.) The same formula is reproduced in SQL in sql/05 Q26.
+
+    score = min(5, floor(5 * (2*rank_min + ties - 2) / (2*N)) + 1)
+
+rank_min = 1-based rank of the first member of the tie group (ascending "goodness"), ties =
+size of the group, N = number of customers. This is the quintile of the group's mid-rank. A
+single customer, or customers who are all identical, score 3 (no basis to discriminate).
 """
 
 from datetime import date
@@ -21,38 +29,21 @@ from db import get_engine
 
 ANALYSIS_DATE = date(2026, 8, 21)  # "today" for the synthetic dataset
 
+SEGMENTS = ["Champions", "Loyal Customers", "Potential Loyalists", "New Customers", "Need Attention",
+            "At Risk", "Can't Lose Them", "Lost Customers"]
+COLUMNS = ["customer_id", "recency_days", "frequency", "monetary", "r_score", "f_score", "m_score", "rfm_segment"]
 
-def compute_rfm(engine) -> pd.DataFrame:
-    orders = pd.read_sql(
-        """
-        SELECT customer_id, order_date, quantity, discount,
-               quantity * (SELECT selling_price FROM products p WHERE p.product_id = o.product_id) * (1 - discount) AS revenue
-        FROM orders o
-        WHERE order_status <> 'Cancelled'
-        """,
-        engine,
-    )
-    orders["order_date"] = pd.to_datetime(orders["order_date"])
 
-    grouped = orders.groupby("customer_id").agg(
-        last_order_date=("order_date", "max"),
-        frequency=("order_date", "count"),
-        monetary=("revenue", "sum"),
-    ).reset_index()
-
-    grouped["recency_days"] = (pd.Timestamp(ANALYSIS_DATE) - grouped["last_order_date"]).dt.days
-
-    # Quintile scores: recency is inverted (fewer days = better = score 5)
-    grouped["r_score"] = pd.qcut(grouped["recency_days"], 5, labels=[5, 4, 3, 2, 1]).astype(int)
-    grouped["f_score"] = pd.qcut(grouped["frequency"].rank(method="first"), 5, labels=[1, 2, 3, 4, 5]).astype(int)
-    grouped["m_score"] = pd.qcut(grouped["monetary"].rank(method="first"), 5, labels=[1, 2, 3, 4, 5]).astype(int)
-
-    grouped["rfm_segment"] = grouped.apply(segment_customer, axis=1)
-
-    return grouped[[
-        "customer_id", "recency_days", "frequency", "monetary",
-        "r_score", "f_score", "m_score", "rfm_segment",
-    ]]
+def quintile_scores(values: pd.Series, higher_is_better: bool = True) -> pd.Series:
+    """Tie-aware 1-5 score; 5 = best. See module docstring for the formula."""
+    n = len(values)
+    if n == 0:
+        return pd.Series([], index=values.index, dtype=int)
+    goodness = values if higher_is_better else -values
+    rank_min = goodness.rank(method="min").astype(int)
+    ties = goodness.map(goodness.value_counts()).astype(int)
+    score = (5 * (2 * rank_min + ties - 2)) // (2 * n) + 1
+    return score.clip(upper=5).astype(int)
 
 
 def segment_customer(row) -> str:
@@ -69,7 +60,47 @@ def segment_customer(row) -> str:
         return "Can't Lose Them"
     if r <= 2 and f >= 2:
         return "At Risk"
+    if r >= 3:
+        # recent-ish customers the rules above don't place (e.g. r=3 with a single order, or r>=4 with
+        # 3 orders but low spend). They used to fall through to "Lost Customers" - wrong for a customer
+        # who ordered recently.
+        return "Need Attention"
     return "Lost Customers"
+
+
+def build_rfm(orders: pd.DataFrame, analysis_date: date = ANALYSIS_DATE) -> pd.DataFrame:
+    """orders: customer_id, order_date, revenue (completed orders only). Pure function, no database."""
+    if orders.empty:
+        return pd.DataFrame(columns=COLUMNS)
+    orders = orders.copy()
+    orders["order_date"] = pd.to_datetime(orders["order_date"])
+    orders["revenue"] = orders["revenue"].astype(float)
+    grouped = orders.groupby("customer_id").agg(
+        last_order_date=("order_date", "max"),
+        frequency=("order_date", "count"),
+        monetary=("revenue", "sum"),
+    ).reset_index()
+    grouped["monetary"] = grouped["monetary"].round(2)
+    grouped["recency_days"] = (pd.Timestamp(analysis_date) - grouped["last_order_date"]).dt.days
+
+    grouped["r_score"] = quintile_scores(grouped["recency_days"], higher_is_better=False)   # fewer days = better
+    grouped["f_score"] = quintile_scores(grouped["frequency"])
+    grouped["m_score"] = quintile_scores(grouped["monetary"])
+    grouped["rfm_segment"] = grouped.apply(segment_customer, axis=1)
+    return grouped[COLUMNS]
+
+
+def compute_rfm(engine) -> pd.DataFrame:
+    orders = pd.read_sql(
+        """
+        SELECT customer_id, order_date, quantity, discount,
+               quantity * (SELECT selling_price FROM products p WHERE p.product_id = o.product_id) * (1 - discount) AS revenue
+        FROM orders o
+        WHERE order_status <> 'Cancelled'
+        """,
+        engine,
+    )
+    return build_rfm(orders)
 
 
 def main():

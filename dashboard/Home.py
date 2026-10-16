@@ -5,7 +5,7 @@ from data_loader import (
     load_fact_sales, load_returns, load_sessions,
     render_sidebar_filters, apply_sales_filters,
 )
-from kpis import executive_kpis, na
+from kpis import executive_kpis, executive_charts, na
 
 st.set_page_config(page_title="CommerceIQ — Executive Dashboard", layout="wide")
 
@@ -49,39 +49,31 @@ st.caption(
 
 st.divider()
 
+charts = executive_charts(sales_completed)
 col1, col2 = st.columns(2)
 
 with col1:
-    monthly = (
-        sales_completed.assign(month=sales_completed["order_date"].dt.to_period("M").dt.to_timestamp())
-        .groupby("month", as_index=False)["revenue"].sum()
-    )
+    monthly = charts["monthly"]
     fig = px.line(monthly, x="month", y="revenue", markers=True, title="Revenue Trend")
     st.plotly_chart(fig, use_container_width=True)
     st.caption("The first and last months of the dataset are partial (data starts/ends mid-month), "
                "so their lower revenue is not a real dip.")
 
 with col2:
-    by_category = sales_completed.groupby("category", as_index=False)["revenue"].sum().sort_values("revenue", ascending=False)
+    by_category = charts["by_category"]
     fig = px.bar(by_category, x="revenue", y="category", orientation="h", title="Revenue by Category")
     st.plotly_chart(fig, use_container_width=True)
 
 col3, col4 = st.columns(2)
 
 with col3:
-    top_products = (
-        sales_completed.groupby("product_name", as_index=False)["revenue"].sum()
-        .sort_values("revenue", ascending=False).head(10)
-    )
+    top_products = charts["top_products"]
     fig = px.bar(top_products, x="revenue", y="product_name", orientation="h", title="Top 10 Products")
     fig.update_layout(yaxis={"categoryorder": "total ascending"})
     st.plotly_chart(fig, use_container_width=True)
 
 with col4:
-    by_state = (
-        sales_completed.groupby("state", as_index=False)["revenue"].sum()
-        .sort_values("revenue", ascending=False).head(10)
-    )
+    by_state = charts["by_state"]
     fig = px.bar(by_state, x="revenue", y="state", orientation="h", title="Regional Performance (Top 10 States)")
     fig.update_layout(yaxis={"categoryorder": "total ascending"})
     st.plotly_chart(fig, use_container_width=True)

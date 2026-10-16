@@ -1,19 +1,20 @@
 -- ============================================================
 -- 05_advanced_analysis.sql
--- Advanced techniques: RFM in pure SQL (NTILE), funnel drop-off,
+-- Advanced techniques: RFM scoring in pure SQL, funnel drop-off,
 -- rule-based at-risk query, 3-month moving average, cohort heatmap.
 --
 -- Note: the RFM segmentation actually used by the dashboard/Power BI comes
 -- from src/rfm.py (pandas), because the score->segment mapping is business-
--- rule-heavy and reads more clearly there. This query shows the same
--- metrics in pure SQL with NTILE() window functions. It is NOT identical: NTILE splits tied values
--- across buckets (here broken by customer_id so the result is deterministic), whereas src/rfm.py's
--- qcut keeps equal recency values together. Measured on the generated data: monetary score agrees
--- 100%, recency 99.2%, frequency 100% (frequency is rank-then-bucket in rfm.py, which this tie-break
--- reproduces); use customer_rfm / Q27 for the authoritative segments.
+-- rule-heavy and reads more clearly there. Q26 reproduces its SCORES exactly in pure SQL:
+--   score = LEAST(5, 5 * (2*rank_min + ties - 2) / (2*N) + 1)    (integer arithmetic)
+-- where rank_min = RANK() over ascending "goodness" and ties = size of the tie group, so customers
+-- with the same value always get the same score and nothing fails on duplicate boundaries.
+-- (NTILE was used before: it split tied values across buckets arbitrarily and disagreed with
+-- src/rfm.py on 37% of frequency scores.) Verified identical to customer_rfm for all customers
+-- by src/validate_metrics.py. Segments (the rule mapping) are only in src/rfm.py / Q27.
 -- ============================================================
 
--- Q26. RFM raw metrics + quintile scoring via NTILE(5)
+-- Q26. RFM raw metrics + tie-aware quintile scores (identical to src/rfm.py)
 WITH order_agg AS (
     SELECT
         o.customer_id,
@@ -30,15 +31,27 @@ rfm_raw AS (
         customer_id,
         (DATE '2026-08-21' - last_order_date) AS recency_days,
         frequency,
-        monetary
+        ROUND(monetary::numeric, 2) AS monetary
     FROM order_agg
+),
+ranked AS (
+    SELECT
+        customer_id, recency_days, frequency, monetary,
+        COUNT(*) OVER () AS n,
+        RANK() OVER (ORDER BY recency_days DESC) AS r_rank,   -- fewer days = better = higher rank
+        COUNT(*) OVER (PARTITION BY recency_days) AS r_ties,
+        RANK() OVER (ORDER BY frequency ASC) AS f_rank,
+        COUNT(*) OVER (PARTITION BY frequency) AS f_ties,
+        RANK() OVER (ORDER BY monetary ASC) AS m_rank,
+        COUNT(*) OVER (PARTITION BY monetary) AS m_ties
+    FROM rfm_raw
 )
 SELECT
-    customer_id, recency_days, frequency, ROUND(monetary::numeric, 2) AS monetary,
-    NTILE(5) OVER (ORDER BY recency_days DESC, customer_id) AS r_score,   -- fewer days = higher score
-    NTILE(5) OVER (ORDER BY frequency ASC, customer_id) AS f_score,
-    NTILE(5) OVER (ORDER BY monetary ASC, customer_id) AS m_score
-FROM rfm_raw
+    customer_id, recency_days, frequency, monetary,
+    LEAST(5, 5 * (2 * r_rank + r_ties - 2) / (2 * n) + 1) AS r_score,
+    LEAST(5, 5 * (2 * f_rank + f_ties - 2) / (2 * n) + 1) AS f_score,
+    LEAST(5, 5 * (2 * m_rank + m_ties - 2) / (2 * n) + 1) AS m_score
+FROM ranked
 ORDER BY customer_id
 LIMIT 20;
 

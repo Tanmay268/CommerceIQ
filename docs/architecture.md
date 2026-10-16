@@ -150,6 +150,9 @@ flowchart LR
    linear-trend exponential smoothing model, forecasts the next 3 months,
    and writes both the actuals and the forecast to
    `monthly_revenue_forecast`. Also saves a chart to `reports/figures/`.
+   Its accuracy is measured separately by `backtest_forecast.py` (rolling-origin backtest vs
+   naive / moving-average / drift / mean baselines → `reports/forecast_backtest.md`); on the
+   current 11 usable months Holt did **not** beat the baselines — see `decisions.md §3.3`.
 7. **`export_powerbi_star_schema.py`** — Re-shapes the same Postgres data
    into a proper star schema (4 dimension tables + 4 fact tables, incl. `FactReturns`) and
    writes it as CSVs Power BI can import directly.
@@ -414,7 +417,13 @@ flowchart TB
   memory — not as repeated SQL queries. This is a deliberate trade-off:
   fine at this data volume (a few thousand rows), but would need to
   change (push filtering down into SQL, add pagination) at real
-  production scale.
+  production scale. **Measured** (`reports/performance_benchmark.md`): the Executive
+  page's cold load goes 1.1 s → 3.6 s → 17.1 s and its memory 41 → 198 → 906 MB at
+  1× / 10× / 50× data, and throughput does not rise with concurrent sessions (one
+  process, GIL-bound: 100 ops/s at 1 session vs 78 at 16 on 1× data). An experimental
+  SQL-side version (branch `experiment/sql-side-filters`) keeps app memory flat (25 MB)
+  and delivers 2.5–4× the throughput at 16 sessions, but is slower for a single user and
+  loads the database CPU. At the current 1× volume the in-memory design is faster per user.
 - **Fail loud, not silent.** Every page checks `if sales_completed.empty:
   st.warning(...); st.stop()` — if a filter combination returns zero rows,
   the user sees a clear message instead of a broken chart.
@@ -527,6 +536,10 @@ CommerceIQ/
 │   ├── validate_pipeline.py  2 clean-DB runs + integrity + ground-truth scoring (needs Docker)
 │   ├── validate_metrics.py   SQL answers + dashboard KPIs vs hand-calculated fixture & independent recomputation (needs Docker)
 │   ├── metrics_fixture.py    the hand-calculated fixture and expected values
+│   ├── backtest_forecast.py  rolling-origin forecast backtest (no database needed)
+│   ├── benchmark_performance.py  index / page-load / concurrency benchmark at 1x-50x (needs Docker)
+│   ├── benchmark_data.py     scaled-data builder (1x real, N x synthetic) used by the benchmark
+│   ├── benchmark_report.py   renders the benchmark report
 │   └── run_all.py        orchestrates every step above, in order
 ├── sql/                 31 analysis queries, split into 5 domain files
 │   ├── 00_schema.sql
@@ -553,6 +566,8 @@ CommerceIQ/
 │   ├── business_insights.md  auto-generated findings (real numbers, not hand-written)
 │   ├── validation_report.md  auto-generated pipeline validation result
 │   ├── metrics_validation_report.md  auto-generated SQL / KPI validation result
+│   ├── forecast_backtest.md  auto-generated forecast accuracy backtest
+│   ├── performance_benchmark.md  auto-generated index / dashboard / concurrency benchmark
 │   └── figures/            saved charts (e.g. the forecast plot)
 ├── .streamlit/
 │   └── secrets.toml.example  template for Streamlit Cloud secrets

@@ -1,0 +1,233 @@
+{
+ "generated": "2026-10-17T00:34:55",
+ "findings": [
+  {
+   "status": "recommend",
+   "headline": "**Electronics** generates the highest revenue (\u20b954,036,431), but **Sports** has the lowest margin of the 4 categories with at least 5% of revenue (26.8% vs 29.9% blended; 6.0% of revenue).",
+   "recommendation": "Review discounting depth and supplier cost for Sports before scaling its marketing spend further.",
+   "reason": null,
+   "facts": {
+    "excluded_categories": [],
+    "valid_categories": 6,
+    "material_categories": 4,
+    "top_category": "Electronics",
+    "top_revenue": 54036430.873,
+    "lowest_category": "Sports",
+    "lowest_margin_pct": 26.79579226579265,
+    "blended_margin_pct": 29.880960465613352,
+    "lowest_revenue_share": 0.05956481675471667,
+    "gap_pp": 3.0851681998207034
+   },
+   "id": "F1",
+   "title": "Category revenue vs. margin",
+   "evidence": {
+    "sources": [
+     "orders",
+     "products"
+    ],
+    "sql": "SELECT p.category,\n       SUM(o.quantity * p.selling_price * (1 - o.discount)) AS revenue,\n       SUM(o.quantity * p.unit_cost) AS cost\nFROM orders o\nJOIN products p ON p.product_id = o.product_id\nWHERE o.order_status <> 'Cancelled'\nGROUP BY p.category\nORDER BY revenue DESC",
+    "rule": "candidates = valid categories with >= 5% of revenue; the lowest-margin one must be >= 2 pp below the blended margin; missing/placeholder categories excluded",
+    "rows": [
+     {
+      "category": "Electronics",
+      "revenue": 54036430.873,
+      "cost": 37528051.44
+     },
+     {
+      "category": "Home",
+      "revenue": 5625363.0105,
+      "cost": 4009429.68
+     },
+     {
+      "category": "Sports",
+      "revenue": 4254965.1945,
+      "cost": 3114813.56
+     },
+     {
+      "category": "Fashion",
+      "revenue": 4015030.027,
+      "cost": 2930460.0
+     },
+     {
+      "category": "Toys",
+      "revenue": 2222880.9025,
+      "cost": 1599070.55
+     },
+     {
+      "category": "Beauty",
+      "revenue": 1279532.7035,
+      "cost": 907151.61
+     }
+    ]
+   }
+  },
+  {
+   "status": "recommend",
+   "headline": "**10.5%** of customers (211 of 2,000) are classified **At Risk** (more than 90 and up to 180 days since their last order, 3+ completed orders) \u2014 high-value customers going quiet.",
+   "recommendation": "Launch a targeted win-back campaign (e.g. discount code + personalized email) aimed specifically at the At Risk segment before they lapse to Lost (over 180 days).",
+   "reason": null,
+   "facts": {
+    "total_customers": 2000,
+    "at_risk": 211,
+    "pct": 10.549999999999999
+   },
+   "id": "F2",
+   "title": "Retention risk",
+   "evidence": {
+    "sources": [
+     "customer_risk"
+    ],
+    "sql": "SELECT risk_tier, COUNT(*) AS n FROM customer_risk GROUP BY risk_tier ORDER BY risk_tier",
+    "rule": "At Risk = more than 90 and up to 180 days since last completed order with >= 3 orders (src/churn.py)",
+    "rows": [
+     {
+      "risk_tier": "Active",
+      "n": 367
+     },
+     {
+      "risk_tier": "At Risk",
+      "n": 211
+     },
+     {
+      "risk_tier": "Lost",
+      "n": 456
+     },
+     {
+      "risk_tier": "Never Purchased",
+      "n": 200
+     },
+     {
+      "risk_tier": "Watch",
+      "n": 766
+     }
+    ]
+   }
+  },
+  {
+   "status": "none",
+   "headline": "Among paid/owned channels, **Email** converts at 8.38% (2,314 sessions) vs **Google Ads** at 8.29% (3,317 sessions, the highest traffic). The difference is not statistically significant (p = 0.90, threshold 0.013). For context, **Organic** (no spend, so not a budget target) converts at 8.82%.",
+   "recommendation": null,
+   "reason": "difference between Email and Google Ads is within noise",
+   "facts": {
+    "eligible_channels": [
+     "Google Ads",
+     "Instagram",
+     "Email",
+     "Facebook",
+     "Affiliate"
+    ],
+    "excluded_channels": [
+     "Organic"
+    ],
+    "alpha": 0.05,
+    "best": "Email",
+    "best_rate": 0.08383751080380294,
+    "best_sessions": 2314,
+    "anchor": "Google Ads",
+    "anchor_rate": 0.0829062405788363,
+    "anchor_sessions": 3317,
+    "p_value": 0.900974283323736,
+    "alpha_adjusted": 0.0125,
+    "comparisons": 4
+   },
+   "id": "F3",
+   "title": "Channel efficiency vs. volume",
+   "evidence": {
+    "sources": [
+     "website_sessions",
+     "marketing_campaigns"
+    ],
+    "sql": "WITH s AS (\n    SELECT channel, COUNT(*) AS sessions, SUM(CASE WHEN purchased THEN 1 ELSE 0 END) AS purchases\n    FROM website_sessions GROUP BY channel\n), m AS (\n    SELECT channel, SUM(spend) AS spend FROM marketing_campaigns GROUP BY channel\n)\nSELECT s.channel, s.sessions, s.purchases, COALESCE(m.spend, 0) AS spend\nFROM s LEFT JOIN m ON m.channel = s.channel\nORDER BY s.sessions DESC",
+    "rule": "eligible = known channel with spend > 0 and >= 100 sessions; recommend only if best vs highest-traffic differ by a two-proportion z-test at Bonferroni-adjusted alpha 0.05",
+    "rows": [
+     {
+      "channel": "Google Ads",
+      "sessions": 3317,
+      "purchases": 275,
+      "spend": 397043.16
+     },
+     {
+      "channel": "Organic",
+      "sessions": 2709,
+      "purchases": 239,
+      "spend": 0.0
+     },
+     {
+      "channel": "Instagram",
+      "sessions": 2684,
+      "purchases": 203,
+      "spend": 652566.08
+     },
+     {
+      "channel": "Email",
+      "sessions": 2314,
+      "purchases": 194,
+      "spend": 25933.34
+     },
+     {
+      "channel": "Facebook",
+      "sessions": 2221,
+      "purchases": 186,
+      "spend": 356636.69
+     },
+     {
+      "channel": "Affiliate",
+      "sessions": 1755,
+      "purchases": 131,
+      "spend": 555176.93
+     }
+    ]
+   }
+  },
+  {
+   "status": "none",
+   "headline": "**Desktop** has the lowest cart-to-purchase completion rate (32.0%) vs **Tablet** at 32.4%. The difference is not statistically significant (p = 0.91, threshold 0.017).",
+   "recommendation": null,
+   "reason": "completion-rate gap between Desktop and Tablet is within noise",
+   "facts": {
+    "excluded_devices": [
+     "Unknown"
+    ],
+    "alpha": 0.05,
+    "worst": "Desktop",
+    "worst_rate": 0.3202195791399817,
+    "best": "Tablet",
+    "best_rate": 0.3237410071942446,
+    "p_value": 0.9105877783127737,
+    "alpha_adjusted": 0.016666666666666666,
+    "comparisons": 3
+   },
+   "id": "F4",
+   "title": "Checkout completion by device",
+   "evidence": {
+    "sources": [
+     "website_sessions"
+    ],
+    "sql": "SELECT device, COUNT(*) AS carts, SUM(CASE WHEN purchased THEN 1 ELSE 0 END) AS purchases\nFROM website_sessions\nWHERE added_to_cart\nGROUP BY device\nORDER BY carts DESC",
+    "rule": "eligible = known device (not NULL/'Unknown') with >= 50 cart sessions; recommend only if worst vs best differ by a z-test at Bonferroni-adjusted alpha 0.05",
+    "rows": [
+     {
+      "device": "Mobile",
+      "carts": 2396,
+      "purchases": 773
+     },
+     {
+      "device": "Desktop",
+      "carts": 1093,
+      "purchases": 350
+     },
+     {
+      "device": "Tablet",
+      "carts": 278,
+      "purchases": 90
+     },
+     {
+      "device": "Unknown",
+      "carts": 33,
+      "purchases": 15
+     }
+    ]
+   }
+  }
+ ]
+}

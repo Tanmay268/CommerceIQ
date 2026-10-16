@@ -46,7 +46,7 @@ Pending (8.0%) and Shipped (10.4%) orders are inside revenue; they are not yet f
 | Repeat customers | active customers with > 1 distinct completed order | `.repeat_customers` | Q7 | `[Repeat Customers]` |
 | Repeat rate % | Repeat ÷ active customers | `.repeat_rate` | Q7 | `[Repeat Purchase Rate %]` |
 | CLV (avg) | Revenue ÷ active customers (historical, not predictive) | `.clv` | Q8 | `[Customer Lifetime Value]` |
-| RFM segment | `src/rfm.py` (qcut recency; rank-then-qcut frequency and monetary); only customers with orders | `customer_rfm` | Q26 (NTILE re-derivation), Q27 | `DimCustomer[rfm_segment]` |
+| RFM segment | `src/rfm.py`: tie-aware 1–5 scores (`min(5, 5·(2·rank_min + ties − 2) // (2N) + 1)`, equal values score equally; recency inverted), mapped to 8 segments incl. *Need Attention*; only customers with orders | `customer_rfm` | Q26 (same formula in SQL, identical scores), Q27 | `DimCustomer[rfm_segment]` |
 | Risk tier | `src/churn.py`: Lost > 180 days; else At Risk if > 90 days and ≥ 3 orders; else Active ≤ 30 days; else Watch; Never Purchased | `customer_risk` | Q29 (At Risk only) | `DimCustomer[risk_tier]` |
 | Cohort retention | share of a signup-month cohort with a completed order in month *k* after signup; 0 if observable and nobody; absent outside the data window | — | Q10, Q31 | — |
 

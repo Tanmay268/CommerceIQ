@@ -578,3 +578,67 @@ First run: **41 of 217 checks failed** (4 were errors in the harness, corrected;
 - Revenue includes Pending (8.0%) and Shipped (10.4%) orders; profit excludes shipping, refunds and fees; campaigns overlapping a date filter are counted in full; device `Unknown` is shown as a segment in Q25.
 - Power BI measures verified only by replicating the DAX in pandas.
 - Metric definitions are now in [`docs/metrics_definitions.md`](../docs/metrics_definitions.md).
+
+---
+
+## 2026-10-16 — Forecast accuracy backtest
+
+Added `src/backtest_forecast.py` (no database needed; writes [`reports/forecast_backtest.md`](forecast_backtest.md)). The earlier check — the Holt forecast "landed near" the 3-month moving average — was a sanity check, not proof of accuracy.
+
+### Method
+Rolling-origin, expanding window: for each origin the model is fitted on earlier months only and forecasts the next 1–3 months, which are compared with actuals. Methods: naive, 3-month moving average, drift, historical mean, and Holt exactly as production fits it. Metrics: MAE, WAPE (headline), bias; MAPE shown because no month is zero. `forecasting.trim_partial_months()` was extracted so the backtest and production exclude partial months with the same code.
+
+### Result (preliminary: 11 usable months, 5 origins, 12 forecast points per method)
+| Method | MAE (INR) | WAPE |
+|---|---|---|
+| Drift | 207,840 | 3.6% |
+| Historical mean | 249,989 | 4.3% |
+| Naive | 259,055 | 4.5% |
+| 3-month moving average | 432,952 | 7.5% |
+| Holt (production) | 476,117 | 8.3% |
+
+Holt beat none of the baselines (WAPE ~10% above the moving average, ~2.3× the best). Same direction with minimum training windows of 5 and 7 months. No error reduction to report. Checks passing: partial first/last months excluded; no future leakage (scaling all later months ×1000 changes no forecast); series matches the independent Power BI export. Leaving the partial first month in training doubles Holt's error (WAPE 16.0% vs 8.3%).
+
+### Caveats / not done
+- 12 forecast points, overlapping in time: descriptive, not statistically significant. No seasonal model could be tested (needs ≥ 2 years).
+- Probable cause (hypothesis): the generator has no trend, so Holt extrapolates noise.
+- Production model not changed; the forecast is documented as indicative.
+
+---
+
+## 2026-10-17 — Performance benchmark (indexes, dashboard, concurrency)
+
+Added `src/benchmark_performance.py` (+ `benchmark_data.py`, `benchmark_report.py`); report: [`reports/performance_benchmark.md`](performance_benchmark.md). `psutil` added to requirements. The Executive page's chart aggregates moved into `kpis.executive_charts()` so the benchmark runs exactly the page's computation.
+
+### Method
+Throw-away Postgres 16 containers at 1× (real data), 10× and 50× (250k orders / 750k sessions; synthetic, same schema, seeded). Per scale: `EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON)` of 13 queries under three index configurations (PK only / the schema's 8 indexes / + 3 candidates), 7 warm runs after a discarded warm-up, plan inspected for the index actually used, "faster" only if > 10% and the min–max ranges don't overlap; AppTest cold/warm/filter-change timings with process RSS; and 1 / 4 / 16 simulated concurrent sessions for 10 s each (p50 / p95 / p99, throughput, errors, app and `docker stats` CPU/memory), for the shipped in-memory design and for the SQL-side experiment on branch `experiment/sql-side-filters` (commit 7dcfe02: `dashboard/sql_backend.py`, `Home_sql.py`, Executive page only). Each memory-sensitive measurement ran in its own subprocess.
+
+### Results
+- **Correctness first:** SQL-side == in-memory on 25 filter scenarios × 3 scales, 0 mismatches. 0 errors in all 18 concurrency runs.
+- **Indexes:** 4 of 13 queries faster at every scale (selective lookups; 50×: customer's orders 24.2 → 0.1 ms, one month 32 → 16 ms, one week of sessions 35.7 → 11.2 ms → 3.1 ms with a covering index, one order's payments 25.8 → 0.1 ms); 9 unchanged, including the dashboard's loader query and every aggregate (Q1 601 → 583 ms at 50×). Schema indexes: 30 MB of 213 MB, 2.9 s to build.
+- **In-memory design:** Executive cold load 1.13 / 3.62 / 17.08 s, warm rerun 0.10 / 0.57 / 2.30 s, filter change 0.23 / 0.50 / 1.88 s, memory +41 / 198 / 906 MB (cached frames 8 / 83 / 417 MB). Throughput flat in sessions (100 → 78 ops/s from 1 to 16 sessions at 1×; 3.8 → 3.5 at 50×).
+- **SQL-side:** cold 0.82 / 1.09 / 2.61 s, filter change 0.09 / 0.23 / 0.43 s, app memory +25 MB at every scale; 16 sessions: p95 107 / 543 / 3,057 ms and 217 / 84 / 13.8 ops/s vs in-memory 588 / 1,419 / 6,670 ms and 78 / 18 / 3.5 ops/s. But one session: in-memory faster at every scale (100 / 20 / 3.8 vs 48 / 13 / 2.8 ops/s), and the database used ≈ 2.3 / 9.9 / 10.9 cores at 16 sessions.
+
+### Decision
+Keep the in-memory design and the schema indexes for this dataset; do not merge the experiment. SQL-side wins on throughput/p95 from 4 closed-loop sessions at every scale, but with realistic think time (~10 s) the in-memory design's capacity is roughly 780 / 180 / 35 users at 1× / 10× / 50× (an estimate), so the switch is worth making around 10×–50× data or a few dozen simultaneous users. Candidate indexes not added (1 of 3 helped one query).
+
+### Caveats
+One laptop (1.9–2.8 GB RAM free, other applications open), warm caches only, simulated in-process sessions, uniform synthetic data, one page ported. The in-memory baseline is untuned and the SQL-side version re-scans `orders` six times per interaction; neither optimisation was measured.
+
+---
+
+## 2026-10-17 — Segmentation and recommendation validation
+
+Added `src/validate_segmentation.py` (Docker; writes [`reports/segmentation_validation_report.md`](segmentation_validation_report.md)). 92 checks, 836 designed edge cases, plus 3,800 customer-level comparisons against an independent recomputation, all passing after the fixes. Mutation test: with five defects re-introduced the validator fails 31 checks and reproduces the original real-data measurements.
+
+### Found and fixed
+- **RFM rule gaps:** score combinations not matched by any rule fell through to "Lost Customers". 174 of 408 "Lost" customers had a recency score ≥ 3 (13 of 125 combinations). Added a **Need Attention** segment (r ≥ 3 residual); "Lost" = r ≤ 2 and one order. RFM now has **8 segments**.
+- **Ties:** frequency used `rank(method='first')`, so equal order counts got different scores (516 customers; 41 of 136 identical-score cells had > 1 segment). `pd.qcut` raised "Bin edges must be unique" on shared values and crashed on empty input. Replaced by tie-aware integer scoring `min(5, 5·(2·rank_min + ties − 2) // (2N) + 1)`; also reproduced in SQL (Q26), now identical to `customer_rfm` for all customers. 406 of 1,800 customers changed segment (At Risk 403 → 316, Lost 408 → 310, New 184 → 90, Need Attention 0 → 201, Loyal 293 → 335, Champions 272 → 290).
+- **Recommendations:** the old logic printed "shift budget toward Email" (8.38% vs 8.29%, p = 0.90) and "investigate Desktop checkout" (32.0% vs 32.4%, p = 0.91): both now "No recommendation". Added guards: placeholder/NULL values never win; channels must carry spend and ≥ 100 sessions (replacing a hard-coded 'Organic' name check); devices ≥ 50 cart sessions; categories ≥ 5% of revenue and ≥ 2 pp below blended margin; rate differences need a Bonferroni-adjusted two-proportion z-test; no self-comparison. 18 of 27 scenarios would have produced an invalid recommendation under the old logic.
+- **Traceability:** each finding now records source tables, exact SQL, returned rows and decision rule (`reports/business_insights.md` + `business_insights_evidence.json`); the validator re-executes the SQL and reproduces the evidence from `data/cleaned` with independent pandas.
+- **Churn tiers:** no defect (52 boundary combinations, 30 boundary customers through the database, Q29 agreement). Thresholds became named constants in `churn.py`.
+
+### Side effects / caveats
+- `reports/business_insights.md`, `powerbi/star_schema_export/DimCustomer.csv` regenerated. Notebook 02's saved outputs still show the old segmentation (not re-executed; needs the DB).
+- Frequency scores now have gaps (no customer scores 2: 520 customers share exactly 2 orders) — the honest result of ties.
+- Thresholds are judgement calls. Segment definitions and the real-world effect of the recommended actions are not validated.

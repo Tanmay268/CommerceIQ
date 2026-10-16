@@ -1,0 +1,945 @@
+{
+ "generated": "2026-10-16T23:40:53",
+ "summary": {
+  "usable_months": 11,
+  "first": "2025-09",
+  "last": "2026-07",
+  "forecast_origins": 5,
+  "forecast_points": 12,
+  "holt": {
+   "MAE": 476117.25112776,
+   "WAPE_pct": 8.264855720653896,
+   "bias": -462086.7108807785
+  },
+  "ma3": {
+   "MAE": 432951.9850138891,
+   "WAPE_pct": 7.515555636000918,
+   "bias": 19420.88790277772
+  },
+  "naive": {
+   "MAE": 259055.14595833336,
+   "WAPE_pct": 4.496903651289958
+  },
+  "best_baseline": {
+   "name": "Drift",
+   "MAE": 207839.52928847555,
+   "WAPE_pct": 3.607858607410405
+  },
+  "holt_wape_vs_ma3_relative_pct": 9.96998919233185,
+  "holt_wape_vs_best_baseline_relative_pct": 129.0792578090005,
+  "holt_beats_ma3_points": "5/12",
+  "holt_beats_best_baseline_points": "2/12",
+  "ablation_partial_first_month_in_training_WAPE_pct": 15.98034756070875,
+  "ablation_points": 12,
+  "checks": [
+   {
+    "name": "Partial first and last months excluded; remaining months contiguous",
+    "passed": true,
+    "detail": {
+     "raw_months": 13,
+     "kept_months": 11,
+     "first_bucket_dropped": true,
+     "last_bucket_dropped": true,
+     "contiguous_month_starts": true,
+     "first": "2025-09",
+     "last": "2026-07",
+     "dropped_first_revenue": 2551434.2295,
+     "dropped_last_revenue": 4709539.995,
+     "median_full_month": 5660704.0925
+    }
+   },
+   {
+    "name": "No future leakage: scaling all months at/after each origin x1000 changes no forecast (5 methods x all origins)",
+    "passed": true,
+    "detail": {
+     "max_abs_forecast_change": 0.0
+    }
+   },
+   {
+    "name": "Monthly series equals the independent Power BI export (max abs diff per month, INR; export rounds per order)",
+    "passed": true,
+    "detail": {
+     "max_abs_diff": 0.09750000014901161
+    }
+   },
+   {
+    "name": "Trimming depends on dates only (same months kept when revenue is rescaled)",
+    "passed": true,
+    "detail": {}
+   }
+  ]
+ },
+ "overall": [
+  {
+   "method": "3-month moving average",
+   "n": 12.0,
+   "MAE": 432951.9850138891,
+   "WAPE_%": 7.515555636000918,
+   "MAPE_%": 7.520072492359256,
+   "bias": 19420.88790277772
+  },
+  {
+   "method": "Drift",
+   "n": 12.0,
+   "MAE": 207839.52928847555,
+   "WAPE_%": 3.607858607410405,
+   "MAPE_%": 3.5509038552057595,
+   "bias": -203549.7786773645
+  },
+  {
+   "method": "Historical mean",
+   "n": 12.0,
+   "MAE": 249989.28118556566,
+   "WAPE_%": 4.339530516516108,
+   "MAPE_%": 4.369140584838797,
+   "bias": 102199.56859320465
+  },
+  {
+   "method": "Holt linear trend (production)",
+   "n": 12.0,
+   "MAE": 476117.25112776,
+   "WAPE_%": 8.264855720653896,
+   "MAPE_%": 8.118453830164645,
+   "bias": -462086.7108807785
+  },
+  {
+   "method": "Naive (last month)",
+   "n": 12.0,
+   "MAE": 259055.14595833336,
+   "WAPE_%": 4.496903651289958,
+   "MAPE_%": 4.422540497958013,
+   "bias": -259055.14595833336
+  }
+ ],
+ "by_step": [
+  {
+   "method": "3-month moving average",
+   "step": 1,
+   "n": 5.0,
+   "MAE": 403758.37633333355,
+   "WAPE_%": 7.074004372870496,
+   "MAPE_%": 7.113802192598873,
+   "bias": 39312.45960000008
+  },
+  {
+   "method": "3-month moving average",
+   "step": 2,
+   "n": 4.0,
+   "MAE": 458588.1474583335,
+   "WAPE_%": 7.959338798557713,
+   "MAPE_%": 7.973857971011094,
+   "bias": 10714.35070833331
+  },
+  {
+   "method": "3-month moving average",
+   "step": 3,
+   "n": 3.0,
+   "MAE": 447426.44955555565,
+   "WAPE_%": 7.650836654218497,
+   "MAPE_%": 7.5921423537574455,
+   "bias": -2123.0153333336734
+  },
+  {
+   "method": "Drift",
+   "step": 1,
+   "n": 5.0,
+   "MAE": 133161.7090554364,
+   "WAPE_%": 2.3330451264232934,
+   "MAPE_%": 2.2956157963876773,
+   "bias": -122866.30758876987
+  },
+  {
+   "method": "Drift",
+   "step": 2,
+   "n": 4.0,
+   "MAE": 206311.49524970236,
+   "WAPE_%": 3.580779612012563,
+   "MAPE_%": 3.5340074394267016,
+   "bias": -206311.49524970236
+  },
+  {
+   "method": "Drift",
+   "step": 3,
+   "n": 3.0,
+   "MAE": 334339.9417285717,
+   "WAPE_%": 5.717096706480281,
+   "MAPE_%": 5.665579174274641,
+   "bias": -334339.9417285717
+  },
+  {
+   "method": "Historical mean",
+   "step": 1,
+   "n": 5.0,
+   "MAE": 265926.56605011935,
+   "WAPE_%": 4.659137249818769,
+   "MAPE_%": 4.702691038448421,
+   "bias": 144220.65047011935
+  },
+  {
+   "method": "Historical mean",
+   "step": 2,
+   "n": 4.0,
+   "MAE": 251899.33890848234,
+   "WAPE_%": 4.372010468690729,
+   "MAPE_%": 4.402997908745522,
+   "bias": 101616.45607514912
+  },
+  {
+   "method": "Historical mean",
+   "step": 3,
+   "n": 3.0,
+   "MAE": 220880.39611408734,
+   "WAPE_%": 3.776977942333576,
+   "MAPE_%": 3.76808006361379,
+   "bias": 32941.9154890875
+  },
+  {
+   "method": "Holt linear trend (production)",
+   "step": 1,
+   "n": 5.0,
+   "MAE": 268686.0824257154,
+   "WAPE_%": 4.707485053981371,
+   "MAPE_%": 4.651525044463016,
+   "bias": -235012.78583295978
+  },
+  {
+   "method": "Holt linear trend (production)",
+   "step": 2,
+   "n": 4.0,
+   "MAE": 514741.888078565,
+   "WAPE_%": 8.933953273179222,
+   "MAPE_%": 8.773489947530953,
+   "bias": -514741.888078565
+  },
+  {
+   "method": "Holt linear trend (production)",
+   "step": 3,
+   "n": 3.0,
+   "MAE": 770336.349696761,
+   "WAPE_%": 13.172483625389809,
+   "MAPE_%": 13.023286983178942,
+   "bias": -770336.349696761
+  },
+  {
+   "method": "Naive (last month)",
+   "step": 1,
+   "n": 5.0,
+   "MAE": 159172.90629999992,
+   "WAPE_%": 2.7887714564195547,
+   "MAPE_%": 2.73671855949602,
+   "bias": -159172.90629999992
+  },
+  {
+   "method": "Naive (last month)",
+   "step": 2,
+   "n": 4.0,
+   "MAE": 269302.6875,
+   "WAPE_%": 4.674066133314894,
+   "MAPE_%": 4.61176761454417,
+   "bias": -269302.6875
+  },
+  {
+   "method": "Naive (last month)",
+   "step": 3,
+   "n": 3.0,
+   "MAE": 411862.1566666669,
+   "WAPE_%": 7.042699616531173,
+   "MAPE_%": 6.979940906613123,
+   "bias": -411862.1566666669
+  }
+ ],
+ "sensitivity": [
+  {
+   "min_train": 5,
+   "origins": 6,
+   "forecast_points": 15,
+   "Holt_WAPE": 15.088786710115285,
+   "MA3_WAPE": 10.328851256772209,
+   "Naive_WAPE": 9.223222256439016,
+   "best_baseline": "Historical mean",
+   "best_baseline_WAPE": 5.715835028591791
+  },
+  {
+   "min_train": 6,
+   "origins": 5,
+   "forecast_points": 12,
+   "Holt_WAPE": 8.264855720653896,
+   "MA3_WAPE": 7.515555636000918,
+   "Naive_WAPE": 4.496903651289958,
+   "best_baseline": "Drift",
+   "best_baseline_WAPE": 3.607858607410405
+  },
+  {
+   "min_train": 7,
+   "origins": 4,
+   "forecast_points": 9,
+   "Holt_WAPE": 9.771432960253234,
+   "MA3_WAPE": 6.437756467689832,
+   "Naive_WAPE": 4.56987046164606,
+   "best_baseline": "Drift",
+   "best_baseline_WAPE": 3.4938935679663476
+  }
+ ],
+ "forecasts": [
+  {
+   "method": "Naive (last month)",
+   "origin": "2026-02",
+   "train_months": 6,
+   "step": 1,
+   "target": "2026-03",
+   "actual": 5491631.999,
+   "forecast": 5314669.6845,
+   "error": -176962.3144999994,
+   "abs_error": 176962.3144999994
+  },
+  {
+   "method": "Naive (last month)",
+   "origin": "2026-02",
+   "train_months": 6,
+   "step": 2,
+   "target": "2026-04",
+   "actual": 5502328.3725,
+   "forecast": 5314669.6845,
+   "error": -187658.68799999915,
+   "abs_error": 187658.68799999915
+  },
+  {
+   "method": "Naive (last month)",
+   "origin": "2026-02",
+   "train_months": 6,
+   "step": 3,
+   "target": "2026-05",
+   "actual": 5660704.0925,
+   "forecast": 5314669.6845,
+   "error": -346034.4079999998,
+   "abs_error": 346034.4079999998
+  },
+  {
+   "method": "3-month moving average",
+   "origin": "2026-02",
+   "train_months": 6,
+   "step": 1,
+   "target": "2026-03",
+   "actual": 5491631.999,
+   "forecast": 6157307.441666666,
+   "error": 665675.4426666666,
+   "abs_error": 665675.4426666666
+  },
+  {
+   "method": "3-month moving average",
+   "origin": "2026-02",
+   "train_months": 6,
+   "step": 2,
+   "target": "2026-04",
+   "actual": 5502328.3725,
+   "forecast": 6157307.441666666,
+   "error": 654979.0691666668,
+   "abs_error": 654979.0691666668
+  },
+  {
+   "method": "3-month moving average",
+   "origin": "2026-02",
+   "train_months": 6,
+   "step": 3,
+   "target": "2026-05",
+   "actual": 5660704.0925,
+   "forecast": 6157307.441666666,
+   "error": 496603.34916666616,
+   "abs_error": 496603.34916666616
+  },
+  {
+   "method": "Drift",
+   "origin": "2026-02",
+   "train_months": 6,
+   "step": 1,
+   "target": "2026-03",
+   "actual": 5491631.999,
+   "forecast": 5322999.074200001,
+   "error": -168632.92479999922,
+   "abs_error": 168632.92479999922
+  },
+  {
+   "method": "Drift",
+   "origin": "2026-02",
+   "train_months": 6,
+   "step": 2,
+   "target": "2026-04",
+   "actual": 5502328.3725,
+   "forecast": 5331328.463900001,
+   "error": -170999.9085999988,
+   "abs_error": 170999.9085999988
+  },
+  {
+   "method": "Drift",
+   "origin": "2026-02",
+   "train_months": 6,
+   "step": 3,
+   "target": "2026-05",
+   "actual": 5660704.0925,
+   "forecast": 5339657.8536,
+   "error": -321046.23890000023,
+   "abs_error": 321046.23890000023
+  },
+  {
+   "method": "Historical mean",
+   "origin": "2026-02",
+   "train_months": 6,
+   "step": 1,
+   "target": "2026-03",
+   "actual": 5491631.999,
+   "forecast": 5939175.264833334,
+   "error": 447543.26583333407,
+   "abs_error": 447543.26583333407
+  },
+  {
+   "method": "Historical mean",
+   "origin": "2026-02",
+   "train_months": 6,
+   "step": 2,
+   "target": "2026-04",
+   "actual": 5502328.3725,
+   "forecast": 5939175.264833334,
+   "error": 436846.8923333343,
+   "abs_error": 436846.8923333343
+  },
+  {
+   "method": "Historical mean",
+   "origin": "2026-02",
+   "train_months": 6,
+   "step": 3,
+   "target": "2026-05",
+   "actual": 5660704.0925,
+   "forecast": 5939175.264833334,
+   "error": 278471.17233333364,
+   "abs_error": 278471.17233333364
+  },
+  {
+   "method": "Holt linear trend (production)",
+   "origin": "2026-02",
+   "train_months": 6,
+   "step": 1,
+   "target": "2026-03",
+   "actual": 5491631.999,
+   "forecast": 5575815.240481889,
+   "error": 84183.24148188904,
+   "abs_error": 84183.24148188904
+  },
+  {
+   "method": "Holt linear trend (production)",
+   "origin": "2026-02",
+   "train_months": 6,
+   "step": 2,
+   "target": "2026-04",
+   "actual": 5502328.3725,
+   "forecast": 5412370.808281605,
+   "error": -89957.56421839446,
+   "abs_error": 89957.56421839446
+  },
+  {
+   "method": "Holt linear trend (production)",
+   "origin": "2026-02",
+   "train_months": 6,
+   "step": 3,
+   "target": "2026-05",
+   "actual": 5660704.0925,
+   "forecast": 5248926.376081322,
+   "error": -411777.71641867794,
+   "abs_error": 411777.71641867794
+  },
+  {
+   "method": "Naive (last month)",
+   "origin": "2026-03",
+   "train_months": 7,
+   "step": 1,
+   "target": "2026-04",
+   "actual": 5502328.3725,
+   "forecast": 5491631.999,
+   "error": -10696.373499999754,
+   "abs_error": 10696.373499999754
+  },
+  {
+   "method": "Naive (last month)",
+   "origin": "2026-03",
+   "train_months": 7,
+   "step": 2,
+   "target": "2026-05",
+   "actual": 5660704.0925,
+   "forecast": 5491631.999,
+   "error": -169072.09350000042,
+   "abs_error": 169072.09350000042
+  },
+  {
+   "method": "Naive (last month)",
+   "origin": "2026-03",
+   "train_months": 7,
+   "step": 3,
+   "target": "2026-06",
+   "actual": 5772978.2175,
+   "forecast": 5491631.999,
+   "error": -281346.2185000004,
+   "abs_error": 281346.2185000004
+  },
+  {
+   "method": "3-month moving average",
+   "origin": "2026-03",
+   "train_months": 7,
+   "step": 1,
+   "target": "2026-04",
+   "actual": 5502328.3725,
+   "forecast": 5944330.019666667,
+   "error": 442001.6471666675,
+   "abs_error": 442001.6471666675
+  },
+  {
+   "method": "3-month moving average",
+   "origin": "2026-03",
+   "train_months": 7,
+   "step": 2,
+   "target": "2026-05",
+   "actual": 5660704.0925,
+   "forecast": 5944330.019666667,
+   "error": 283625.92716666684,
+   "abs_error": 283625.92716666684
+  },
+  {
+   "method": "3-month moving average",
+   "origin": "2026-03",
+   "train_months": 7,
+   "step": 3,
+   "target": "2026-06",
+   "actual": 5772978.2175,
+   "forecast": 5944330.019666667,
+   "error": 171351.80216666684,
+   "abs_error": 171351.80216666684
+  },
+  {
+   "method": "Drift",
+   "origin": "2026-03",
+   "train_months": 7,
+   "step": 1,
+   "target": "2026-04",
+   "actual": 5502328.3725,
+   "forecast": 5528066.876166666,
+   "error": 25738.503666666336,
+   "abs_error": 25738.503666666336
+  },
+  {
+   "method": "Drift",
+   "origin": "2026-03",
+   "train_months": 7,
+   "step": 2,
+   "target": "2026-05",
+   "actual": 5660704.0925,
+   "forecast": 5564501.753333333,
+   "error": -96202.33916666731,
+   "abs_error": 96202.33916666731
+  },
+  {
+   "method": "Drift",
+   "origin": "2026-03",
+   "train_months": 7,
+   "step": 3,
+   "target": "2026-06",
+   "actual": 5772978.2175,
+   "forecast": 5600936.6305,
+   "error": -172041.5870000003,
+   "abs_error": 172041.5870000003
+  },
+  {
+   "method": "Historical mean",
+   "origin": "2026-03",
+   "train_months": 7,
+   "step": 1,
+   "target": "2026-04",
+   "actual": 5502328.3725,
+   "forecast": 5875240.512571429,
+   "error": 372912.1400714293,
+   "abs_error": 372912.1400714293
+  },
+  {
+   "method": "Historical mean",
+   "origin": "2026-03",
+   "train_months": 7,
+   "step": 2,
+   "target": "2026-05",
+   "actual": 5660704.0925,
+   "forecast": 5875240.512571429,
+   "error": 214536.42007142864,
+   "abs_error": 214536.42007142864
+  },
+  {
+   "method": "Historical mean",
+   "origin": "2026-03",
+   "train_months": 7,
+   "step": 3,
+   "target": "2026-06",
+   "actual": 5772978.2175,
+   "forecast": 5875240.512571429,
+   "error": 102262.29507142864,
+   "abs_error": 102262.29507142864
+  },
+  {
+   "method": "Holt linear trend (production)",
+   "origin": "2026-03",
+   "train_months": 7,
+   "step": 1,
+   "target": "2026-04",
+   "actual": 5502328.3725,
+   "forecast": 5353431.07331156,
+   "error": -148897.29918843973,
+   "abs_error": 148897.29918843973
+  },
+  {
+   "method": "Holt linear trend (production)",
+   "origin": "2026-03",
+   "train_months": 7,
+   "step": 2,
+   "target": "2026-05",
+   "actual": 5660704.0925,
+   "forecast": 5189980.746789655,
+   "error": -470723.34571034554,
+   "abs_error": 470723.34571034554
+  },
+  {
+   "method": "Holt linear trend (production)",
+   "origin": "2026-03",
+   "train_months": 7,
+   "step": 3,
+   "target": "2026-06",
+   "actual": 5772978.2175,
+   "forecast": 5026530.420267749,
+   "error": -746447.7972322516,
+   "abs_error": 746447.7972322516
+  },
+  {
+   "method": "Naive (last month)",
+   "origin": "2026-04",
+   "train_months": 8,
+   "step": 1,
+   "target": "2026-05",
+   "actual": 5660704.0925,
+   "forecast": 5502328.3725,
+   "error": -158375.72000000067,
+   "abs_error": 158375.72000000067
+  },
+  {
+   "method": "Naive (last month)",
+   "origin": "2026-04",
+   "train_months": 8,
+   "step": 2,
+   "target": "2026-06",
+   "actual": 5772978.2175,
+   "forecast": 5502328.3725,
+   "error": -270649.84500000067,
+   "abs_error": 270649.84500000067
+  },
+  {
+   "method": "Naive (last month)",
+   "origin": "2026-04",
+   "train_months": 8,
+   "step": 3,
+   "target": "2026-07",
+   "actual": 6110534.216,
+   "forecast": 5502328.3725,
+   "error": -608205.8435000004,
+   "abs_error": 608205.8435000004
+  },
+  {
+   "method": "3-month moving average",
+   "origin": "2026-04",
+   "train_months": 8,
+   "step": 1,
+   "target": "2026-05",
+   "actual": 5660704.0925,
+   "forecast": 5436210.018666666,
+   "error": -224494.07383333426,
+   "abs_error": 224494.07383333426
+  },
+  {
+   "method": "3-month moving average",
+   "origin": "2026-04",
+   "train_months": 8,
+   "step": 2,
+   "target": "2026-06",
+   "actual": 5772978.2175,
+   "forecast": 5436210.018666666,
+   "error": -336768.19883333426,
+   "abs_error": 336768.19883333426
+  },
+  {
+   "method": "3-month moving average",
+   "origin": "2026-04",
+   "train_months": 8,
+   "step": 3,
+   "target": "2026-07",
+   "actual": 6110534.216,
+   "forecast": 5436210.018666666,
+   "error": -674324.197333334,
+   "abs_error": 674324.197333334
+  },
+  {
+   "method": "Drift",
+   "origin": "2026-04",
+   "train_months": 8,
+   "step": 1,
+   "target": "2026-05",
+   "actual": 5660704.0925,
+   "forecast": 5535086.320571428,
+   "error": -125617.7719285721,
+   "abs_error": 125617.7719285721
+  },
+  {
+   "method": "Drift",
+   "origin": "2026-04",
+   "train_months": 8,
+   "step": 2,
+   "target": "2026-06",
+   "actual": 5772978.2175,
+   "forecast": 5567844.268642857,
+   "error": -205133.94885714352,
+   "abs_error": 205133.94885714352
+  },
+  {
+   "method": "Drift",
+   "origin": "2026-04",
+   "train_months": 8,
+   "step": 3,
+   "target": "2026-07",
+   "actual": 6110534.216,
+   "forecast": 5600602.216714285,
+   "error": -509931.9992857147,
+   "abs_error": 509931.9992857147
+  },
+  {
+   "method": "Historical mean",
+   "origin": "2026-04",
+   "train_months": 8,
+   "step": 1,
+   "target": "2026-05",
+   "actual": 5660704.0925,
+   "forecast": 5828626.4950625,
+   "error": 167922.40256249998,
+   "abs_error": 167922.40256249998
+  },
+  {
+   "method": "Historical mean",
+   "origin": "2026-04",
+   "train_months": 8,
+   "step": 2,
+   "target": "2026-06",
+   "actual": 5772978.2175,
+   "forecast": 5828626.4950625,
+   "error": 55648.27756249998,
+   "abs_error": 55648.27756249998
+  },
+  {
+   "method": "Historical mean",
+   "origin": "2026-04",
+   "train_months": 8,
+   "step": 3,
+   "target": "2026-07",
+   "actual": 6110534.216,
+   "forecast": 5828626.4950625,
+   "error": -281907.7209374998,
+   "abs_error": 281907.7209374998
+  },
+  {
+   "method": "Holt linear trend (production)",
+   "origin": "2026-04",
+   "train_months": 8,
+   "step": 1,
+   "target": "2026-05",
+   "actual": 5660704.0925,
+   "forecast": 5284632.403429632,
+   "error": -376071.6890703682,
+   "abs_error": 376071.6890703682
+  },
+  {
+   "method": "Holt linear trend (production)",
+   "origin": "2026-04",
+   "train_months": 8,
+   "step": 2,
+   "target": "2026-06",
+   "actual": 5772978.2175,
+   "forecast": 5121191.541995139,
+   "error": -651786.6755048614,
+   "abs_error": 651786.6755048614
+  },
+  {
+   "method": "Holt linear trend (production)",
+   "origin": "2026-04",
+   "train_months": 8,
+   "step": 3,
+   "target": "2026-07",
+   "actual": 6110534.216,
+   "forecast": 4957750.680560647,
+   "error": -1152783.5354393534,
+   "abs_error": 1152783.5354393534
+  },
+  {
+   "method": "Naive (last month)",
+   "origin": "2026-05",
+   "train_months": 9,
+   "step": 1,
+   "target": "2026-06",
+   "actual": 5772978.2175,
+   "forecast": 5660704.0925,
+   "error": -112274.125,
+   "abs_error": 112274.125
+  },
+  {
+   "method": "Naive (last month)",
+   "origin": "2026-05",
+   "train_months": 9,
+   "step": 2,
+   "target": "2026-07",
+   "actual": 6110534.216,
+   "forecast": 5660704.0925,
+   "error": -449830.12349999975,
+   "abs_error": 449830.12349999975
+  },
+  {
+   "method": "3-month moving average",
+   "origin": "2026-05",
+   "train_months": 9,
+   "step": 1,
+   "target": "2026-06",
+   "actual": 5772978.2175,
+   "forecast": 5551554.821333334,
+   "error": -221423.3961666664,
+   "abs_error": 221423.3961666664
+  },
+  {
+   "method": "3-month moving average",
+   "origin": "2026-05",
+   "train_months": 9,
+   "step": 2,
+   "target": "2026-07",
+   "actual": 6110534.216,
+   "forecast": 5551554.821333334,
+   "error": -558979.3946666662,
+   "abs_error": 558979.3946666662
+  },
+  {
+   "method": "Drift",
+   "origin": "2026-05",
+   "train_months": 9,
+   "step": 1,
+   "target": "2026-06",
+   "actual": 5772978.2175,
+   "forecast": 5709164.2620625,
+   "error": -63813.95543750003,
+   "abs_error": 63813.95543750003
+  },
+  {
+   "method": "Drift",
+   "origin": "2026-05",
+   "train_months": 9,
+   "step": 2,
+   "target": "2026-07",
+   "actual": 6110534.216,
+   "forecast": 5757624.431625,
+   "error": -352909.7843749998,
+   "abs_error": 352909.7843749998
+  },
+  {
+   "method": "Historical mean",
+   "origin": "2026-05",
+   "train_months": 9,
+   "step": 1,
+   "target": "2026-06",
+   "actual": 5772978.2175,
+   "forecast": 5809968.450333334,
+   "error": 36990.23283333331,
+   "abs_error": 36990.23283333331
+  },
+  {
+   "method": "Historical mean",
+   "origin": "2026-05",
+   "train_months": 9,
+   "step": 2,
+   "target": "2026-07",
+   "actual": 6110534.216,
+   "forecast": 5809968.450333334,
+   "error": -300565.76566666644,
+   "abs_error": 300565.76566666644
+  },
+  {
+   "method": "Holt linear trend (production)",
+   "origin": "2026-05",
+   "train_months": 9,
+   "step": 1,
+   "target": "2026-06",
+   "actual": 5772978.2175,
+   "forecast": 5398367.359461366,
+   "error": -374610.85803863406,
+   "abs_error": 374610.85803863406
+  },
+  {
+   "method": "Holt linear trend (production)",
+   "origin": "2026-05",
+   "train_months": 9,
+   "step": 2,
+   "target": "2026-07",
+   "actual": 6110534.216,
+   "forecast": 5264034.249119341,
+   "error": -846499.9668806586,
+   "abs_error": 846499.9668806586
+  },
+  {
+   "method": "Naive (last month)",
+   "origin": "2026-06",
+   "train_months": 10,
+   "step": 1,
+   "target": "2026-07",
+   "actual": 6110534.216,
+   "forecast": 5772978.2175,
+   "error": -337555.99849999975,
+   "abs_error": 337555.99849999975
+  },
+  {
+   "method": "3-month moving average",
+   "origin": "2026-06",
+   "train_months": 10,
+   "step": 1,
+   "target": "2026-07",
+   "actual": 6110534.216,
+   "forecast": 5645336.894166667,
+   "error": -465197.321833333,
+   "abs_error": 465197.321833333
+  },
+  {
+   "method": "Drift",
+   "origin": "2026-06",
+   "train_months": 10,
+   "step": 1,
+   "target": "2026-07",
+   "actual": 6110534.216,
+   "forecast": 5828528.826555556,
+   "error": -282005.3894444443,
+   "abs_error": 282005.3894444443
+  },
+  {
+   "method": "Historical mean",
+   "origin": "2026-06",
+   "train_months": 10,
+   "step": 1,
+   "target": "2026-07",
+   "actual": 6110534.216,
+   "forecast": 5806269.42705,
+   "error": -304264.78894999996,
+   "abs_error": 304264.78894999996
+  },
+  {
+   "method": "Holt linear trend (production)",
+   "origin": "2026-06",
+   "train_months": 10,
+   "step": 1,
+   "target": "2026-07",
+   "actual": 6110534.216,
+   "forecast": 5750866.891650754,
+   "error": -359667.324349246,
+   "abs_error": 359667.324349246
+  }
+ ]
+}

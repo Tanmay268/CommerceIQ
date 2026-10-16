@@ -258,14 +258,14 @@ def section_fixture(R: Results, root_engine, queries: dict):
 
     with eng.connect() as conn:
         df26 = pd.read_sql(queries[26], conn).set_index("customer_id")
-    # Hand-calculated: f and m scores equal src/rfm.py exactly (ties broken by customer_id = rank 'first');
-    # r equals it except for the tied pair C1/C3 (143 days each): NTILE splits them 3/4, qcut keeps both at 4.
-    exp_r = {"C6": 1, "C2": 2, "C1": 3, "C3": 4, "C4": 5}
+    # Hand-calculated (see metrics_fixture.py): Q26's tie-aware scores equal src/rfm.py exactly, including
+    # the tied pairs (C1/C3 at 143 days share r=4; C2/C3 share f=3; C1/C4 share f=5).
+    exp_r = {"C6": 1, "C2": 2, "C1": 4, "C3": 4, "C4": 5}
     ok = (all(int(df26.at[c, "m_score"]) == v[5] and int(df26.at[c, "f_score"]) == v[4] for c, v in fx.EXPECTED_RFM.items())
           and all(int(df26.at[c, "r_score"]) == v for c, v in exp_r.items())
           and all(int(df26.at[c, "recency_days"]) == v[0] and int(df26.at[c, "frequency"]) == v[1]
                   and close(df26.at[c, "monetary"], v[2]) for c, v in fx.EXPECTED_RFM.items()))
-    R.add(S, "Q26 RFM raw metrics and NTILE scores match hand calculation (f and m equal src/rfm.py)", ok, kind="query", ref=26,
+    R.add(S, "Q26 RFM raw metrics and tie-aware scores match hand calculation (and equal src/rfm.py)", ok, kind="query", ref=26,
           actual=df26.reset_index().values.tolist()[:5])
     covered.append(26)
 
@@ -790,9 +790,9 @@ def section_queries_real(R: Results, engine, queries: dict, d: dict, covered_rea
         full26 = pd.read_sql(base26, conn).set_index("customer_id")
     ids = full26.index
     agree = {x: float((full26[f"{x}_score"].astype(int) == rf.loc[ids, f"{x}_score"].astype(int)).mean() * 100) for x in "rfm"}
-    R.add("C cross-check", f"Q26 (NTILE) vs src/rfm.py (qcut): score agreement r={agree['r']:.1f}% f={agree['f']:.1f}% m={agree['m']:.1f}% "
-          f"({tie_total} customers) - f and m must be 100%, r >= 99% (recency differs only where values tie)",
-          agree["m"] == 100.0 and agree["f"] == 100.0 and agree["r"] >= 99.0, "f=m=100, r>=99", agree, kind="info")
+    R.add("C cross-check", f"Q26 (tie-aware SQL) vs src/rfm.py: score agreement r={agree['r']:.1f}% f={agree['f']:.1f}% m={agree['m']:.1f}% "
+          f"({tie_total} customers) - must be 100% on all three",
+          agree["m"] == 100.0 and agree["f"] == 100.0 and agree["r"] == 100.0, "100/100/100", agree, kind="info")
     return {"rfm_agreement_pct": agree}
 
 
@@ -977,7 +977,7 @@ DISCREPANCIES = [
      "Product View = pages > 1 OR added to cart", "dashboard/kpis.py, Q28, DAX"),
     ("D5", "Q26 (pure-SQL RFM) was non-deterministic on ties and not equivalent to src/rfm.py although its header said the metric was 'fully reachable in pure SQL'.",
      "Frequency score agreement with customer_rfm: 63.0% (r 99.2%, m 100%)",
-     "Tie-break by customer_id: f 100%, m 100%, r 99.2% (qcut keeps tied recency values together); header comment corrected", "sql/05 Q26"),
+     "Superseded by the segmentation work: Q26 now reproduces src/rfm.py's tie-aware integer scoring exactly (r, f, m all 100%)", "sql/05 Q26"),
     ("D6", "Cohort retention (Q10/Q31) used an inner join, so offsets with nobody active — and whole cohorts that never ordered — were silently omitted; a true 0% looked like 'no data'.",
      "Fixture: 3 of 9 hand-calculated cells missing (January cohort +3 months, and the whole March cohort of one never-ordering customer). Latent on real data (every offset has activity)",
      "Calendar grid: 0 where observable, absent/NULL only outside the data window; 169/169 real cells match independent computation", "sql/02 Q10, sql/05 Q31"),
@@ -1006,7 +1006,7 @@ LIMITATIONS = [
     "Profit = revenue − product cost. It excludes shipping cost, refunds and payment fees.",
     "Campaigns that overlap the dashboard's date filter are counted in full (spend and conversions are not pro-rated); campaign `conversions` cannot be reconciled with orders or sessions, and ROAS is the documented AOV-based proxy.",
     "Q25 and the dashboard device filter show device = 'Unknown' (the cleaning placeholder for ~1% of sessions) as a segment; `generate_insights.py` excludes it.",
-    "RFM frequency scores use `rank(method='first')`, so two customers with identical order counts can receive different frequency scores (broken by customer_id). Recency differs between Q26 and `src/rfm.py` for 0.8% of customers where recency values tie.",
+    "RFM scoring is tie-aware (equal values get equal scores), so with few distinct order counts the frequency score has gaps (no customer scores 2 on the generated data because 520 share exactly 2 orders). That is the honest result of the ties, not a defect.",
     "Power BI measures are validated by a pandas replication of the DAX, not by executing them in Power BI Desktop.",
 ]
 

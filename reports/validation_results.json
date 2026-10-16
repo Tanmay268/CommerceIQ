@@ -1,9 +1,9 @@
 {
- "generated": "2026-10-16T22:31:28",
+ "generated": "2026-10-17T00:38:01",
  "runs": [
   {
    "run": 1,
-   "elapsed_s": 26.1,
+   "elapsed_s": 23.4,
    "db": {
     "customers": {
      "rows": 2000,
@@ -72,13 +72,13 @@
     },
     "customer_rfm": {
      "rows": 1800,
-     "row_checksum": "69f5933430c8cbb573c126ce4c10abf4",
+     "row_checksum": "468ee0060bbffb6a0ba157f89f4d641d",
      "aggregates": {
       "recency_days": "214830",
       "frequency": "4678",
-      "monetary": "71434203.02",
-      "r_score": "5414",
-      "f_score": "5400",
+      "monetary": "71434202.74",
+      "r_score": "5402",
+      "f_score": "5704",
       "m_score": "5400"
      }
     },
@@ -112,11 +112,11 @@
     "customer_risk": 2000,
     "monthly_revenue_forecast": 14
    },
-   "files_hashed": 31
+   "files_hashed": 32
   },
   {
    "run": 2,
-   "elapsed_s": 22.1,
+   "elapsed_s": 23.0,
    "db": {
     "customers": {
      "rows": 2000,
@@ -185,13 +185,13 @@
     },
     "customer_rfm": {
      "rows": 1800,
-     "row_checksum": "69f5933430c8cbb573c126ce4c10abf4",
+     "row_checksum": "468ee0060bbffb6a0ba157f89f4d641d",
      "aggregates": {
       "recency_days": "214830",
       "frequency": "4678",
-      "monetary": "71434203.02",
-      "r_score": "5414",
-      "f_score": "5400",
+      "monetary": "71434202.74",
+      "r_score": "5402",
+      "f_score": "5704",
       "m_score": "5400"
      }
     },
@@ -225,7 +225,7 @@
     "customer_risk": 2000,
     "monthly_revenue_forecast": 14
    },
-   "files_hashed": 31
+   "files_hashed": 32
   }
  ],
  "comparisons": [
@@ -2124,5 +2124,5 @@
    "severity": "error"
   }
  ],
- "elapsed_total_s": 58
+ "elapsed_total_s": 55
 }
