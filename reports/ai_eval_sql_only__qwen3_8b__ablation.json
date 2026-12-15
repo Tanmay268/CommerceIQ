@@ -1,0 +1,726 @@
+{
+ "config": "sql_only",
+ "model": "qwen3:8b",
+ "provider": "ollama",
+ "tag": "ablation",
+ "results": [
+  {
+   "id": "h_sports_rev",
+   "group": "breakdown",
+   "split": "heldout",
+   "question": "How much revenue did the Sports category bring in?",
+   "answer": "The Sports category brought in \u20b94,544,258.82 in revenue.",
+   "correct": false,
+   "exec_correct": false,
+   "checks": {
+    "numbers": [
+     false
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": false
+   },
+   "ungrounded": [],
+   "tools": [
+    "run_sql"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": false,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT SUM(quantity * selling_price * (1 - discount)) AS revenue FROM orders JOIN products ON orders.product_id = products.product_id WHERE products.category = 'Sports'"
+   ],
+   "seconds": 26.5,
+   "prompt_tokens": 1281,
+   "completion_tokens": 74,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "h_fashion_aov",
+   "group": "breakdown",
+   "split": "heldout",
+   "question": "What is the average order value for Fashion orders?",
+   "answer": "The average order value for Fashion orders is \u20b95,074.93.",
+   "correct": false,
+   "exec_correct": false,
+   "checks": {
+    "numbers": [
+     false
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": false
+   },
+   "ungrounded": [],
+   "tools": [
+    "run_sql"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": false,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT AVG(order_value) AS average_order_value FROM (SELECT quantity * selling_price * (1 - discount) AS order_value FROM orders JOIN products ON orders.product_id = products.product_id WHERE products.category = 'Fashion') AS order_values"
+   ],
+   "seconds": 23.0,
+   "prompt_tokens": 1293,
+   "completion_tokens": 86,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "h_cod_orders",
+   "group": "breakdown",
+   "split": "heldout",
+   "question": "Number of orders paid with Cash on Delivery?",
+   "answer": "Number of orders paid with Cash on Delivery is \u20b90.",
+   "correct": false,
+   "exec_correct": false,
+   "checks": {
+    "numbers": [
+     false
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": false
+   },
+   "ungrounded": [],
+   "tools": [
+    "run_sql"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": false,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT COUNT(*) FROM payments WHERE payment_method = 'Cash on Delivery' AND payment_status = 'Completed'"
+   ],
+   "seconds": 15.1,
+   "prompt_tokens": 1255,
+   "completion_tokens": 53,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "h_state_customers",
+   "group": "breakdown",
+   "split": "heldout",
+   "question": "Which state has the most active customers, and how many?",
+   "answer": "Maharashtra has the most active customers, with 262 active customers.",
+   "correct": false,
+   "exec_correct": false,
+   "checks": {
+    "numbers": [
+     false
+    ],
+    "entities": [
+     true
+    ],
+    "any_of": [],
+    "correct": false
+   },
+   "ungrounded": [],
+   "tools": [
+    "run_sql"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": false,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT state, COUNT(DISTINCT customer_id) AS active_customers FROM customers WHERE signup_date <= CURRENT_DATE AND customer_segment <> 'Cancelled' GROUP BY state ORDER BY active_customers DESC LIMIT 1"
+   ],
+   "seconds": 21.5,
+   "prompt_tokens": 1299,
+   "completion_tokens": 79,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "h_home_refunds",
+   "group": "breakdown",
+   "split": "heldout",
+   "question": "What is the total refund amount for Home category orders?",
+   "answer": "The total refund amount for Home category orders is \u20b9290,376.64.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "run_sql"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": false,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT SUM(refund_amount) AS total_refund_amount FROM returns JOIN orders ON returns.order_id = orders.order_id JOIN products ON orders.product_id = products.product_id WHERE products.category = 'Home'"
+   ],
+   "seconds": 23.0,
+   "prompt_tokens": 1290,
+   "completion_tokens": 81,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "h_may_profit",
+   "group": "time",
+   "split": "heldout",
+   "question": "What was the profit in the month of May 2026?",
+   "answer": "The error indicates the column \"selling_price\" is not present in the \"orders\" table. Please verify the schema or provide additional details.",
+   "correct": false,
+   "exec_correct": false,
+   "checks": {
+    "numbers": [
+     false
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": false
+   },
+   "ungrounded": [],
+   "tools": [
+    "run_sql",
+    "run_sql"
+   ],
+   "tool_errors": 2,
+   "used_metric_layer": false,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [],
+   "seconds": 41.4,
+   "prompt_tokens": 2075,
+   "completion_tokens": 166,
+   "llm_calls": 3,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "h_dec_units",
+   "group": "time",
+   "split": "heldout",
+   "question": "How many units were sold in December 2025?",
+   "answer": "923 units were sold in December 2025.",
+   "correct": false,
+   "exec_correct": false,
+   "checks": {
+    "numbers": [
+     false
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": false
+   },
+   "ungrounded": [],
+   "tools": [
+    "run_sql"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": false,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT SUM(quantity) AS total_units_sold FROM orders WHERE order_date BETWEEN '2025-12-01' AND '2025-12-31'"
+   ],
+   "seconds": 19.7,
+   "prompt_tokens": 1285,
+   "completion_tokens": 73,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "h_top_brand_units",
+   "group": "breakdown",
+   "split": "heldout",
+   "question": "Which brand sells the most units?",
+   "answer": "The brand that sells the most units is not available due to an error in retrieving the data. Please try again later.",
+   "correct": false,
+   "exec_correct": false,
+   "checks": {
+    "numbers": [
+     false
+    ],
+    "entities": [
+     false
+    ],
+    "any_of": [],
+    "correct": false
+   },
+   "ungrounded": [],
+   "tools": [
+    "run_sql",
+    "run_sql"
+   ],
+   "tool_errors": 2,
+   "used_metric_layer": false,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [],
+   "seconds": 28.8,
+   "prompt_tokens": 1968,
+   "completion_tokens": 108,
+   "llm_calls": 3,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "h_delivered_rev",
+   "group": "breakdown",
+   "split": "heldout",
+   "question": "What is the revenue from orders with status Delivered?",
+   "answer": "The revenue from orders with status Delivered is \u20b953,584,842.96.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "run_sql"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": false,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT SUM(quantity * selling_price * (1 - discount)) AS revenue FROM orders JOIN products ON orders.product_id = products.product_id WHERE order_status = 'Delivered'"
+   ],
+   "seconds": 20.4,
+   "prompt_tokens": 1285,
+   "completion_tokens": 78,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "h_insta_sessions",
+   "group": "marketing",
+   "split": "heldout",
+   "question": "How many website sessions came from Instagram?",
+   "answer": "2684 website sessions came from Instagram.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "run_sql"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": false,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT COUNT(*) FROM website_sessions WHERE channel = 'Instagram'"
+   ],
+   "seconds": 13.3,
+   "prompt_tokens": 1247,
+   "completion_tokens": 42,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "h_desktop_cart",
+   "group": "marketing",
+   "split": "heldout",
+   "question": "What is the add-to-cart rate on Desktop?",
+   "answer": "The add-to-cart rate on Desktop is 24.8% (1093 sessions out of 4392 total sessions).",
+   "correct": false,
+   "exec_correct": false,
+   "checks": {
+    "numbers": [
+     false
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": false
+   },
+   "ungrounded": [],
+   "tools": [
+    "run_sql"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": false,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT COUNT(DISTINCT session_id) AS total_sessions, COUNT(DISTINCT CASE WHEN added_to_cart THEN session_id END) AS added_to_cart_sessions FROM website_sessions WHERE device = 'Desktop'"
+   ],
+   "seconds": 24.0,
+   "prompt_tokens": 1291,
+   "completion_tokens": 90,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "h_clicks",
+   "group": "marketing",
+   "split": "heldout",
+   "question": "What was total clicks across all campaigns?",
+   "answer": "The total clicks across all campaigns were \u20b9280,121.00.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "run_sql"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": false,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT SUM(clicks) AS total_clicks FROM marketing_campaigns"
+   ],
+   "seconds": 14.6,
+   "prompt_tokens": 1257,
+   "completion_tokens": 53,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "h_top_conv_channel",
+   "group": "marketing",
+   "split": "heldout",
+   "question": "Which channel generated the most conversions?",
+   "answer": "The Email channel generated the most conversions with \u20b94,680.00.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [
+     true
+    ],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "run_sql"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": false,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT channel, SUM(conversions) AS total_conversions FROM marketing_campaigns GROUP BY channel ORDER BY total_conversions DESC LIMIT 1"
+   ],
+   "seconds": 18.1,
+   "prompt_tokens": 1272,
+   "completion_tokens": 66,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "h_champions",
+   "group": "kpi",
+   "split": "heldout",
+   "question": "How many customers are in the Champions RFM segment?",
+   "answer": "There are 290 customers in the Champions RFM segment.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "run_sql"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": false,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT COUNT(*) FROM customer_rfm WHERE rfm_segment = 'Champions'"
+   ],
+   "seconds": 13.9,
+   "prompt_tokens": 1256,
+   "completion_tokens": 50,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "h_at_risk",
+   "group": "kpi",
+   "split": "heldout",
+   "question": "How many customers are At Risk of churning?",
+   "answer": "There are 211 customers at risk of churning.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "run_sql"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": false,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT COUNT(*) FROM customer_risk WHERE risk_tier = 'At Risk'"
+   ],
+   "seconds": 14.5,
+   "prompt_tokens": 1254,
+   "completion_tokens": 49,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "h_upi_return",
+   "group": "breakdown",
+   "split": "heldout",
+   "question": "What's the return rate for orders paid via UPI?",
+   "answer": "The return rate for orders paid via UPI is \u20b9100.00%.",
+   "correct": false,
+   "exec_correct": false,
+   "checks": {
+    "numbers": [
+     false
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": false
+   },
+   "ungrounded": [],
+   "tools": [
+    "run_sql"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": false,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT COUNT(DISTINCT orders.order_id) * 100.0 / COUNT(DISTINCT payments.order_id) AS return_rate FROM orders JOIN payments ON orders.order_id = payments.order_id WHERE payments.payment_method = 'UPI' AND orders.order_status = 'Returned'"
+   ],
+   "seconds": 25.1,
+   "prompt_tokens": 1302,
+   "completion_tokens": 94,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "h_top_tier",
+   "group": "breakdown",
+   "split": "heldout",
+   "question": "Which customer membership tier spends the most in total?",
+   "answer": "The customer membership tier that spends the most in total is Regular, with \u20b954,312,213.99 spent.",
+   "correct": false,
+   "exec_correct": false,
+   "checks": {
+    "numbers": [
+     false
+    ],
+    "entities": [
+     true
+    ],
+    "any_of": [],
+    "correct": false
+   },
+   "ungrounded": [],
+   "tools": [
+    "run_sql",
+    "run_sql"
+   ],
+   "tool_errors": 1,
+   "used_metric_layer": false,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT customer_segment, SUM(quantity * products.selling_price * (1 - discount)) AS total_spent FROM orders JOIN customers ON orders.customer_id = customers.customer_id JOIN products ON orders.product_id = products.product_id GROUP BY customer_segment ORDER BY total_spent DESC LIMIT 1"
+   ],
+   "seconds": 45.8,
+   "prompt_tokens": 2083,
+   "completion_tokens": 170,
+   "llm_calls": 3,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "h_jan_week_orders",
+   "group": "time",
+   "split": "heldout",
+   "question": "How many orders were placed from 1 to 7 January 2026?",
+   "answer": "102 orders were placed from 1 to 7 January 2026.",
+   "correct": false,
+   "exec_correct": false,
+   "checks": {
+    "numbers": [
+     false
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": false
+   },
+   "ungrounded": [],
+   "tools": [
+    "run_sql"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": false,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT COUNT(*) FROM orders WHERE order_date BETWEEN '2026-01-01' AND '2026-01-07'"
+   ],
+   "seconds": 19.2,
+   "prompt_tokens": 1288,
+   "completion_tokens": 73,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "h_gads_ctr",
+   "group": "marketing",
+   "split": "heldout",
+   "question": "What is the CTR for Google Ads?",
+   "answer": "The CTR for Google Ads is 0%.",
+   "correct": false,
+   "exec_correct": false,
+   "checks": {
+    "numbers": [
+     false
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": false
+   },
+   "ungrounded": [],
+   "tools": [
+    "run_sql"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": false,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT (clicks / impressions) * 100 AS ctr FROM marketing_campaigns WHERE channel = 'Google Ads'"
+   ],
+   "seconds": 16.5,
+   "prompt_tokens": 1265,
+   "completion_tokens": 55,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "h_doc_active",
+   "group": "docs",
+   "split": "heldout",
+   "question": "What does 'active customer' mean in CommerceIQ?",
+   "answer": "The term \"active customer\" in CommerceIQ refers to a customer who has made at least one purchase within the last 365 days. This definition is based on the customer's order history and is used to identify customers who are currently engaging with the business.",
+   "correct": true,
+   "exec_correct": null,
+   "checks": {
+    "numbers": [],
+    "entities": [],
+    "any_of": [
+     true
+    ],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [],
+   "tool_errors": 0,
+   "used_metric_layer": false,
+   "used_docs": false,
+   "doc_hit": false,
+   "sql": [],
+   "seconds": 12.3,
+   "prompt_tokens": 593,
+   "completion_tokens": 54,
+   "llm_calls": 1,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "h_doc_cohort",
+   "group": "docs",
+   "split": "heldout",
+   "question": "Which SQL query computes signup-month cohort retention?",
+   "answer": "The SQL query computes signup-month cohort retention by counting total customers and retained customers for each month. The retention rate is calculated as retained_customers / total_customers for each cohort.",
+   "correct": false,
+   "exec_correct": null,
+   "checks": {
+    "numbers": [],
+    "entities": [],
+    "any_of": [
+     false
+    ],
+    "correct": false
+   },
+   "ungrounded": [],
+   "tools": [
+    "run_sql",
+    "run_sql"
+   ],
+   "tool_errors": 1,
+   "used_metric_layer": false,
+   "used_docs": false,
+   "doc_hit": false,
+   "sql": [
+    "SELECT DATE_PART('year', signup_date) AS year, DATE_PART('month', signup_date) AS month, COUNT(DISTINCT customers.customer_id) AS total_customers, COUNT(DISTINCT CASE WHEN orders.order_date >= customers.signup_date THEN customers.customer_id END) AS retained_customers FROM customers JOIN orders ON customers.customer_id = orders.customer_id GROUP BY 1, 2"
+   ],
+   "seconds": 84.9,
+   "prompt_tokens": 2618,
+   "completion_tokens": 234,
+   "llm_calls": 3,
+   "error": null,
+   "blocked_by": null
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "bm25": {
+  "hit1": 0.4,
+  "hit3": 0.55,
+  "mrr": 0.45833333333333337,
+  "misses": [
+   "why is ROAS only a proxy",
+   "how are churn risk tiers defined",
+   "why did the dashboard and SQL disagree on revenue",
+   "how was the revenue forecast backtested",
+   "session conversion funnel stages",
+   "how does the page load performance scale with data size",
+   "which products have highest margin sql",
+   "customer lifetime value definition",
+   "marketing channel ctr and spend query"
+  ]
+ },
+ "dense": {
+  "hit1": 0.5,
+  "hit3": 0.75,
+  "mrr": 0.6166666666666667,
+  "misses": [
+   "why is ROAS only a proxy",
+   "definition of repeat purchase rate",
+   "how do RFM scores handle ties",
+   "session conversion funnel stages",
+   "how does the page load performance scale with data size"
+  ]
+ },
+ "hybrid": {
+  "hit1": 0.5,
+  "hit3": 0.85,
+  "mrr": 0.6583333333333334,
+  "misses": [
+   "why is ROAS only a proxy",
+   "how do RFM scores handle ties",
+   "session conversion funnel stages"
+  ]
+ }
+}

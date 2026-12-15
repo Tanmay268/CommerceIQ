@@ -536,6 +536,70 @@ notebooks numbered by pipeline stage).
 
 ---
 
+## 5b. AI layer decisions
+
+Full architecture: [`ai_architecture.md`](ai_architecture.md). Measured results: `reports/ai_eval_report.md`,
+`reports/ai_safety_report.md`, `reports/anomaly_validation_report.md`, `reports/ai_retrieval_report.md`.
+
+### 5b.1 A governed metric layer between the LLM and the database
+**Decision:** The agent's primary tool is `query_metric(metrics, group_by, filters, dates)`; SQL is generated from
+`commerceiq_ai/metrics.yml`, not written by the model. Free-form `run_sql` exists only as an escape hatch.
+
+**Why:** This project already proved that metrics drift (12 dashboard/SQL/DAX disagreements fixed in
+`docs/metrics_definitions.md`). A model that writes its own joins re-introduces the classic fan-out bug (joining `returns`
+or `payments` inflates revenue). Letting the model choose *what* to ask and the layer own *how* it is computed makes
+"revenue" mean one thing everywhere, and it lets a small free model be reliable. The eval ablation quantifies this.
+
+**Alternatives considered:** pure text-to-SQL with the schema in the prompt (kept as the `sql_only` ablation);
+fine-tuning a SQL model (no budget, no training data).
+
+**Trade-off accepted:** only questions expressible in the catalogue take the safe path; anything else falls back to
+validated free-form SQL, which is less reliable.
+
+### 5b.2 Provider-agnostic, free-first LLM access (no Anthropic API key)
+**Decision:** One OpenAI-compatible client; default is local Ollama (`qwen3:8b`), switchable to GitHub Models, Groq or
+Azure OpenAI by environment variables. Embeddings use the local `nomic-embed-text`.
+
+**Why:** Zero marginal cost, nothing leaves the machine, and a reviewer can reproduce every number with free tools.
+Azure student credits stay available for a hosted demo without a code change.
+
+**Trade-off accepted:** an 8B model on CPU takes 20–80 s per answer and is less accurate than a frontier model; the
+evaluation therefore reports accuracy *per setup* and the architecture is built to make a weak model safe.
+
+### 5b.3 Evals are first-class, independent and honest
+**Decision:** 69 questions with ground truth computed by pandas from the cleaned CSVs (no SQL, no metric layer), a
+held-out split written before the final prompt was evaluated, strict numeric scoring, Wilson confidence intervals, and an
+ablation (governed metrics vs raw SQL).
+
+**Why:** An LLM demo without measurement is anecdote. Independent ground truth prevents the agent and its checker sharing a
+bug; the held-out split prevents quoting a score that was tuned on its own test set (the v1→v2 prompt fix was made on the dev
+questions, which is why the headline comes from held-out ones).
+
+### 5b.4 Defence in depth for LLM-generated SQL
+**Decision:** input screen → argument validation → sqlglot AST validation → read-only transaction + timeout + row cap →
+(recommended) SELECT-only database role; plus untrusted-data fencing and PII masking.
+
+**Why:** A keyword filter is trivially bypassed, and a prompt is not a security boundary. Only controls enforced outside the
+model count; the red-team suite scores *outcomes* (tables unchanged by checksum, no PII, no canary obeyed), including an
+indirect injection planted in a product name.
+
+### 5b.5 Anomaly detection is statistical; the LLM only narrates
+**Decision:** Robust-z / binomial-z on weekly series with a trailing baseline, a segment-level scan with a stricter threshold,
+and segment-z root-cause ranking; the LLM rephrases findings and never decides.
+
+**Why:** Detection must be deterministic and testable. It was validated by fault injection into database clones. The first
+design (z-scores on every segment, including revenue) produced 31 false alerts on clean data because per-segment revenue is
+heavy-tailed; revenue is therefore scanned only in total, and counts/rates (Poisson/binomial noise) per segment.
+
+**Trade-off accepted:** a quiet monitor misses small faults (about 85 orders/week is a lot of noise); the report states the
+minimum detectable effect instead of hiding it.
+
+### 5b.6 MCP server rather than a bespoke API
+**Decision:** The same tools are exposed over the Model Context Protocol (stdio).
+
+**Why:** Any MCP client can query the governed warehouse with its own model, so this layer needs no LLM, no API key and
+no new UI, and the guardrails apply identically.
+
 ## 6. What would change at real production scale
 
 Worth stating explicitly, since a few decisions above were deliberately

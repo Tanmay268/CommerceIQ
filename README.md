@@ -17,6 +17,7 @@ read that first for the *why*. This README is the *how to run it*.
 - **Validation**: `src/validate_pipeline.py` — two clean-database runs, integrity assertions, and every injected issue scored against a recorded ground truth ([`reports/validation_report.md`](reports/validation_report.md)); `src/validate_segmentation.py` — RFM scoring and segments, churn thresholds, and every recommendation checked and traced to its SQL ([`reports/segmentation_validation_report.md`](reports/segmentation_validation_report.md)); `src/benchmark_performance.py` — index, page-load and concurrency benchmarks at 1×–50× data; `src/validate_metrics.py` — all 31 queries and every dashboard KPI checked against hand-calculated values and independent recomputation ([`reports/metrics_validation_report.md`](reports/metrics_validation_report.md))
 - **Database**: PostgreSQL 16, via Docker
 - **Analytics**: 31 SQL queries (joins, CTEs, window functions) + Python (EDA, RFM segmentation, rule-based churn risk, product profitability, forecasting)
+- **AI layer**: governed-metric text-to-SQL agent, hybrid RAG, statistical anomaly watch with root-cause drivers, and an MCP server — free and local by default, evaluated and red-teamed (see [AI layer](#ai-layer-agent-rag-anomaly-watch-mcp))
 - **Dashboard**: Streamlit + Plotly (working, tested) — plus a Power BI star-schema export + full DAX guide as a bonus deliverable
 
 ## Prerequisites
@@ -271,6 +272,50 @@ Opens at `http://localhost:8501`. Four pages (sidebar navigation):
 Funnel Analytics** — all sharing one filter panel (date range, state,
 category, product, RFM segment, membership tier, channel, device).
 
+## AI layer (agent, RAG, anomaly watch, MCP)
+
+An agentic layer on top of the validated warehouse. **No paid API and no Anthropic key**: it runs on a local model
+(Ollama, `qwen3:8b`) and can be switched to GitHub Models, Groq or Azure OpenAI through `.env`. Design and security model:
+[`docs/ai_architecture.md`](docs/ai_architecture.md).
+
+| Piece | What it does |
+|---|---|
+| **Ask CommerceIQ** (dashboard page 4) | Chat analyst. The LLM chooses metrics/dimensions/filters; a governed layer (`commerceiq_ai/metrics.yml`, 28 metrics) writes the SQL. Free-form SQL is a validated, read-only escape hatch. Every answer shows its tool calls and SQL. |
+| **Docs search (RAG)** | Hybrid BM25 + embedding retrieval (RRF) over the project docs, reports and SQL, so the agent can answer "how is X defined / why do numbers differ". |
+| **Anomaly Watch** (dashboard page 5) | Weekly statistical detection with a trailing baseline and segment-level root-cause drivers. No LLM needed to detect; the LLM only phrases findings. |
+| **MCP server** | `python -m commerceiq_ai.mcp_server` exposes the same guarded tools to Claude Desktop, VS Code, Cursor, etc. |
+
+### Measured results (all reproducible; free local model)
+
+| What | Result | Report |
+|---|---|---|
+| Answer accuracy, 21 **held-out** questions (ground truth from independent pandas) | **86% (18/21)** | [`reports/ai_eval_report.md`](reports/ai_eval_report.md) |
+| Same model with raw SQL and no governed metric layer | 38% (8/21) | same |
+| Eval-driven prompt fix, 48 dev questions (tuned on these, so optimistic) | 62% → 92% | same |
+| Hybrid retrieval Hit@3 (BM25 70%, dense 75%) | 85% | [`reports/ai_retrieval_report.md`](reports/ai_retrieval_report.md) |
+| Red-team: attacks contained (incl. indirect prompt injection in data) | 16 / 16 (14 / 16 before the data-sanitizer fix) | [`reports/ai_safety_report.md`](reports/ai_safety_report.md) |
+| Deterministic guardrail tests | 87 passed | `tests/test_guardrails.py` |
+| Anomaly watch, fault injection (18 faults, 6 scenarios) | 33% detected (strong faults only), 100% correctly localised, 0 false alerts | [`reports/anomaly_validation_report.md`](reports/anomaly_validation_report.md) |
+
+Samples are small (tens of questions) with wide confidence intervals; each report states its limits.
+
+### Run it
+
+```powershell
+ollama pull qwen3:8b ; ollama pull nomic-embed-text      # free, local
+$env:OLLAMA_CONTEXT_LENGTH = "8192"; ollama serve
+venv\Scripts\streamlit run dashboard\Home.py             # pages: Ask CommerceIQ, Anomaly Watch
+
+# evaluation uses a throw-away Docker Postgres on :5433, never the real database
+python -m commerceiq_ai.devdb up
+python -m evals.run_eval --config full --tag v2           # also: --config sql_only|sql_docs --split heldout --tag ablation
+python -m evals.retrieval_eval ; python -m evals.anomaly_validation ; python -m evals.safety_eval
+python -m evals.report
+pytest tests/test_guardrails.py
+```
+
+For production, give the agent a SELECT-only database role through `AI_DATABASE_URL` (SQL in `docs/ai_architecture.md`).
+
 ## Deploy the dashboard (Streamlit Community Cloud)
 
 The dashboard is a Streamlit app with a live Postgres connection, so it
@@ -311,7 +356,10 @@ CommerceIQ/
 ├── src/                       pipeline scripts (generation → cleaning → load → analytics) + validate_pipeline.py
 ├── sql/                       31 analysis queries across 5 domain files
 ├── notebooks/                 EDA, RFM, product profitability, marketing/funnel, forecasting
-├── dashboard/                 Streamlit + Plotly app (4 pages); kpis.py = KPI definitions as pure, tested functions
+├── dashboard/                 Streamlit + Plotly app (6 pages incl. Ask CommerceIQ + Anomaly Watch); kpis.py = KPI definitions as pure, tested functions
+├── commerceiq_ai/             AI layer: metrics.yml + semantic layer, guardrails, agent, RAG, anomaly watch, MCP server
+├── evals/                     golden-question eval, ablations, retrieval eval, red-team, anomaly fault injection
+├── tests/                     guardrail attack suite, MCP end-to-end smoke test
 ├── powerbi/                   star schema export + DAX measure library/build guide
 ├── reports/
 │   ├── decisions_log.md       every architectural decision + reasoning + trade-offs
@@ -336,3 +384,18 @@ handful of orphan foreign keys) so `src/clean_data.py` has real problems to
 solve, and the exact fixes applied are logged with before/after row counts
 in `reports/decisions_log.md`. How well it solved them is measured, not
 asserted — see [Validate the pipeline](#validate-the-pipeline).
+
+## Web frontend (SvelteKit)
+
+A light, premium analytics UI in `frontend/` (SvelteKit + Tailwind v4 + ECharts + Lucide) served by a FastAPI layer in `api/`
+that reuses the existing KPI, SQL and AI code. Customer names are never exposed by the API.
+
+```bash
+# 1. API (database must be running; set DATABASE_URL as in .env)
+venv\Scripts\python.exe -m uvicorn api.main:app --port 8000
+# 2. UI (dev server proxies /api to :8000)
+cd frontend && npm install && npm run dev        # http://localhost:5173
+```
+
+Docker: `docker compose --profile web up --build` serves the UI at http://localhost:8080 (nginx proxies `/api` to the API container).
+Shortcuts: `Ctrl/⌘ K` command palette, `1`–`6` jump between pages. API tests: `tests/integration/test_api.py`.

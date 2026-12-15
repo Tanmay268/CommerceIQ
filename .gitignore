@@ -14,3 +14,10 @@ Thumbs.db
 # Streamlit
 .streamlit/secrets.toml
 ./docs/.interview_prep.md
+# AI layer: local indexes, traces, caches
+data/ai_index/
+data/ai_traces/
+
+# Test run artefacts
+.coverage
+.pytest_cache/

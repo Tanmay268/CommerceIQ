@@ -1,0 +1,188 @@
+# Governed metric catalogue - the machine-readable twin of docs/metrics_definitions.md.
+# The agent may only combine metrics that share a base; SQL is generated here, never by the LLM,
+# so "revenue" means exactly one thing everywhere (dashboard, SQL files, DAX, and the agent).
+# {name} inside an expression refers to another metric of the same base.
+
+bases:
+  sales:
+    description: "One row per order line. Completed order = status is not Cancelled. Revenue is gross of returns."
+    date_column: order_date
+    sql: |
+      SELECT o.order_id, o.order_date, o.customer_id, o.quantity, o.order_status, o.payment_method,
+             (o.order_status <> 'Cancelled') AS is_completed,
+             DATE_TRUNC('week', o.order_date)::date AS week,
+             DATE_TRUNC('month', o.order_date)::date AS month,
+             p.product_name, p.category, p.subcategory, p.brand,
+             c.state, c.city, c.gender, c.customer_segment AS membership_tier,
+             COALESCE(r.rfm_segment, 'No Orders') AS rfm_segment,
+             COALESCE(k.risk_tier, 'Never Purchased') AS risk_tier,
+             o.quantity * p.selling_price * (1 - o.discount) AS revenue,
+             o.quantity * p.unit_cost AS cost,
+             COALESCE(rt.refund, 0) AS refund,
+             (rt.order_id IS NOT NULL) AS is_returned
+      FROM orders o
+      JOIN products p ON p.product_id = o.product_id
+      JOIN customers c ON c.customer_id = o.customer_id
+      LEFT JOIN customer_rfm r ON r.customer_id = c.customer_id
+      LEFT JOIN customer_risk k ON k.customer_id = c.customer_id
+      LEFT JOIN (SELECT order_id, SUM(refund_amount) AS refund FROM returns GROUP BY order_id) rt ON rt.order_id = o.order_id
+    dimensions:
+      date: order_date
+      week: week
+      month: month
+      category: category
+      subcategory: subcategory
+      brand: brand
+      product_name: product_name
+      state: state
+      city: city
+      gender: gender
+      membership_tier: membership_tier
+      payment_method: payment_method
+      order_status: order_status
+      rfm_segment: rfm_segment
+      risk_tier: risk_tier
+    metrics:
+      revenue:
+        description: "Gross revenue of completed orders = quantity x selling_price x (1 - discount); excludes shipping; before refunds."
+        sql: "COALESCE(SUM(revenue) FILTER (WHERE is_completed), 0)"
+        unit: INR
+      cost:
+        description: "Cost of goods of completed orders = quantity x unit_cost."
+        sql: "COALESCE(SUM(cost) FILTER (WHERE is_completed), 0)"
+        unit: INR
+      profit:
+        description: "Revenue minus cost, before shipping, refunds and fees."
+        sql: "({revenue}) - ({cost})"
+        unit: INR
+      margin_pct:
+        description: "Profit / revenue x 100; NULL (n/a) if revenue is 0."
+        sql: "100.0 * (({revenue}) - ({cost})) / NULLIF({revenue}, 0)"
+        unit: percent
+      orders:
+        description: "Distinct completed orders."
+        sql: "COUNT(DISTINCT order_id) FILTER (WHERE is_completed)"
+        unit: count
+      units_sold:
+        description: "Sum of quantity over completed orders."
+        sql: "COALESCE(SUM(quantity) FILTER (WHERE is_completed), 0)"
+        unit: count
+      customers:
+        description: "Active customers: distinct customers with at least one completed order in view."
+        sql: "COUNT(DISTINCT customer_id) FILTER (WHERE is_completed)"
+        unit: count
+      aov:
+        description: "Average order value = revenue / orders; NULL if no orders."
+        sql: "({revenue}) / NULLIF({orders}, 0)"
+        unit: INR
+      clv:
+        description: "Average historical customer lifetime value = revenue / active customers (not predictive)."
+        sql: "({revenue}) / NULLIF({customers}, 0)"
+        unit: INR
+      refunds:
+        description: "Sum of refund_amount for returns on completed orders in view."
+        sql: "COALESCE(SUM(refund) FILTER (WHERE is_completed), 0)"
+        unit: INR
+      net_revenue:
+        description: "Revenue minus refunds."
+        sql: "({revenue}) - ({refunds})"
+        unit: INR
+      returned_orders:
+        description: "Distinct completed orders with at least one return row."
+        sql: "COUNT(DISTINCT order_id) FILTER (WHERE is_completed AND is_returned)"
+        unit: count
+      return_rate_pct:
+        description: "Returned orders / completed orders x 100 (distinct orders, never return rows)."
+        sql: "100.0 * {returned_orders} / NULLIF({orders}, 0)"
+        unit: percent
+      cancelled_orders:
+        description: "Distinct orders with status Cancelled (these are excluded from every other sales metric)."
+        sql: "COUNT(DISTINCT order_id) FILTER (WHERE NOT is_completed)"
+        unit: count
+
+  marketing:
+    description: "One row per marketing campaign. A campaign is in view if it overlaps the date filter (counted in full)."
+    date_range_columns: [start_date, end_date]
+    sql: |
+      SELECT campaign_id, campaign_name, channel, start_date, end_date,
+             DATE_TRUNC('month', start_date)::date AS start_month,
+             spend, impressions, clicks, conversions
+      FROM marketing_campaigns
+    dimensions:
+      channel: channel
+      campaign_name: campaign_name
+      start_month: start_month
+    metrics:
+      campaigns:
+        description: "Number of campaigns."
+        sql: "COUNT(*)"
+        unit: count
+      spend:
+        description: "Total marketing spend."
+        sql: "COALESCE(SUM(spend), 0)"
+        unit: INR
+      impressions:
+        description: "Total impressions."
+        sql: "COALESCE(SUM(impressions), 0)"
+        unit: count
+      clicks:
+        description: "Total clicks."
+        sql: "COALESCE(SUM(clicks), 0)"
+        unit: count
+      conversions:
+        description: "Total conversions."
+        sql: "COALESCE(SUM(conversions), 0)"
+        unit: count
+      ctr_pct:
+        description: "Clicks / impressions x 100; n/a if no impressions."
+        sql: "100.0 * {clicks} / NULLIF({impressions}, 0)"
+        unit: percent
+      cac:
+        description: "Customer acquisition cost = spend / conversions; n/a if no conversions."
+        sql: "({spend}) / NULLIF({conversions}, 0)"
+        unit: INR
+
+  sessions:
+    description: "One row per website session (funnel and traffic)."
+    date_column: session_date
+    sql: |
+      SELECT session_id, session_date, customer_id, channel, device, pages_viewed, session_duration,
+             added_to_cart, purchased,
+             DATE_TRUNC('week', session_date)::date AS week,
+             DATE_TRUNC('month', session_date)::date AS month
+      FROM website_sessions
+    dimensions:
+      date: session_date
+      week: week
+      month: month
+      channel: channel
+      device: device
+    metrics:
+      sessions:
+        description: "Number of website sessions."
+        sql: "COUNT(*)"
+        unit: count
+      cart_sessions:
+        description: "Sessions where an item was added to cart."
+        sql: "COUNT(*) FILTER (WHERE added_to_cart)"
+        unit: count
+      purchased_sessions:
+        description: "Sessions that ended in a purchase."
+        sql: "COUNT(*) FILTER (WHERE purchased)"
+        unit: count
+      cart_rate_pct:
+        description: "Add-to-cart sessions / sessions x 100."
+        sql: "100.0 * {cart_sessions} / NULLIF({sessions}, 0)"
+        unit: percent
+      session_conv_rate_pct:
+        description: "Purchased sessions / sessions x 100."
+        sql: "100.0 * {purchased_sessions} / NULLIF({sessions}, 0)"
+        unit: percent
+      avg_pages_viewed:
+        description: "Average pages viewed per session."
+        sql: "AVG(pages_viewed)"
+        unit: number
+      avg_session_seconds:
+        description: "Average session duration in seconds."
+        sql: "AVG(session_duration)"
+        unit: seconds

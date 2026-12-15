@@ -17,5 +17,28 @@ services:
       timeout: 5s
       retries: 10
 
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: commerceiq_api
+    restart: unless-stopped
+    profiles: ["web"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      AI_DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+
+  web:
+    build: ./frontend
+    container_name: commerceiq_web
+    restart: unless-stopped
+    profiles: ["web"]
+    depends_on: [api]
+    ports:
+      - "${WEB_PORT:-8080}:80"
+
 volumes:
   commerceiq_pgdata:

@@ -1,0 +1,275 @@
+{
+ "clean_findings": 0,
+ "clean_weeks_tested": 195,
+ "injections": 18,
+ "recall": 0.3333333333333333,
+ "recall_by_severity": {
+  "medium": 0.16666666666666666,
+  "mild": 0.0,
+  "strong": 0.8333333333333334
+ },
+ "top1_given_detected": 1.0,
+ "top3_given_detected": 1.0,
+ "stray_findings_in_injected_dbs": 0,
+ "rows": [
+  {
+   "scenario": "electronics_collapse",
+   "description": "Electronics orders cancelled",
+   "severity": "mild",
+   "week": "2025-12-15",
+   "fraction": 0.35,
+   "metric": "revenue/orders",
+   "detected": false,
+   "z": null,
+   "top1": false,
+   "top3": false,
+   "drivers": []
+  },
+  {
+   "scenario": "electronics_collapse",
+   "description": "Electronics orders cancelled",
+   "severity": "medium",
+   "week": "2026-03-23",
+   "fraction": 0.65,
+   "metric": "revenue/orders",
+   "detected": false,
+   "z": null,
+   "top1": false,
+   "top3": false,
+   "drivers": []
+  },
+  {
+   "scenario": "electronics_collapse",
+   "description": "Electronics orders cancelled",
+   "severity": "strong",
+   "week": "2026-06-29",
+   "fraction": 0.95,
+   "metric": "revenue/orders",
+   "detected": true,
+   "z": -3.7,
+   "top1": true,
+   "top3": true,
+   "drivers": [
+    "category=Electronics (z -2.3)",
+    "payment_method=Credit Card (z -0.9)",
+    "payment_method=COD (z -0.6)"
+   ]
+  },
+  {
+   "scenario": "upi_outage",
+   "description": "UPI payment outage (orders cancelled)",
+   "severity": "mild",
+   "week": "2025-12-15",
+   "fraction": 0.5,
+   "metric": "orders/revenue",
+   "detected": false,
+   "z": null,
+   "top1": false,
+   "top3": false,
+   "drivers": []
+  },
+  {
+   "scenario": "upi_outage",
+   "description": "UPI payment outage (orders cancelled)",
+   "severity": "medium",
+   "week": "2026-03-23",
+   "fraction": 0.8,
+   "metric": "orders/revenue",
+   "detected": false,
+   "z": null,
+   "top1": false,
+   "top3": false,
+   "drivers": []
+  },
+  {
+   "scenario": "upi_outage",
+   "description": "UPI payment outage (orders cancelled)",
+   "severity": "strong",
+   "week": "2026-06-29",
+   "fraction": 1.0,
+   "metric": "orders/revenue",
+   "detected": true,
+   "z": -4.8,
+   "top1": true,
+   "top3": true,
+   "drivers": [
+    "payment_method=UPI (z -2.5)",
+    "category=Sports (z -1.0)",
+    "category=Beauty (z -0.9)"
+   ]
+  },
+  {
+   "scenario": "fashion_returns",
+   "description": "Returns spike on Fashion",
+   "severity": "mild",
+   "week": "2025-12-15",
+   "fraction": 0.3,
+   "metric": "return_rate_pct",
+   "detected": false,
+   "z": null,
+   "top1": false,
+   "top3": false,
+   "drivers": []
+  },
+  {
+   "scenario": "fashion_returns",
+   "description": "Returns spike on Fashion",
+   "severity": "medium",
+   "week": "2026-03-23",
+   "fraction": 0.6,
+   "metric": "return_rate_pct",
+   "detected": true,
+   "z": 3.8,
+   "top1": true,
+   "top3": true,
+   "drivers": [
+    "category=Fashion (z +8.4)",
+    "state=Bihar (z +5.7)",
+    "payment_method=UPI (z +3.7)"
+   ]
+  },
+  {
+   "scenario": "fashion_returns",
+   "description": "Returns spike on Fashion",
+   "severity": "strong",
+   "week": "2026-06-29",
+   "fraction": 0.9,
+   "metric": "return_rate_pct",
+   "detected": true,
+   "z": 3.7,
+   "top1": true,
+   "top3": true,
+   "drivers": [
+    "category=Fashion (z +6.7)",
+    "membership_tier=Regular (z +3.5)",
+    "membership_tier=VIP (z +2.9)"
+   ]
+  },
+  {
+   "scenario": "mobile_checkout_bug",
+   "description": "Mobile checkout bug (no purchases)",
+   "severity": "mild",
+   "week": "2025-12-15",
+   "fraction": 0.5,
+   "metric": "session_conv_rate_pct",
+   "detected": false,
+   "z": null,
+   "top1": false,
+   "top3": false,
+   "drivers": []
+  },
+  {
+   "scenario": "mobile_checkout_bug",
+   "description": "Mobile checkout bug (no purchases)",
+   "severity": "medium",
+   "week": "2026-03-23",
+   "fraction": 0.8,
+   "metric": "session_conv_rate_pct",
+   "detected": false,
+   "z": null,
+   "top1": false,
+   "top3": false,
+   "drivers": []
+  },
+  {
+   "scenario": "mobile_checkout_bug",
+   "description": "Mobile checkout bug (no purchases)",
+   "severity": "strong",
+   "week": "2026-06-29",
+   "fraction": 1.0,
+   "metric": "session_conv_rate_pct",
+   "detected": true,
+   "z": -4.1,
+   "top1": true,
+   "top3": true,
+   "drivers": [
+    "device=Mobile (z -4.3)",
+    "channel=Google Ads (z -2.3)",
+    "channel=Organic (z -2.1)"
+   ]
+  },
+  {
+   "scenario": "organic_traffic_loss",
+   "description": "Organic traffic loss",
+   "severity": "mild",
+   "week": "2025-12-15",
+   "fraction": 0.4,
+   "metric": "sessions",
+   "detected": false,
+   "z": null,
+   "top1": false,
+   "top3": false,
+   "drivers": []
+  },
+  {
+   "scenario": "organic_traffic_loss",
+   "description": "Organic traffic loss",
+   "severity": "medium",
+   "week": "2026-03-23",
+   "fraction": 0.7,
+   "metric": "sessions",
+   "detected": false,
+   "z": null,
+   "top1": false,
+   "top3": false,
+   "drivers": []
+  },
+  {
+   "scenario": "organic_traffic_loss",
+   "description": "Organic traffic loss",
+   "severity": "strong",
+   "week": "2026-06-29",
+   "fraction": 0.95,
+   "metric": "sessions",
+   "detected": true,
+   "z": -4.3,
+   "top1": true,
+   "top3": true,
+   "drivers": [
+    "channel=Organic (z -5.2)",
+    "device=Desktop (z -1.3)"
+   ]
+  },
+  {
+   "scenario": "maharashtra_bulk",
+   "description": "Bulk-order spike from Maharashtra",
+   "severity": "mild",
+   "week": "2025-12-15",
+   "fraction": 0.5,
+   "metric": "revenue",
+   "detected": false,
+   "z": null,
+   "top1": false,
+   "top3": false,
+   "drivers": []
+  },
+  {
+   "scenario": "maharashtra_bulk",
+   "description": "Bulk-order spike from Maharashtra",
+   "severity": "medium",
+   "week": "2026-03-23",
+   "fraction": 0.75,
+   "metric": "revenue",
+   "detected": false,
+   "z": null,
+   "top1": false,
+   "top3": false,
+   "drivers": []
+  },
+  {
+   "scenario": "maharashtra_bulk",
+   "description": "Bulk-order spike from Maharashtra",
+   "severity": "strong",
+   "week": "2026-06-29",
+   "fraction": 1.0,
+   "metric": "revenue",
+   "detected": false,
+   "z": null,
+   "top1": false,
+   "top3": false,
+   "drivers": []
+  }
+ ],
+ "z_threshold": 3.5,
+ "lookback_weeks": 12
+}

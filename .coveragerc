@@ -1,0 +1,25 @@
+[run]
+branch = True
+source =
+    commerceiq_ai
+    src
+    dashboard
+    evals
+omit =
+    */venv/*
+    tests/*
+    # these are validation / benchmark *tools* (they have their own recorded reports), not product code
+    src/validate_*.py
+    src/benchmark_*.py
+    src/backtest_forecast.py
+    src/generate_insights.py
+    src/metrics_fixture.py
+    commerceiq_ai/devdb.py
+    evals/run_eval.py
+    evals/safety_eval.py
+    evals/retrieval_eval.py
+    evals/anomaly_validation.py
+    evals/report.py
+
+[report]
+show_missing = False

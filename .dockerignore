@@ -1,0 +1,15 @@
+venv
+.git
+node_modules
+frontend/node_modules
+frontend/build
+frontend/.svelte-kit
+tests
+notebooks
+powerbi
+evals
+data/raw
+data/ai_index
+data/ai_traces
+data/ground_truth
+reports/*.json

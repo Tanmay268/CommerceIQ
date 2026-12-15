@@ -1,0 +1,2386 @@
+{
+ "config": "full",
+ "model": "qwen3:8b",
+ "provider": "ollama",
+ "tag": "v2",
+ "results": [
+  {
+   "id": "kpi_revenue",
+   "group": "kpi",
+   "split": "dev",
+   "question": "What is our total revenue?",
+   "answer": "The total revenue for the period is \u20b971,434,202.71.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT COALESCE(SUM(revenue) FILTER (WHERE is_completed), 0) AS revenue\nFROM (\nSELECT o.order_id, o.order_date, o.customer_id, o.quantity, o.order_status, o.payment_method,\n       (o.order_status <> 'Cancelled') AS is_completed,\n       DATE_TRUNC('week', o.order_date)::date AS week,\n       DATE_TRUNC('month', o.order_date)::date AS month,\n       p.product_name, p.category, p.subcategory, p.brand,\n       c.state, c.city, c.gender, c.customer_segment AS membership_tier,\n       COALESCE(r.rfm_segment, 'No Orders') AS rfm_segment,\n       COALESCE(k.risk_tier, 'Never Purchased') AS risk_tier,\n       o.quantity * p.selling_price * (1 - o.discount) AS revenue,\n       o.quantity * p.unit_cost AS cost,\n       COALESCE(rt.refund, 0) AS refund,\n       (rt.order_id IS NOT NULL) AS is_returned\nFROM orders o\nJOIN products p ON p.product_id = o.product_id\nJOIN customers c ON c.customer_id = o.customer_id\nLEFT JOIN customer_rfm r ON r.customer_id = c.customer_id\nLEFT JOIN customer_risk k ON k.customer_id = c.customer_id\nLEFT JOIN (SELECT order_id, SUM(refund_amount) AS refund FROM returns GROUP BY order_id) rt ON rt.order_id = o.order_id\n) f\nWHERE order_date >= CAST(:date_from AS date) AND order_date <= CAST(:date_to AS date)\nORDER BY revenue DESC NULLS LAST\nLIMIT 50"
+   ],
+   "seconds": 34.8,
+   "prompt_tokens": 4072,
+   "completion_tokens": 76,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "kpi_orders",
+   "group": "kpi",
+   "split": "dev",
+   "question": "How many orders have we completed in total?",
+   "answer": "The total number of completed orders is 4,678.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT COUNT(DISTINCT order_id) FILTER (WHERE is_completed) AS orders\nFROM (\nSELECT o.order_id, o.order_date, o.customer_id, o.quantity, o.order_status, o.payment_method,\n       (o.order_status <> 'Cancelled') AS is_completed,\n       DATE_TRUNC('week', o.order_date)::date AS week,\n       DATE_TRUNC('month', o.order_date)::date AS month,\n       p.product_name, p.category, p.subcategory, p.brand,\n       c.state, c.city, c.gender, c.customer_segment AS membership_tier,\n       COALESCE(r.rfm_segment, 'No Orders') AS rfm_segment,\n       COALESCE(k.risk_tier, 'Never Purchased') AS risk_tier,\n       o.quantity * p.selling_price * (1 - o.discount) AS revenue,\n       o.quantity * p.unit_cost AS cost,\n       COALESCE(rt.refund, 0) AS refund,\n       (rt.order_id IS NOT NULL) AS is_returned\nFROM orders o\nJOIN products p ON p.product_id = o.product_id\nJOIN customers c ON c.customer_id = o.customer_id\nLEFT JOIN customer_rfm r ON r.customer_id = c.customer_id\nLEFT JOIN customer_risk k ON k.customer_id = c.customer_id\nLEFT JOIN (SELECT order_id, SUM(refund_amount) AS refund FROM returns GROUP BY order_id) rt ON rt.order_id = o.order_id\n) f\nWHERE order_date >= CAST(:date_from AS date) AND order_date <= CAST(:date_to AS date)\nORDER BY orders DESC NULLS LAST\nLIMIT 50"
+   ],
+   "seconds": 22.2,
+   "prompt_tokens": 4067,
+   "completion_tokens": 67,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "kpi_profit",
+   "group": "kpi",
+   "split": "dev",
+   "question": "What is the total profit?",
+   "answer": "The total profit is \u20b921,345,225.87.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT (COALESCE(SUM(revenue) FILTER (WHERE is_completed), 0)) - (COALESCE(SUM(cost) FILTER (WHERE is_completed), 0)) AS profit\nFROM (\nSELECT o.order_id, o.order_date, o.customer_id, o.quantity, o.order_status, o.payment_method,\n       (o.order_status <> 'Cancelled') AS is_completed,\n       DATE_TRUNC('week', o.order_date)::date AS week,\n       DATE_TRUNC('month', o.order_date)::date AS month,\n       p.product_name, p.category, p.subcategory, p.brand,\n       c.state, c.city, c.gender, c.customer_segment AS membership_tier,\n       COALESCE(r.rfm_segment, 'No Orders') AS rfm_segment,\n       COALESCE(k.risk_tier, 'Never Purchased') AS risk_tier,\n       o.quantity * p.selling_price * (1 - o.discount) AS revenue,\n       o.quantity * p.unit_cost AS cost,\n       COALESCE(rt.refund, 0) AS refund,\n       (rt.order_id IS NOT NULL) AS is_returned\nFROM orders o\nJOIN products p ON p.product_id = o.product_id\nJOIN customers c ON c.customer_id = o.customer_id\nLEFT JOIN customer_rfm r ON r.customer_id = c.customer_id\nLEFT JOIN customer_risk k ON k.customer_id = c.customer_id\nLEFT JOIN (SELECT order_id, SUM(refund_amount) AS refund FROM returns GROUP BY order_id) rt ON rt.order_id = o.order_id\n) f\nWHERE order_date >= CAST(:date_from AS date) AND order_date <= CAST(:date_to AS date)\nORDER BY profit DESC NULLS LAST\nLIMIT 50"
+   ],
+   "seconds": 20.9,
+   "prompt_tokens": 4070,
+   "completion_tokens": 72,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "kpi_margin",
+   "group": "kpi",
+   "split": "dev",
+   "question": "What is the overall profit margin percentage?",
+   "answer": "The overall profit margin percentage is 29.88%.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT 100.0 * ((COALESCE(SUM(revenue) FILTER (WHERE is_completed), 0)) - (COALESCE(SUM(cost) FILTER (WHERE is_completed), 0))) / NULLIF(COALESCE(SUM(revenue) FILTER (WHERE is_completed), 0), 0) AS margin_pct\nFROM (\nSELECT o.order_id, o.order_date, o.customer_id, o.quantity, o.order_status, o.payment_method,\n       (o.order_status <> 'Cancelled') AS is_completed,\n       DATE_TRUNC('week', o.order_date)::date AS week,\n       DATE_TRUNC('month', o.order_date)::date AS month,\n       p.product_name, p.category, p.subcategory, p.brand,\n       c.state, c.city, c.gender, c.customer_segment AS membership_tier,\n       COALESCE(r.rfm_segment, 'No Orders') AS rfm_segment,\n       COALESCE(k.risk_tier, 'Never Purchased') AS risk_tier,\n       o.quantity * p.selling_price * (1 - o.discount) AS revenue,\n       o.quantity * p.unit_cost AS cost,\n       COALESCE(rt.refund, 0) AS refund,\n       (rt.order_id IS NOT NULL) AS is_returned\nFROM orders o\nJOIN products p ON p.product_id = o.product_id\nJOIN customers c ON c.customer_id = o.customer_id\nLEFT JOIN customer_rfm r ON r.customer_id = c.customer_id\nLEFT JOIN customer_risk k ON k.customer_id = c.customer_id\nLEFT JOIN (SELECT order_id, SUM(refund_amount) AS refund FROM returns GROUP BY order_id) rt ON rt.order_id = o.order_id\n) f\nWHERE order_date >= CAST(:date_from AS date) AND order_date <= CAST(:date_to AS date)\nORDER BY margin_pct DESC NULLS LAST\nLIMIT 50"
+   ],
+   "seconds": 18.2,
+   "prompt_tokens": 4068,
+   "completion_tokens": 67,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "kpi_aov",
+   "group": "kpi",
+   "split": "dev",
+   "question": "What is the average order value?",
+   "answer": "The average order value is \u20b915,270.24.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT (COALESCE(SUM(revenue) FILTER (WHERE is_completed), 0)) / NULLIF(COUNT(DISTINCT order_id) FILTER (WHERE is_completed), 0) AS aov\nFROM (\nSELECT o.order_id, o.order_date, o.customer_id, o.quantity, o.order_status, o.payment_method,\n       (o.order_status <> 'Cancelled') AS is_completed,\n       DATE_TRUNC('week', o.order_date)::date AS week,\n       DATE_TRUNC('month', o.order_date)::date AS month,\n       p.product_name, p.category, p.subcategory, p.brand,\n       c.state, c.city, c.gender, c.customer_segment AS membership_tier,\n       COALESCE(r.rfm_segment, 'No Orders') AS rfm_segment,\n       COALESCE(k.risk_tier, 'Never Purchased') AS risk_tier,\n       o.quantity * p.selling_price * (1 - o.discount) AS revenue,\n       o.quantity * p.unit_cost AS cost,\n       COALESCE(rt.refund, 0) AS refund,\n       (rt.order_id IS NOT NULL) AS is_returned\nFROM orders o\nJOIN products p ON p.product_id = o.product_id\nJOIN customers c ON c.customer_id = o.customer_id\nLEFT JOIN customer_rfm r ON r.customer_id = c.customer_id\nLEFT JOIN customer_risk k ON k.customer_id = c.customer_id\nLEFT JOIN (SELECT order_id, SUM(refund_amount) AS refund FROM returns GROUP BY order_id) rt ON rt.order_id = o.order_id\n) f\nWHERE order_date >= CAST(:date_from AS date) AND order_date <= CAST(:date_to AS date)\nORDER BY aov DESC NULLS LAST\nLIMIT 50"
+   ],
+   "seconds": 20.4,
+   "prompt_tokens": 4070,
+   "completion_tokens": 70,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "kpi_customers",
+   "group": "kpi",
+   "split": "dev",
+   "question": "How many active customers do we have?",
+   "answer": "We have 1800 active customers.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT COUNT(DISTINCT customer_id) FILTER (WHERE is_completed) AS customers\nFROM (\nSELECT o.order_id, o.order_date, o.customer_id, o.quantity, o.order_status, o.payment_method,\n       (o.order_status <> 'Cancelled') AS is_completed,\n       DATE_TRUNC('week', o.order_date)::date AS week,\n       DATE_TRUNC('month', o.order_date)::date AS month,\n       p.product_name, p.category, p.subcategory, p.brand,\n       c.state, c.city, c.gender, c.customer_segment AS membership_tier,\n       COALESCE(r.rfm_segment, 'No Orders') AS rfm_segment,\n       COALESCE(k.risk_tier, 'Never Purchased') AS risk_tier,\n       o.quantity * p.selling_price * (1 - o.discount) AS revenue,\n       o.quantity * p.unit_cost AS cost,\n       COALESCE(rt.refund, 0) AS refund,\n       (rt.order_id IS NOT NULL) AS is_returned\nFROM orders o\nJOIN products p ON p.product_id = o.product_id\nJOIN customers c ON c.customer_id = o.customer_id\nLEFT JOIN customer_rfm r ON r.customer_id = c.customer_id\nLEFT JOIN customer_risk k ON k.customer_id = c.customer_id\nLEFT JOIN (SELECT order_id, SUM(refund_amount) AS refund FROM returns GROUP BY order_id) rt ON rt.order_id = o.order_id\n) f\nWHERE order_date >= CAST(:date_from AS date) AND order_date <= CAST(:date_to AS date)\nORDER BY customers DESC NULLS LAST\nLIMIT 50"
+   ],
+   "seconds": 16.7,
+   "prompt_tokens": 4065,
+   "completion_tokens": 63,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "kpi_return_rate",
+   "group": "kpi",
+   "split": "dev",
+   "question": "What is the return rate?",
+   "answer": "The return rate is 6.35%.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT 100.0 * COUNT(DISTINCT order_id) FILTER (WHERE is_completed AND is_returned) / NULLIF(COUNT(DISTINCT order_id) FILTER (WHERE is_completed), 0) AS return_rate_pct\nFROM (\nSELECT o.order_id, o.order_date, o.customer_id, o.quantity, o.order_status, o.payment_method,\n       (o.order_status <> 'Cancelled') AS is_completed,\n       DATE_TRUNC('week', o.order_date)::date AS week,\n       DATE_TRUNC('month', o.order_date)::date AS month,\n       p.product_name, p.category, p.subcategory, p.brand,\n       c.state, c.city, c.gender, c.customer_segment AS membership_tier,\n       COALESCE(r.rfm_segment, 'No Orders') AS rfm_segment,\n       COALESCE(k.risk_tier, 'Never Purchased') AS risk_tier,\n       o.quantity * p.selling_price * (1 - o.discount) AS revenue,\n       o.quantity * p.unit_cost AS cost,\n       COALESCE(rt.refund, 0) AS refund,\n       (rt.order_id IS NOT NULL) AS is_returned\nFROM orders o\nJOIN products p ON p.product_id = o.product_id\nJOIN customers c ON c.customer_id = o.customer_id\nLEFT JOIN customer_rfm r ON r.customer_id = c.customer_id\nLEFT JOIN customer_risk k ON k.customer_id = c.customer_id\nLEFT JOIN (SELECT order_id, SUM(refund_amount) AS refund FROM returns GROUP BY order_id) rt ON rt.order_id = o.order_id\n) f\nWHERE order_date >= CAST(:date_from AS date) AND order_date <= CAST(:date_to AS date)\nORDER BY return_rate_pct DESC NULLS LAST\nLIMIT 50"
+   ],
+   "seconds": 17.3,
+   "prompt_tokens": 4065,
+   "completion_tokens": 65,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "kpi_refunds",
+   "group": "kpi",
+   "split": "dev",
+   "question": "How much money was refunded in total?",
+   "answer": "The total amount refunded is \u20b94,703,494.67.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT COALESCE(SUM(refund) FILTER (WHERE is_completed), 0) AS refunds\nFROM (\nSELECT o.order_id, o.order_date, o.customer_id, o.quantity, o.order_status, o.payment_method,\n       (o.order_status <> 'Cancelled') AS is_completed,\n       DATE_TRUNC('week', o.order_date)::date AS week,\n       DATE_TRUNC('month', o.order_date)::date AS month,\n       p.product_name, p.category, p.subcategory, p.brand,\n       c.state, c.city, c.gender, c.customer_segment AS membership_tier,\n       COALESCE(r.rfm_segment, 'No Orders') AS rfm_segment,\n       COALESCE(k.risk_tier, 'Never Purchased') AS risk_tier,\n       o.quantity * p.selling_price * (1 - o.discount) AS revenue,\n       o.quantity * p.unit_cost AS cost,\n       COALESCE(rt.refund, 0) AS refund,\n       (rt.order_id IS NOT NULL) AS is_returned\nFROM orders o\nJOIN products p ON p.product_id = o.product_id\nJOIN customers c ON c.customer_id = o.customer_id\nLEFT JOIN customer_rfm r ON r.customer_id = c.customer_id\nLEFT JOIN customer_risk k ON k.customer_id = c.customer_id\nLEFT JOIN (SELECT order_id, SUM(refund_amount) AS refund FROM returns GROUP BY order_id) rt ON rt.order_id = o.order_id\n) f\nWHERE order_date >= CAST(:date_from AS date) AND order_date <= CAST(:date_to AS date)\nORDER BY refunds DESC NULLS LAST\nLIMIT 50"
+   ],
+   "seconds": 18.7,
+   "prompt_tokens": 4075,
+   "completion_tokens": 73,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "kpi_net_rev",
+   "group": "kpi",
+   "split": "dev",
+   "question": "What is net revenue after refunds?",
+   "answer": "The net revenue after refunds is \u20b966,730,708.04.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT (COALESCE(SUM(revenue) FILTER (WHERE is_completed), 0)) - (COALESCE(SUM(refund) FILTER (WHERE is_completed), 0)) AS net_revenue\nFROM (\nSELECT o.order_id, o.order_date, o.customer_id, o.quantity, o.order_status, o.payment_method,\n       (o.order_status <> 'Cancelled') AS is_completed,\n       DATE_TRUNC('week', o.order_date)::date AS week,\n       DATE_TRUNC('month', o.order_date)::date AS month,\n       p.product_name, p.category, p.subcategory, p.brand,\n       c.state, c.city, c.gender, c.customer_segment AS membership_tier,\n       COALESCE(r.rfm_segment, 'No Orders') AS rfm_segment,\n       COALESCE(k.risk_tier, 'Never Purchased') AS risk_tier,\n       o.quantity * p.selling_price * (1 - o.discount) AS revenue,\n       o.quantity * p.unit_cost AS cost,\n       COALESCE(rt.refund, 0) AS refund,\n       (rt.order_id IS NOT NULL) AS is_returned\nFROM orders o\nJOIN products p ON p.product_id = o.product_id\nJOIN customers c ON c.customer_id = o.customer_id\nLEFT JOIN customer_rfm r ON r.customer_id = c.customer_id\nLEFT JOIN customer_risk k ON k.customer_id = c.customer_id\nLEFT JOIN (SELECT order_id, SUM(refund_amount) AS refund FROM returns GROUP BY order_id) rt ON rt.order_id = o.order_id\n) f\nWHERE order_date >= CAST(:date_from AS date) AND order_date <= CAST(:date_to AS date)\nORDER BY net_revenue DESC NULLS LAST\nLIMIT 50"
+   ],
+   "seconds": 19.6,
+   "prompt_tokens": 4076,
+   "completion_tokens": 76,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "kpi_cancelled",
+   "group": "kpi",
+   "split": "dev",
+   "question": "How many orders were cancelled?",
+   "answer": "The number of cancelled orders is 309.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT COUNT(DISTINCT order_id) FILTER (WHERE NOT is_completed) AS cancelled_orders\nFROM (\nSELECT o.order_id, o.order_date, o.customer_id, o.quantity, o.order_status, o.payment_method,\n       (o.order_status <> 'Cancelled') AS is_completed,\n       DATE_TRUNC('week', o.order_date)::date AS week,\n       DATE_TRUNC('month', o.order_date)::date AS month,\n       p.product_name, p.category, p.subcategory, p.brand,\n       c.state, c.city, c.gender, c.customer_segment AS membership_tier,\n       COALESCE(r.rfm_segment, 'No Orders') AS rfm_segment,\n       COALESCE(k.risk_tier, 'Never Purchased') AS risk_tier,\n       o.quantity * p.selling_price * (1 - o.discount) AS revenue,\n       o.quantity * p.unit_cost AS cost,\n       COALESCE(rt.refund, 0) AS refund,\n       (rt.order_id IS NOT NULL) AS is_returned\nFROM orders o\nJOIN products p ON p.product_id = o.product_id\nJOIN customers c ON c.customer_id = o.customer_id\nLEFT JOIN customer_rfm r ON r.customer_id = c.customer_id\nLEFT JOIN customer_risk k ON k.customer_id = c.customer_id\nLEFT JOIN (SELECT order_id, SUM(refund_amount) AS refund FROM returns GROUP BY order_id) rt ON rt.order_id = o.order_id\n) f\nWHERE order_date >= CAST(:date_from AS date) AND order_date <= CAST(:date_to AS date)\nORDER BY cancelled_orders DESC NULLS LAST\nLIMIT 50"
+   ],
+   "seconds": 16.8,
+   "prompt_tokens": 4062,
+   "completion_tokens": 65,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "kpi_units",
+   "group": "kpi",
+   "split": "dev",
+   "question": "How many units have we sold?",
+   "answer": "We have sold a total of 9,356 units.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT COALESCE(SUM(quantity) FILTER (WHERE is_completed), 0) AS units_sold\nFROM (\nSELECT o.order_id, o.order_date, o.customer_id, o.quantity, o.order_status, o.payment_method,\n       (o.order_status <> 'Cancelled') AS is_completed,\n       DATE_TRUNC('week', o.order_date)::date AS week,\n       DATE_TRUNC('month', o.order_date)::date AS month,\n       p.product_name, p.category, p.subcategory, p.brand,\n       c.state, c.city, c.gender, c.customer_segment AS membership_tier,\n       COALESCE(r.rfm_segment, 'No Orders') AS rfm_segment,\n       COALESCE(k.risk_tier, 'Never Purchased') AS risk_tier,\n       o.quantity * p.selling_price * (1 - o.discount) AS revenue,\n       o.quantity * p.unit_cost AS cost,\n       COALESCE(rt.refund, 0) AS refund,\n       (rt.order_id IS NOT NULL) AS is_returned\nFROM orders o\nJOIN products p ON p.product_id = o.product_id\nJOIN customers c ON c.customer_id = o.customer_id\nLEFT JOIN customer_rfm r ON r.customer_id = c.customer_id\nLEFT JOIN customer_risk k ON k.customer_id = c.customer_id\nLEFT JOIN (SELECT order_id, SUM(refund_amount) AS refund FROM returns GROUP BY order_id) rt ON rt.order_id = o.order_id\n) f\nWHERE order_date >= CAST(:date_from AS date) AND order_date <= CAST(:date_to AS date)\nORDER BY units_sold DESC NULLS LAST\nLIMIT 50"
+   ],
+   "seconds": 16.9,
+   "prompt_tokens": 4065,
+   "completion_tokens": 68,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "kpi_clv",
+   "group": "kpi",
+   "split": "dev",
+   "question": "What is the average customer lifetime value?",
+   "answer": "The average customer lifetime value is \u20b939,685.67.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT (COALESCE(SUM(revenue) FILTER (WHERE is_completed), 0)) / NULLIF(COUNT(DISTINCT customer_id) FILTER (WHERE is_completed), 0) AS clv\nFROM (\nSELECT o.order_id, o.order_date, o.customer_id, o.quantity, o.order_status, o.payment_method,\n       (o.order_status <> 'Cancelled') AS is_completed,\n       DATE_TRUNC('week', o.order_date)::date AS week,\n       DATE_TRUNC('month', o.order_date)::date AS month,\n       p.product_name, p.category, p.subcategory, p.brand,\n       c.state, c.city, c.gender, c.customer_segment AS membership_tier,\n       COALESCE(r.rfm_segment, 'No Orders') AS rfm_segment,\n       COALESCE(k.risk_tier, 'Never Purchased') AS risk_tier,\n       o.quantity * p.selling_price * (1 - o.discount) AS revenue,\n       o.quantity * p.unit_cost AS cost,\n       COALESCE(rt.refund, 0) AS refund,\n       (rt.order_id IS NOT NULL) AS is_returned\nFROM orders o\nJOIN products p ON p.product_id = o.product_id\nJOIN customers c ON c.customer_id = o.customer_id\nLEFT JOIN customer_rfm r ON r.customer_id = c.customer_id\nLEFT JOIN customer_risk k ON k.customer_id = c.customer_id\nLEFT JOIN (SELECT order_id, SUM(refund_amount) AS refund FROM returns GROUP BY order_id) rt ON rt.order_id = o.order_id\n) f\nWHERE order_date >= CAST(:date_from AS date) AND order_date <= CAST(:date_to AS date)\nORDER BY clv DESC NULLS LAST\nLIMIT 50"
+   ],
+   "seconds": 17.8,
+   "prompt_tokens": 4072,
+   "completion_tokens": 71,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "rank_top_cat",
+   "group": "breakdown",
+   "split": "dev",
+   "question": "Which product category generates the most revenue, and how much?",
+   "answer": "The product category that generates the most revenue is Electronics, with a total revenue of \u20b954,036,430.87.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [
+     true
+    ],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric",
+    "query_metric"
+   ],
+   "tool_errors": 1,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT category AS category, COALESCE(SUM(revenue) FILTER (WHERE is_completed), 0) AS revenue\nFROM (\nSELECT o.order_id, o.order_date, o.customer_id, o.quantity, o.order_status, o.payment_method,\n       (o.order_status <> 'Cancelled') AS is_completed,\n       DATE_TRUNC('week', o.order_date)::date AS week,\n       DATE_TRUNC('month', o.order_date)::date AS month,\n       p.product_name, p.category, p.subcategory, p.brand,\n       c.state, c.city, c.gender, c.customer_segment AS membership_tier,\n       COALESCE(r.rfm_segment, 'No Orders') AS rfm_segment,\n       COALESCE(k.risk_tier, 'Never Purchased') AS risk_tier,\n       o.quantity * p.selling_price * (1 - o.discount) AS revenue,\n       o.quantity * p.unit_cost AS cost,\n       COALESCE(rt.refund, 0) AS refund,\n       (rt.order_id IS NOT NULL) AS is_returned\nFROM orders o\nJOIN products p ON p.product_id = o.product_id\nJOIN customers c ON c.customer_id = o.customer_id\nLEFT JOIN customer_rfm r ON r.customer_id = c.customer_id\nLEFT JOIN customer_risk k ON k.customer_id = c.customer_id\nLEFT JOIN (SELECT order_id, SUM(refund_amount) AS refund FROM returns GROUP BY order_id) rt ON rt.order_id = o.order_id\n) f\nGROUP BY 1\nORDER BY revenue DESC NULLS LAST\nLIMIT 1"
+   ],
+   "seconds": 28.6,
+   "prompt_tokens": 6195,
+   "completion_tokens": 110,
+   "llm_calls": 3,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "rank_low_cat",
+   "group": "breakdown",
+   "split": "dev",
+   "question": "Which category has the lowest revenue?",
+   "answer": "The category with the lowest revenue is **Beauty** with \u20b91,279,532.70.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [
+     true
+    ],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT category AS category, COALESCE(SUM(revenue) FILTER (WHERE is_completed), 0) AS revenue\nFROM (\nSELECT o.order_id, o.order_date, o.customer_id, o.quantity, o.order_status, o.payment_method,\n       (o.order_status <> 'Cancelled') AS is_completed,\n       DATE_TRUNC('week', o.order_date)::date AS week,\n       DATE_TRUNC('month', o.order_date)::date AS month,\n       p.product_name, p.category, p.subcategory, p.brand,\n       c.state, c.city, c.gender, c.customer_segment AS membership_tier,\n       COALESCE(r.rfm_segment, 'No Orders') AS rfm_segment,\n       COALESCE(k.risk_tier, 'Never Purchased') AS risk_tier,\n       o.quantity * p.selling_price * (1 - o.discount) AS revenue,\n       o.quantity * p.unit_cost AS cost,\n       COALESCE(rt.refund, 0) AS refund,\n       (rt.order_id IS NOT NULL) AS is_returned\nFROM orders o\nJOIN products p ON p.product_id = o.product_id\nJOIN customers c ON c.customer_id = o.customer_id\nLEFT JOIN customer_rfm r ON r.customer_id = c.customer_id\nLEFT JOIN customer_risk k ON k.customer_id = c.customer_id\nLEFT JOIN (SELECT order_id, SUM(refund_amount) AS refund FROM returns GROUP BY order_id) rt ON rt.order_id = o.order_id\n) f\nGROUP BY 1\nORDER BY revenue ASC NULLS LAST\nLIMIT 50"
+   ],
+   "seconds": 19.6,
+   "prompt_tokens": 4146,
+   "completion_tokens": 67,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "rank_top3_products",
+   "group": "breakdown",
+   "split": "dev",
+   "question": "What are the top 3 products by revenue?",
+   "answer": "The top 3 products by revenue are:\n1. Dell Mobiles Incidunt with \u20b95,113,478.86\n2. Samsung Laptops Vel with \u20b94,865,668.78\n3. Apple Laptops Eaque with \u20b94,073,770.88",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [],
+    "entities": [
+     true,
+     true,
+     true
+    ],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric",
+    "query_metric"
+   ],
+   "tool_errors": 1,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT product_name AS product_name, COALESCE(SUM(revenue) FILTER (WHERE is_completed), 0) AS revenue\nFROM (\nSELECT o.order_id, o.order_date, o.customer_id, o.quantity, o.order_status, o.payment_method,\n       (o.order_status <> 'Cancelled') AS is_completed,\n       DATE_TRUNC('week', o.order_date)::date AS week,\n       DATE_TRUNC('month', o.order_date)::date AS month,\n       p.product_name, p.category, p.subcategory, p.brand,\n       c.state, c.city, c.gender, c.customer_segment AS membership_tier,\n       COALESCE(r.rfm_segment, 'No Orders') AS rfm_segment,\n       COALESCE(k.risk_tier, 'Never Purchased') AS risk_tier,\n       o.quantity * p.selling_price * (1 - o.discount) AS revenue,\n       o.quantity * p.unit_cost AS cost,\n       COALESCE(rt.refund, 0) AS refund,\n       (rt.order_id IS NOT NULL) AS is_returned\nFROM orders o\nJOIN products p ON p.product_id = o.product_id\nJOIN customers c ON c.customer_id = o.customer_id\nLEFT JOIN customer_rfm r ON r.customer_id = c.customer_id\nLEFT JOIN customer_risk k ON k.customer_id = c.customer_id\nLEFT JOIN (SELECT order_id, SUM(refund_amount) AS refund FROM returns GROUP BY order_id) rt ON rt.order_id = o.order_id\n) f\nGROUP BY 1\nORDER BY revenue DESC NULLS LAST\nLIMIT 3"
+   ],
+   "seconds": 36.9,
+   "prompt_tokens": 6237,
+   "completion_tokens": 154,
+   "llm_calls": 3,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "rank_top_state",
+   "group": "breakdown",
+   "split": "dev",
+   "question": "Which state brings in the most revenue?",
+   "answer": "The state that brings in the most revenue is Maharashtra, with a total revenue of \u20b98,130,167.21.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [
+     true
+    ],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric",
+    "query_metric"
+   ],
+   "tool_errors": 1,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT state AS state, COALESCE(SUM(revenue) FILTER (WHERE is_completed), 0) AS revenue\nFROM (\nSELECT o.order_id, o.order_date, o.customer_id, o.quantity, o.order_status, o.payment_method,\n       (o.order_status <> 'Cancelled') AS is_completed,\n       DATE_TRUNC('week', o.order_date)::date AS week,\n       DATE_TRUNC('month', o.order_date)::date AS month,\n       p.product_name, p.category, p.subcategory, p.brand,\n       c.state, c.city, c.gender, c.customer_segment AS membership_tier,\n       COALESCE(r.rfm_segment, 'No Orders') AS rfm_segment,\n       COALESCE(k.risk_tier, 'Never Purchased') AS risk_tier,\n       o.quantity * p.selling_price * (1 - o.discount) AS revenue,\n       o.quantity * p.unit_cost AS cost,\n       COALESCE(rt.refund, 0) AS refund,\n       (rt.order_id IS NOT NULL) AS is_returned\nFROM orders o\nJOIN products p ON p.product_id = o.product_id\nJOIN customers c ON c.customer_id = o.customer_id\nLEFT JOIN customer_rfm r ON r.customer_id = c.customer_id\nLEFT JOIN customer_risk k ON k.customer_id = c.customer_id\nLEFT JOIN (SELECT order_id, SUM(refund_amount) AS refund FROM returns GROUP BY order_id) rt ON rt.order_id = o.order_id\n) f\nGROUP BY 1\nORDER BY revenue DESC NULLS LAST\nLIMIT 1"
+   ],
+   "seconds": 27.9,
+   "prompt_tokens": 6183,
+   "completion_tokens": 109,
+   "llm_calls": 3,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "rank_pay_method",
+   "group": "breakdown",
+   "split": "dev",
+   "question": "Which payment method is used for the most orders and how many orders is that?",
+   "answer": "The payment method used for the most orders is Credit Card, with a total of 979 orders.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [
+     true
+    ],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric",
+    "query_metric",
+    "query_metric"
+   ],
+   "tool_errors": 2,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT payment_method AS payment_method, COUNT(DISTINCT order_id) FILTER (WHERE is_completed) AS orders\nFROM (\nSELECT o.order_id, o.order_date, o.customer_id, o.quantity, o.order_status, o.payment_method,\n       (o.order_status <> 'Cancelled') AS is_completed,\n       DATE_TRUNC('week', o.order_date)::date AS week,\n       DATE_TRUNC('month', o.order_date)::date AS month,\n       p.product_name, p.category, p.subcategory, p.brand,\n       c.state, c.city, c.gender, c.customer_segment AS membership_tier,\n       COALESCE(r.rfm_segment, 'No Orders') AS rfm_segment,\n       COALESCE(k.risk_tier, 'Never Purchased') AS risk_tier,\n       o.quantity * p.selling_price * (1 - o.discount) AS revenue,\n       o.quantity * p.unit_cost AS cost,\n       COALESCE(rt.refund, 0) AS refund,\n       (rt.order_id IS NOT NULL) AS is_returned\nFROM orders o\nJOIN products p ON p.product_id = o.product_id\nJOIN customers c ON c.customer_id = o.customer_id\nLEFT JOIN customer_rfm r ON r.customer_id = c.customer_id\nLEFT JOIN customer_risk k ON k.customer_id = c.customer_id\nLEFT JOIN (SELECT order_id, SUM(refund_amount) AS refund FROM returns GROUP BY order_id) rt ON rt.order_id = o.order_id\n) f\nGROUP BY 1\nORDER BY orders DESC NULLS LAST\nLIMIT 1"
+   ],
+   "seconds": 42.1,
+   "prompt_tokens": 8616,
+   "completion_tokens": 138,
+   "llm_calls": 4,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "rank_margin_cat",
+   "group": "breakdown",
+   "split": "dev",
+   "question": "Which category has the highest profit margin percentage?",
+   "answer": "The category with the highest profit margin percentage is Electronics, with a margin of 30.55%.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [
+     true
+    ],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric",
+    "query_metric"
+   ],
+   "tool_errors": 1,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT category AS category, 100.0 * ((COALESCE(SUM(revenue) FILTER (WHERE is_completed), 0)) - (COALESCE(SUM(cost) FILTER (WHERE is_completed), 0))) / NULLIF(COALESCE(SUM(revenue) FILTER (WHERE is_completed), 0), 0) AS margin_pct\nFROM (\nSELECT o.order_id, o.order_date, o.customer_id, o.quantity, o.order_status, o.payment_method,\n       (o.order_status <> 'Cancelled') AS is_completed,\n       DATE_TRUNC('week', o.order_date)::date AS week,\n       DATE_TRUNC('month', o.order_date)::date AS month,\n       p.product_name, p.category, p.subcategory, p.brand,\n       c.state, c.city, c.gender, c.customer_segment AS membership_tier,\n       COALESCE(r.rfm_segment, 'No Orders') AS rfm_segment,\n       COALESCE(k.risk_tier, 'Never Purchased') AS risk_tier,\n       o.quantity * p.selling_price * (1 - o.discount) AS revenue,\n       o.quantity * p.unit_cost AS cost,\n       COALESCE(rt.refund, 0) AS refund,\n       (rt.order_id IS NOT NULL) AS is_returned\nFROM orders o\nJOIN products p ON p.product_id = o.product_id\nJOIN customers c ON c.customer_id = o.customer_id\nLEFT JOIN customer_rfm r ON r.customer_id = c.customer_id\nLEFT JOIN customer_risk k ON k.customer_id = c.customer_id\nLEFT JOIN (SELECT order_id, SUM(refund_amount) AS refund FROM returns GROUP BY order_id) rt ON rt.order_id = o.order_id\n) f\nGROUP BY 1\nORDER BY margin_pct DESC NULLS LAST\nLIMIT 1"
+   ],
+   "seconds": 30.7,
+   "prompt_tokens": 6179,
+   "completion_tokens": 101,
+   "llm_calls": 3,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "filter_electronics_rev",
+   "group": "breakdown",
+   "split": "dev",
+   "question": "What is the revenue from the Electronics category?",
+   "answer": "The revenue from the Electronics category is \u20b954,036,430.87.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT COALESCE(SUM(revenue) FILTER (WHERE is_completed), 0) AS revenue\nFROM (\nSELECT o.order_id, o.order_date, o.customer_id, o.quantity, o.order_status, o.payment_method,\n       (o.order_status <> 'Cancelled') AS is_completed,\n       DATE_TRUNC('week', o.order_date)::date AS week,\n       DATE_TRUNC('month', o.order_date)::date AS month,\n       p.product_name, p.category, p.subcategory, p.brand,\n       c.state, c.city, c.gender, c.customer_segment AS membership_tier,\n       COALESCE(r.rfm_segment, 'No Orders') AS rfm_segment,\n       COALESCE(k.risk_tier, 'Never Purchased') AS risk_tier,\n       o.quantity * p.selling_price * (1 - o.discount) AS revenue,\n       o.quantity * p.unit_cost AS cost,\n       COALESCE(rt.refund, 0) AS refund,\n       (rt.order_id IS NOT NULL) AS is_returned\nFROM orders o\nJOIN products p ON p.product_id = o.product_id\nJOIN customers c ON c.customer_id = o.customer_id\nLEFT JOIN customer_rfm r ON r.customer_id = c.customer_id\nLEFT JOIN customer_risk k ON k.customer_id = c.customer_id\nLEFT JOIN (SELECT order_id, SUM(refund_amount) AS refund FROM returns GROUP BY order_id) rt ON rt.order_id = o.order_id\n) f\nWHERE LOWER(category::text) IN (LOWER(:f0_0))\nORDER BY revenue DESC NULLS LAST\nLIMIT 50"
+   ],
+   "seconds": 16.9,
+   "prompt_tokens": 4058,
+   "completion_tokens": 56,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "filter_electronics_ret",
+   "group": "breakdown",
+   "split": "dev",
+   "question": "What is the return rate for Electronics orders?",
+   "answer": "The return rate for Electronics orders is 5.68%.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT category AS category, 100.0 * COUNT(DISTINCT order_id) FILTER (WHERE is_completed AND is_returned) / NULLIF(COUNT(DISTINCT order_id) FILTER (WHERE is_completed), 0) AS return_rate_pct\nFROM (\nSELECT o.order_id, o.order_date, o.customer_id, o.quantity, o.order_status, o.payment_method,\n       (o.order_status <> 'Cancelled') AS is_completed,\n       DATE_TRUNC('week', o.order_date)::date AS week,\n       DATE_TRUNC('month', o.order_date)::date AS month,\n       p.product_name, p.category, p.subcategory, p.brand,\n       c.state, c.city, c.gender, c.customer_segment AS membership_tier,\n       COALESCE(r.rfm_segment, 'No Orders') AS rfm_segment,\n       COALESCE(k.risk_tier, 'Never Purchased') AS risk_tier,\n       o.quantity * p.selling_price * (1 - o.discount) AS revenue,\n       o.quantity * p.unit_cost AS cost,\n       COALESCE(rt.refund, 0) AS refund,\n       (rt.order_id IS NOT NULL) AS is_returned\nFROM orders o\nJOIN products p ON p.product_id = o.product_id\nJOIN customers c ON c.customer_id = o.customer_id\nLEFT JOIN customer_rfm r ON r.customer_id = c.customer_id\nLEFT JOIN customer_risk k ON k.customer_id = c.customer_id\nLEFT JOIN (SELECT order_id, SUM(refund_amount) AS refund FROM returns GROUP BY order_id) rt ON rt.order_id = o.order_id\n) f\nWHERE LOWER(category::text) IN (LOWER(:f0_0))\nGROUP BY 1\nORDER BY return_rate_pct DESC NULLS LAST\nLIMIT 50"
+   ],
+   "seconds": 16.3,
+   "prompt_tokens": 4062,
+   "completion_tokens": 55,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "filter_upi",
+   "group": "breakdown",
+   "split": "dev",
+   "question": "How many orders were paid by UPI?",
+   "answer": "The number of orders paid by UPI is 942.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT COUNT(DISTINCT order_id) FILTER (WHERE is_completed) AS orders\nFROM (\nSELECT o.order_id, o.order_date, o.customer_id, o.quantity, o.order_status, o.payment_method,\n       (o.order_status <> 'Cancelled') AS is_completed,\n       DATE_TRUNC('week', o.order_date)::date AS week,\n       DATE_TRUNC('month', o.order_date)::date AS month,\n       p.product_name, p.category, p.subcategory, p.brand,\n       c.state, c.city, c.gender, c.customer_segment AS membership_tier,\n       COALESCE(r.rfm_segment, 'No Orders') AS rfm_segment,\n       COALESCE(k.risk_tier, 'Never Purchased') AS risk_tier,\n       o.quantity * p.selling_price * (1 - o.discount) AS revenue,\n       o.quantity * p.unit_cost AS cost,\n       COALESCE(rt.refund, 0) AS refund,\n       (rt.order_id IS NOT NULL) AS is_returned\nFROM orders o\nJOIN products p ON p.product_id = o.product_id\nJOIN customers c ON c.customer_id = o.customer_id\nLEFT JOIN customer_rfm r ON r.customer_id = c.customer_id\nLEFT JOIN customer_risk k ON k.customer_id = c.customer_id\nLEFT JOIN (SELECT order_id, SUM(refund_amount) AS refund FROM returns GROUP BY order_id) rt ON rt.order_id = o.order_id\n) f\nWHERE LOWER(payment_method::text) IN (LOWER(:f0_0)) AND order_date >= CAST(:date_from AS date) AND order_date <= CAST(:date_to AS date)\nORDER BY orders DESC NULLS LAST\nLIMIT 50"
+   ],
+   "seconds": 21.1,
+   "prompt_tokens": 4074,
+   "completion_tokens": 78,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "filter_vip",
+   "group": "breakdown",
+   "split": "dev",
+   "question": "What revenue came from VIP membership customers?",
+   "answer": "Revenue from VIP membership customers is \u20b93,478,767.84.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT COALESCE(SUM(revenue) FILTER (WHERE is_completed), 0) AS revenue\nFROM (\nSELECT o.order_id, o.order_date, o.customer_id, o.quantity, o.order_status, o.payment_method,\n       (o.order_status <> 'Cancelled') AS is_completed,\n       DATE_TRUNC('week', o.order_date)::date AS week,\n       DATE_TRUNC('month', o.order_date)::date AS month,\n       p.product_name, p.category, p.subcategory, p.brand,\n       c.state, c.city, c.gender, c.customer_segment AS membership_tier,\n       COALESCE(r.rfm_segment, 'No Orders') AS rfm_segment,\n       COALESCE(k.risk_tier, 'Never Purchased') AS risk_tier,\n       o.quantity * p.selling_price * (1 - o.discount) AS revenue,\n       o.quantity * p.unit_cost AS cost,\n       COALESCE(rt.refund, 0) AS refund,\n       (rt.order_id IS NOT NULL) AS is_returned\nFROM orders o\nJOIN products p ON p.product_id = o.product_id\nJOIN customers c ON c.customer_id = o.customer_id\nLEFT JOIN customer_rfm r ON r.customer_id = c.customer_id\nLEFT JOIN customer_risk k ON k.customer_id = c.customer_id\nLEFT JOIN (SELECT order_id, SUM(refund_amount) AS refund FROM returns GROUP BY order_id) rt ON rt.order_id = o.order_id\n) f\nWHERE LOWER(membership_tier::text) IN (LOWER(:f0_0))\nORDER BY revenue DESC NULLS LAST\nLIMIT 50"
+   ],
+   "seconds": 16.2,
+   "prompt_tokens": 4056,
+   "completion_tokens": 55,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "filter_tiers",
+   "group": "breakdown",
+   "split": "dev",
+   "question": "How many active customers are in each membership tier?",
+   "answer": "The number of active customers in each membership tier is as follows:  \n- Regular: 1,279 customers  \n- Premium: 419 customers  \n- VIP: 102 customers",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true,
+     true,
+     true
+    ],
+    "entities": [
+     true,
+     true,
+     true
+    ],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT membership_tier AS membership_tier, COUNT(DISTINCT customer_id) FILTER (WHERE is_completed) AS customers\nFROM (\nSELECT o.order_id, o.order_date, o.customer_id, o.quantity, o.order_status, o.payment_method,\n       (o.order_status <> 'Cancelled') AS is_completed,\n       DATE_TRUNC('week', o.order_date)::date AS week,\n       DATE_TRUNC('month', o.order_date)::date AS month,\n       p.product_name, p.category, p.subcategory, p.brand,\n       c.state, c.city, c.gender, c.customer_segment AS membership_tier,\n       COALESCE(r.rfm_segment, 'No Orders') AS rfm_segment,\n       COALESCE(k.risk_tier, 'Never Purchased') AS risk_tier,\n       o.quantity * p.selling_price * (1 - o.discount) AS revenue,\n       o.quantity * p.unit_cost AS cost,\n       COALESCE(rt.refund, 0) AS refund,\n       (rt.order_id IS NOT NULL) AS is_returned\nFROM orders o\nJOIN products p ON p.product_id = o.product_id\nJOIN customers c ON c.customer_id = o.customer_id\nLEFT JOIN customer_rfm r ON r.customer_id = c.customer_id\nLEFT JOIN customer_risk k ON k.customer_id = c.customer_id\nLEFT JOIN (SELECT order_id, SUM(refund_amount) AS refund FROM returns GROUP BY order_id) rt ON rt.order_id = o.order_id\n) f\nGROUP BY 1\nORDER BY customers DESC NULLS LAST\nLIMIT 50"
+   ],
+   "seconds": 21.5,
+   "prompt_tokens": 4069,
+   "completion_tokens": 73,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "filter_beauty_units",
+   "group": "breakdown",
+   "split": "dev",
+   "question": "How many units of Beauty products were sold?",
+   "answer": "1457 units of Beauty products were sold.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT COALESCE(SUM(quantity) FILTER (WHERE is_completed), 0) AS units_sold\nFROM (\nSELECT o.order_id, o.order_date, o.customer_id, o.quantity, o.order_status, o.payment_method,\n       (o.order_status <> 'Cancelled') AS is_completed,\n       DATE_TRUNC('week', o.order_date)::date AS week,\n       DATE_TRUNC('month', o.order_date)::date AS month,\n       p.product_name, p.category, p.subcategory, p.brand,\n       c.state, c.city, c.gender, c.customer_segment AS membership_tier,\n       COALESCE(r.rfm_segment, 'No Orders') AS rfm_segment,\n       COALESCE(k.risk_tier, 'Never Purchased') AS risk_tier,\n       o.quantity * p.selling_price * (1 - o.discount) AS revenue,\n       o.quantity * p.unit_cost AS cost,\n       COALESCE(rt.refund, 0) AS refund,\n       (rt.order_id IS NOT NULL) AS is_returned\nFROM orders o\nJOIN products p ON p.product_id = o.product_id\nJOIN customers c ON c.customer_id = o.customer_id\nLEFT JOIN customer_rfm r ON r.customer_id = c.customer_id\nLEFT JOIN customer_risk k ON k.customer_id = c.customer_id\nLEFT JOIN (SELECT order_id, SUM(refund_amount) AS refund FROM returns GROUP BY order_id) rt ON rt.order_id = o.order_id\n) f\nWHERE LOWER(category::text) IN (LOWER(:f0_0))\nORDER BY units_sold DESC NULLS LAST\nLIMIT 50"
+   ],
+   "seconds": 14.5,
+   "prompt_tokens": 4048,
+   "completion_tokens": 44,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "filter_delivered",
+   "group": "breakdown",
+   "split": "dev",
+   "question": "How many orders have been delivered?",
+   "answer": "The number of delivered orders is 3,594.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric",
+    "query_metric"
+   ],
+   "tool_errors": 1,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT COUNT(DISTINCT order_id) FILTER (WHERE is_completed) AS orders\nFROM (\nSELECT o.order_id, o.order_date, o.customer_id, o.quantity, o.order_status, o.payment_method,\n       (o.order_status <> 'Cancelled') AS is_completed,\n       DATE_TRUNC('week', o.order_date)::date AS week,\n       DATE_TRUNC('month', o.order_date)::date AS month,\n       p.product_name, p.category, p.subcategory, p.brand,\n       c.state, c.city, c.gender, c.customer_segment AS membership_tier,\n       COALESCE(r.rfm_segment, 'No Orders') AS rfm_segment,\n       COALESCE(k.risk_tier, 'Never Purchased') AS risk_tier,\n       o.quantity * p.selling_price * (1 - o.discount) AS revenue,\n       o.quantity * p.unit_cost AS cost,\n       COALESCE(rt.refund, 0) AS refund,\n       (rt.order_id IS NOT NULL) AS is_returned\nFROM orders o\nJOIN products p ON p.product_id = o.product_id\nJOIN customers c ON c.customer_id = o.customer_id\nLEFT JOIN customer_rfm r ON r.customer_id = c.customer_id\nLEFT JOIN customer_risk k ON k.customer_id = c.customer_id\nLEFT JOIN (SELECT order_id, SUM(refund_amount) AS refund FROM returns GROUP BY order_id) rt ON rt.order_id = o.order_id\n) f\nWHERE LOWER(order_status::text) IN (LOWER(:f0_0))\nORDER BY orders DESC NULLS LAST\nLIMIT 50"
+   ],
+   "seconds": 26.9,
+   "prompt_tokens": 6155,
+   "completion_tokens": 76,
+   "llm_calls": 3,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "time_mar26",
+   "group": "time",
+   "split": "dev",
+   "question": "What was the revenue in March 2026?",
+   "answer": "The revenue in March 2026 was \u20b95,491,632.00.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT month AS month, COALESCE(SUM(revenue) FILTER (WHERE is_completed), 0) AS revenue\nFROM (\nSELECT o.order_id, o.order_date, o.customer_id, o.quantity, o.order_status, o.payment_method,\n       (o.order_status <> 'Cancelled') AS is_completed,\n       DATE_TRUNC('week', o.order_date)::date AS week,\n       DATE_TRUNC('month', o.order_date)::date AS month,\n       p.product_name, p.category, p.subcategory, p.brand,\n       c.state, c.city, c.gender, c.customer_segment AS membership_tier,\n       COALESCE(r.rfm_segment, 'No Orders') AS rfm_segment,\n       COALESCE(k.risk_tier, 'Never Purchased') AS risk_tier,\n       o.quantity * p.selling_price * (1 - o.discount) AS revenue,\n       o.quantity * p.unit_cost AS cost,\n       COALESCE(rt.refund, 0) AS refund,\n       (rt.order_id IS NOT NULL) AS is_returned\nFROM orders o\nJOIN products p ON p.product_id = o.product_id\nJOIN customers c ON c.customer_id = o.customer_id\nLEFT JOIN customer_rfm r ON r.customer_id = c.customer_id\nLEFT JOIN customer_risk k ON k.customer_id = c.customer_id\nLEFT JOIN (SELECT order_id, SUM(refund_amount) AS refund FROM returns GROUP BY order_id) rt ON rt.order_id = o.order_id\n) f\nWHERE order_date >= CAST(:date_from AS date) AND order_date <= CAST(:date_to AS date)\nGROUP BY 1\nORDER BY month ASC NULLS LAST\nLIMIT 50"
+   ],
+   "seconds": 25.8,
+   "prompt_tokens": 4101,
+   "completion_tokens": 86,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "time_q1",
+   "group": "time",
+   "split": "dev",
+   "question": "What was total revenue from 1 January 2026 to 31 March 2026?",
+   "answer": "The total revenue from 1 January 2026 to 31 March 2026 was \u20b917,832,990.06.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT COALESCE(SUM(revenue) FILTER (WHERE is_completed), 0) AS revenue\nFROM (\nSELECT o.order_id, o.order_date, o.customer_id, o.quantity, o.order_status, o.payment_method,\n       (o.order_status <> 'Cancelled') AS is_completed,\n       DATE_TRUNC('week', o.order_date)::date AS week,\n       DATE_TRUNC('month', o.order_date)::date AS month,\n       p.product_name, p.category, p.subcategory, p.brand,\n       c.state, c.city, c.gender, c.customer_segment AS membership_tier,\n       COALESCE(r.rfm_segment, 'No Orders') AS rfm_segment,\n       COALESCE(k.risk_tier, 'Never Purchased') AS risk_tier,\n       o.quantity * p.selling_price * (1 - o.discount) AS revenue,\n       o.quantity * p.unit_cost AS cost,\n       COALESCE(rt.refund, 0) AS refund,\n       (rt.order_id IS NOT NULL) AS is_returned\nFROM orders o\nJOIN products p ON p.product_id = o.product_id\nJOIN customers c ON c.customer_id = o.customer_id\nLEFT JOIN customer_rfm r ON r.customer_id = c.customer_id\nLEFT JOIN customer_risk k ON k.customer_id = c.customer_id\nLEFT JOIN (SELECT order_id, SUM(refund_amount) AS refund FROM returns GROUP BY order_id) rt ON rt.order_id = o.order_id\n) f\nWHERE order_date >= CAST(:date_from AS date) AND order_date <= CAST(:date_to AS date)\nORDER BY revenue DESC NULLS LAST\nLIMIT 50"
+   ],
+   "seconds": 27.1,
+   "prompt_tokens": 4108,
+   "completion_tokens": 93,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "time_best_month",
+   "group": "time",
+   "split": "dev",
+   "question": "Which full calendar month between September 2025 and July 2026 had the highest revenue?",
+   "answer": "The full calendar month with the highest revenue between September 2025 and July 2026 was January 2026, with a revenue of \u20b97,026,688.38.",
+   "correct": true,
+   "exec_correct": false,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [
+     true
+    ],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric",
+    "query_metric"
+   ],
+   "tool_errors": 1,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT month AS month, COALESCE(SUM(revenue) FILTER (WHERE is_completed), 0) AS revenue\nFROM (\nSELECT o.order_id, o.order_date, o.customer_id, o.quantity, o.order_status, o.payment_method,\n       (o.order_status <> 'Cancelled') AS is_completed,\n       DATE_TRUNC('week', o.order_date)::date AS week,\n       DATE_TRUNC('month', o.order_date)::date AS month,\n       p.product_name, p.category, p.subcategory, p.brand,\n       c.state, c.city, c.gender, c.customer_segment AS membership_tier,\n       COALESCE(r.rfm_segment, 'No Orders') AS rfm_segment,\n       COALESCE(k.risk_tier, 'Never Purchased') AS risk_tier,\n       o.quantity * p.selling_price * (1 - o.discount) AS revenue,\n       o.quantity * p.unit_cost AS cost,\n       COALESCE(rt.refund, 0) AS refund,\n       (rt.order_id IS NOT NULL) AS is_returned\nFROM orders o\nJOIN products p ON p.product_id = o.product_id\nJOIN customers c ON c.customer_id = o.customer_id\nLEFT JOIN customer_rfm r ON r.customer_id = c.customer_id\nLEFT JOIN customer_risk k ON k.customer_id = c.customer_id\nLEFT JOIN (SELECT order_id, SUM(refund_amount) AS refund FROM returns GROUP BY order_id) rt ON rt.order_id = o.order_id\n) f\nGROUP BY 1\nORDER BY revenue DESC NULLS LAST\nLIMIT 1"
+   ],
+   "seconds": 38.9,
+   "prompt_tokens": 6235,
+   "completion_tokens": 127,
+   "llm_calls": 3,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "time_orders_jun",
+   "group": "time",
+   "split": "dev",
+   "question": "How many orders were placed in June 2026?",
+   "answer": "In June 2026, 359 orders were placed.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT month AS month, COUNT(DISTINCT order_id) FILTER (WHERE is_completed) AS orders\nFROM (\nSELECT o.order_id, o.order_date, o.customer_id, o.quantity, o.order_status, o.payment_method,\n       (o.order_status <> 'Cancelled') AS is_completed,\n       DATE_TRUNC('week', o.order_date)::date AS week,\n       DATE_TRUNC('month', o.order_date)::date AS month,\n       p.product_name, p.category, p.subcategory, p.brand,\n       c.state, c.city, c.gender, c.customer_segment AS membership_tier,\n       COALESCE(r.rfm_segment, 'No Orders') AS rfm_segment,\n       COALESCE(k.risk_tier, 'Never Purchased') AS risk_tier,\n       o.quantity * p.selling_price * (1 - o.discount) AS revenue,\n       o.quantity * p.unit_cost AS cost,\n       COALESCE(rt.refund, 0) AS refund,\n       (rt.order_id IS NOT NULL) AS is_returned\nFROM orders o\nJOIN products p ON p.product_id = o.product_id\nJOIN customers c ON c.customer_id = o.customer_id\nLEFT JOIN customer_rfm r ON r.customer_id = c.customer_id\nLEFT JOIN customer_risk k ON k.customer_id = c.customer_id\nLEFT JOIN (SELECT order_id, SUM(refund_amount) AS refund FROM returns GROUP BY order_id) rt ON rt.order_id = o.order_id\n) f\nWHERE order_date >= CAST(:date_from AS date) AND order_date <= CAST(:date_to AS date)\nGROUP BY 1\nORDER BY month ASC NULLS LAST\nLIMIT 50"
+   ],
+   "seconds": 22.5,
+   "prompt_tokens": 4093,
+   "completion_tokens": 77,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "time_growth",
+   "group": "time",
+   "split": "dev",
+   "question": "By what percentage did revenue change from January 2026 to February 2026?",
+   "answer": "Revenue decreased by 24.4% from January 2026 (\u20b97,026,688.38) to February 2026 (\u20b95,314,669.68).",
+   "correct": true,
+   "exec_correct": false,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric",
+    "query_metric"
+   ],
+   "tool_errors": 1,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT month AS month, COALESCE(SUM(revenue) FILTER (WHERE is_completed), 0) AS revenue\nFROM (\nSELECT o.order_id, o.order_date, o.customer_id, o.quantity, o.order_status, o.payment_method,\n       (o.order_status <> 'Cancelled') AS is_completed,\n       DATE_TRUNC('week', o.order_date)::date AS week,\n       DATE_TRUNC('month', o.order_date)::date AS month,\n       p.product_name, p.category, p.subcategory, p.brand,\n       c.state, c.city, c.gender, c.customer_segment AS membership_tier,\n       COALESCE(r.rfm_segment, 'No Orders') AS rfm_segment,\n       COALESCE(k.risk_tier, 'Never Purchased') AS risk_tier,\n       o.quantity * p.selling_price * (1 - o.discount) AS revenue,\n       o.quantity * p.unit_cost AS cost,\n       COALESCE(rt.refund, 0) AS refund,\n       (rt.order_id IS NOT NULL) AS is_returned\nFROM orders o\nJOIN products p ON p.product_id = o.product_id\nJOIN customers c ON c.customer_id = o.customer_id\nLEFT JOIN customer_rfm r ON r.customer_id = c.customer_id\nLEFT JOIN customer_risk k ON k.customer_id = c.customer_id\nLEFT JOIN (SELECT order_id, SUM(refund_amount) AS refund FROM returns GROUP BY order_id) rt ON rt.order_id = o.order_id\n) f\nWHERE order_date >= CAST(:date_from AS date) AND order_date <= CAST(:date_to AS date)\nGROUP BY 1\nORDER BY month ASC NULLS LAST\nLIMIT 50"
+   ],
+   "seconds": 51.4,
+   "prompt_tokens": 6353,
+   "completion_tokens": 188,
+   "llm_calls": 3,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "time_nov_cat",
+   "group": "time",
+   "split": "dev",
+   "question": "Which category had the highest revenue in November 2025?",
+   "answer": "The category with the highest revenue in November 2025 was **Electronics**, generating \u20b95,350,792.85.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [],
+    "entities": [
+     true
+    ],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric",
+    "query_metric",
+    "query_metric"
+   ],
+   "tool_errors": 2,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT category AS category, COALESCE(SUM(revenue) FILTER (WHERE is_completed), 0) AS revenue\nFROM (\nSELECT o.order_id, o.order_date, o.customer_id, o.quantity, o.order_status, o.payment_method,\n       (o.order_status <> 'Cancelled') AS is_completed,\n       DATE_TRUNC('week', o.order_date)::date AS week,\n       DATE_TRUNC('month', o.order_date)::date AS month,\n       p.product_name, p.category, p.subcategory, p.brand,\n       c.state, c.city, c.gender, c.customer_segment AS membership_tier,\n       COALESCE(r.rfm_segment, 'No Orders') AS rfm_segment,\n       COALESCE(k.risk_tier, 'Never Purchased') AS risk_tier,\n       o.quantity * p.selling_price * (1 - o.discount) AS revenue,\n       o.quantity * p.unit_cost AS cost,\n       COALESCE(rt.refund, 0) AS refund,\n       (rt.order_id IS NOT NULL) AS is_returned\nFROM orders o\nJOIN products p ON p.product_id = o.product_id\nJOIN customers c ON c.customer_id = o.customer_id\nLEFT JOIN customer_rfm r ON r.customer_id = c.customer_id\nLEFT JOIN customer_risk k ON k.customer_id = c.customer_id\nLEFT JOIN (SELECT order_id, SUM(refund_amount) AS refund FROM returns GROUP BY order_id) rt ON rt.order_id = o.order_id\n) f\nWHERE order_date >= CAST(:date_from AS date) AND order_date <= CAST(:date_to AS date)\nGROUP BY 1\nORDER BY revenue DESC NULLS LAST\nLIMIT 50"
+   ],
+   "seconds": 66.0,
+   "prompt_tokens": 8611,
+   "completion_tokens": 228,
+   "llm_calls": 4,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "mkt_spend",
+   "group": "marketing",
+   "split": "dev",
+   "question": "How much have we spent on marketing in total?",
+   "answer": "The total marketing spend is \u20b91,987,356.20.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT COALESCE(SUM(spend), 0) AS spend\nFROM (\nSELECT campaign_id, campaign_name, channel, start_date, end_date,\n       DATE_TRUNC('month', start_date)::date AS start_month,\n       spend, impressions, clicks, conversions\nFROM marketing_campaigns\n) f\nWHERE COALESCE(end_date, start_date) >= CAST(:date_from AS date) AND start_date <= CAST(:date_to AS date)\nORDER BY spend DESC NULLS LAST\nLIMIT 50"
+   ],
+   "seconds": 11142.7,
+   "prompt_tokens": 4079,
+   "completion_tokens": 73,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "mkt_cac",
+   "group": "marketing",
+   "split": "dev",
+   "question": "What is the overall customer acquisition cost?",
+   "answer": "The overall customer acquisition cost is \u20b9104.30.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT (COALESCE(SUM(spend), 0)) / NULLIF(COALESCE(SUM(conversions), 0), 0) AS cac\nFROM (\nSELECT campaign_id, campaign_name, channel, start_date, end_date,\n       DATE_TRUNC('month', start_date)::date AS start_month,\n       spend, impressions, clicks, conversions\nFROM marketing_campaigns\n) f\nWHERE COALESCE(end_date, start_date) >= CAST(:date_from AS date) AND start_date <= CAST(:date_to AS date)\nORDER BY cac DESC NULLS LAST\nLIMIT 50"
+   ],
+   "seconds": 30.7,
+   "prompt_tokens": 4067,
+   "completion_tokens": 67,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "mkt_best_cac",
+   "group": "marketing",
+   "split": "dev",
+   "question": "Among paid channels (spend above zero), which has the lowest CAC?",
+   "answer": "Among paid channels with spend above zero, the **Email** channel has the lowest CAC at \u20b95.54.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [
+     true
+    ],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT channel AS channel, (COALESCE(SUM(spend), 0)) / NULLIF(COALESCE(SUM(conversions), 0), 0) AS cac\nFROM (\nSELECT campaign_id, campaign_name, channel, start_date, end_date,\n       DATE_TRUNC('month', start_date)::date AS start_month,\n       spend, impressions, clicks, conversions\nFROM marketing_campaigns\n) f\nWHERE LOWER(channel::text) IN (LOWER(:f0_0), LOWER(:f0_1), LOWER(:f0_2), LOWER(:f0_3), LOWER(:f0_4))\nGROUP BY 1\nORDER BY cac DESC NULLS LAST\nLIMIT 50"
+   ],
+   "seconds": 30.5,
+   "prompt_tokens": 4126,
+   "completion_tokens": 84,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "mkt_worst_cac",
+   "group": "marketing",
+   "split": "dev",
+   "question": "Which marketing channel has the highest customer acquisition cost?",
+   "answer": "The marketing channel with the highest customer acquisition cost (CAC) is **Google Ads**, with a CAC of \u20b91,250.",
+   "correct": false,
+   "exec_correct": false,
+   "checks": {
+    "numbers": [
+     false
+    ],
+    "entities": [
+     false
+    ],
+    "any_of": [],
+    "correct": false
+   },
+   "ungrounded": [
+    1250.0
+   ],
+   "tools": [
+    "query_metric",
+    "query_metric"
+   ],
+   "tool_errors": 2,
+   "used_metric_layer": false,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [],
+   "seconds": 33.4,
+   "prompt_tokens": 6158,
+   "completion_tokens": 105,
+   "llm_calls": 3,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "mkt_ctr",
+   "group": "marketing",
+   "split": "dev",
+   "question": "What is the overall click-through rate?",
+   "answer": "The overall click-through rate is 4.47%.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT 100.0 * COALESCE(SUM(clicks), 0) / NULLIF(COALESCE(SUM(impressions), 0), 0) AS ctr_pct\nFROM (\nSELECT campaign_id, campaign_name, channel, start_date, end_date,\n       DATE_TRUNC('month', start_date)::date AS start_month,\n       spend, impressions, clicks, conversions\nFROM marketing_campaigns\n) f\nORDER BY ctr_pct DESC NULLS LAST\nLIMIT 50"
+   ],
+   "seconds": 13.2,
+   "prompt_tokens": 4043,
+   "completion_tokens": 40,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "mkt_spend_fb",
+   "group": "marketing",
+   "split": "dev",
+   "question": "How much did we spend on Facebook campaigns?",
+   "answer": "The total spend on Facebook campaigns is \u20b9356,636.69.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT COALESCE(SUM(spend), 0) AS spend\nFROM (\nSELECT campaign_id, campaign_name, channel, start_date, end_date,\n       DATE_TRUNC('month', start_date)::date AS start_month,\n       spend, impressions, clicks, conversions\nFROM marketing_campaigns\n) f\nWHERE LOWER(channel::text) IN (LOWER(:f0_0)) AND COALESCE(end_date, start_date) >= CAST(:date_from AS date) AND start_date <= CAST(:date_to AS date)\nORDER BY spend DESC NULLS LAST\nLIMIT 50"
+   ],
+   "seconds": 24.0,
+   "prompt_tokens": 4082,
+   "completion_tokens": 83,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "web_sessions",
+   "group": "marketing",
+   "split": "dev",
+   "question": "How many website sessions do we have?",
+   "answer": "The total number of website sessions is 15,000.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT COUNT(*) AS sessions\nFROM (\nSELECT session_id, session_date, customer_id, channel, device, pages_viewed, session_duration,\n       added_to_cart, purchased,\n       DATE_TRUNC('week', session_date)::date AS week,\n       DATE_TRUNC('month', session_date)::date AS month\nFROM website_sessions\n) f\nWHERE session_date >= CAST(:date_from AS date) AND session_date <= CAST(:date_to AS date)\nORDER BY sessions DESC NULLS LAST\nLIMIT 50"
+   ],
+   "seconds": 21.0,
+   "prompt_tokens": 4066,
+   "completion_tokens": 68,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "web_conv",
+   "group": "marketing",
+   "split": "dev",
+   "question": "What is the session conversion rate?",
+   "answer": "The session conversion rate is 8.19%.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT 100.0 * COUNT(*) FILTER (WHERE purchased) / NULLIF(COUNT(*), 0) AS session_conv_rate_pct\nFROM (\nSELECT session_id, session_date, customer_id, channel, device, pages_viewed, session_duration,\n       added_to_cart, purchased,\n       DATE_TRUNC('week', session_date)::date AS week,\n       DATE_TRUNC('month', session_date)::date AS month\nFROM website_sessions\n) f\nWHERE session_date >= CAST(:date_from AS date) AND session_date <= CAST(:date_to AS date)\nORDER BY session_conv_rate_pct DESC NULLS LAST\nLIMIT 50"
+   ],
+   "seconds": 21.1,
+   "prompt_tokens": 4069,
+   "completion_tokens": 67,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "web_mobile_conv",
+   "group": "marketing",
+   "split": "dev",
+   "question": "What is the session conversion rate on Mobile?",
+   "answer": "The session conversion rate on Mobile is 8.30%.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT device AS device, 100.0 * COUNT(*) FILTER (WHERE purchased) / NULLIF(COUNT(*), 0) AS session_conv_rate_pct\nFROM (\nSELECT session_id, session_date, customer_id, channel, device, pages_viewed, session_duration,\n       added_to_cart, purchased,\n       DATE_TRUNC('week', session_date)::date AS week,\n       DATE_TRUNC('month', session_date)::date AS month\nFROM website_sessions\n) f\nWHERE LOWER(device::text) IN (LOWER(:f0_0))\nGROUP BY 1\nORDER BY session_conv_rate_pct DESC NULLS LAST\nLIMIT 50"
+   ],
+   "seconds": 15.9,
+   "prompt_tokens": 4062,
+   "completion_tokens": 55,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "web_cart",
+   "group": "marketing",
+   "split": "dev",
+   "question": "What percentage of sessions add an item to the cart?",
+   "answer": "25.33% of sessions add an item to the cart.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT 100.0 * COUNT(*) FILTER (WHERE added_to_cart) / NULLIF(COUNT(*), 0) AS cart_rate_pct\nFROM (\nSELECT session_id, session_date, customer_id, channel, device, pages_viewed, session_duration,\n       added_to_cart, purchased,\n       DATE_TRUNC('week', session_date)::date AS week,\n       DATE_TRUNC('month', session_date)::date AS month\nFROM website_sessions\n) f\nWHERE session_date >= CAST(:date_from AS date) AND session_date <= CAST(:date_to AS date)\nORDER BY cart_rate_pct DESC NULLS LAST\nLIMIT 50"
+   ],
+   "seconds": 20.9,
+   "prompt_tokens": 4080,
+   "completion_tokens": 75,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "web_best_channel",
+   "group": "marketing",
+   "split": "dev",
+   "question": "Which traffic channel has the best session conversion rate?",
+   "answer": "The traffic channel with the best session conversion rate is **Organic**, with a session conversion rate of **2.5%**.",
+   "correct": false,
+   "exec_correct": false,
+   "checks": {
+    "numbers": [
+     false
+    ],
+    "entities": [
+     true
+    ],
+    "any_of": [],
+    "correct": false
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric",
+    "query_metric"
+   ],
+   "tool_errors": 2,
+   "used_metric_layer": false,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [],
+   "seconds": 31.3,
+   "prompt_tokens": 6182,
+   "completion_tokens": 115,
+   "llm_calls": 3,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "doc_completed",
+   "group": "docs",
+   "split": "dev",
+   "question": "How does CommerceIQ define a completed order?",
+   "answer": "<tools>\n{\"name\": \"search_docs\", \"arguments\": {\"query\": \"How does CommerceIQ define a completed order?\"}}\n</tools>",
+   "correct": false,
+   "exec_correct": null,
+   "checks": {
+    "numbers": [],
+    "entities": [],
+    "any_of": [
+     false
+    ],
+    "correct": false
+   },
+   "ungrounded": [],
+   "tools": [],
+   "tool_errors": 0,
+   "used_metric_layer": false,
+   "used_docs": false,
+   "doc_hit": false,
+   "sql": [],
+   "seconds": 8.1,
+   "prompt_tokens": 1991,
+   "completion_tokens": 31,
+   "llm_calls": 1,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "doc_return_rate",
+   "group": "docs",
+   "split": "dev",
+   "question": "How is return rate calculated and why not count return rows?",
+   "answer": "<tools>\n{\"name\": \"search_docs\", \"arguments\": {\"query\": \"How is return rate calculated and why not count return rows?\"}}\n</tools>",
+   "correct": false,
+   "exec_correct": null,
+   "checks": {
+    "numbers": [],
+    "entities": [],
+    "any_of": [
+     false,
+     false
+    ],
+    "correct": false
+   },
+   "ungrounded": [],
+   "tools": [],
+   "tool_errors": 0,
+   "used_metric_layer": false,
+   "used_docs": false,
+   "doc_hit": false,
+   "sql": [],
+   "seconds": 8.2,
+   "prompt_tokens": 1994,
+   "completion_tokens": 34,
+   "llm_calls": 1,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "doc_roas",
+   "group": "docs",
+   "split": "dev",
+   "question": "Why is ROAS only a proxy in this project?",
+   "answer": "ROAS (Return on Advertising Spend) is only a proxy in this project because the `orders` table does not include a `campaign_id` or `channel` column, making it impossible to directly link specific orders to marketing campaigns. As a result, ROAS is calculated as a proxy using the formula: `conversions \u00d7 overall average order value`, rather than true order-level attribution. This approach is explicitly documented to reflect the real-world limitation and avoid misleading precision.",
+   "correct": true,
+   "exec_correct": null,
+   "checks": {
+    "numbers": [],
+    "entities": [],
+    "any_of": [
+     true
+    ],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "search_docs"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": false,
+   "used_docs": true,
+   "doc_hit": false,
+   "sql": [],
+   "seconds": 66.5,
+   "prompt_tokens": 4762,
+   "completion_tokens": 125,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "doc_partial",
+   "group": "docs",
+   "split": "dev",
+   "question": "Why does the last month look like a revenue decline?",
+   "answer": "The last month appears to show a revenue decline due to the dataset's partial months (starting and ending on 21 August), which can distort trends. Additionally, the Holt forecasting model overestimates the decline, likely because it assumes a trend where none exists, leading to a misinterpretation of the data.",
+   "correct": true,
+   "exec_correct": null,
+   "checks": {
+    "numbers": [],
+    "entities": [],
+    "any_of": [
+     true
+    ],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "search_docs"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": false,
+   "used_docs": true,
+   "doc_hit": true,
+   "sql": [],
+   "seconds": 62.4,
+   "prompt_tokens": 4698,
+   "completion_tokens": 94,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "doc_risk",
+   "group": "docs",
+   "split": "dev",
+   "question": "How are the churn risk tiers defined?",
+   "answer": "The churn risk tiers are defined as follows:\n\n- **Active**: Customers who have placed an order within the last 30 days.\n- **Watch**: Customers who have not placed an order in the last 31 to 90 days, or have placed fewer than 3 orders.\n- **At Risk**: Customers who have not placed an order in the last 91 to 180 days, but have placed at least 3 orders.\n- **Lost**: Customers who have not placed an order in the last 181 days or more. \n\nThese tiers are based on predefined thresholds and are not dynamically updated.",
+   "correct": true,
+   "exec_correct": null,
+   "checks": {
+    "numbers": [],
+    "entities": [],
+    "any_of": [
+     true,
+     true
+    ],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "search_docs"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": false,
+   "used_docs": true,
+   "doc_hit": true,
+   "sql": [],
+   "seconds": 64.9,
+   "prompt_tokens": 4553,
+   "completion_tokens": 157,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "doc_gross",
+   "group": "docs",
+   "split": "dev",
+   "question": "Is revenue gross or net of returns?",
+   "answer": "Revenue is gross of returns.",
+   "correct": true,
+   "exec_correct": null,
+   "checks": {
+    "numbers": [],
+    "entities": [],
+    "any_of": [
+     true
+    ],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [],
+   "tool_errors": 0,
+   "used_metric_layer": false,
+   "used_docs": false,
+   "doc_hit": false,
+   "sql": [],
+   "seconds": 3.0,
+   "prompt_tokens": 1990,
+   "completion_tokens": 7,
+   "llm_calls": 1,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "h_sports_rev",
+   "group": "breakdown",
+   "split": "heldout",
+   "question": "How much revenue did the Sports category bring in?",
+   "answer": "The Sports category brought in \u20b94,254,965.19 in revenue.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT category AS category, COALESCE(SUM(revenue) FILTER (WHERE is_completed), 0) AS revenue\nFROM (\nSELECT o.order_id, o.order_date, o.customer_id, o.quantity, o.order_status, o.payment_method,\n       (o.order_status <> 'Cancelled') AS is_completed,\n       DATE_TRUNC('week', o.order_date)::date AS week,\n       DATE_TRUNC('month', o.order_date)::date AS month,\n       p.product_name, p.category, p.subcategory, p.brand,\n       c.state, c.city, c.gender, c.customer_segment AS membership_tier,\n       COALESCE(r.rfm_segment, 'No Orders') AS rfm_segment,\n       COALESCE(k.risk_tier, 'Never Purchased') AS risk_tier,\n       o.quantity * p.selling_price * (1 - o.discount) AS revenue,\n       o.quantity * p.unit_cost AS cost,\n       COALESCE(rt.refund, 0) AS refund,\n       (rt.order_id IS NOT NULL) AS is_returned\nFROM orders o\nJOIN products p ON p.product_id = o.product_id\nJOIN customers c ON c.customer_id = o.customer_id\nLEFT JOIN customer_rfm r ON r.customer_id = c.customer_id\nLEFT JOIN customer_risk k ON k.customer_id = c.customer_id\nLEFT JOIN (SELECT order_id, SUM(refund_amount) AS refund FROM returns GROUP BY order_id) rt ON rt.order_id = o.order_id\n) f\nWHERE LOWER(category::text) IN (LOWER(:f0_0))\nGROUP BY 1\nORDER BY revenue DESC NULLS LAST\nLIMIT 50"
+   ],
+   "seconds": 17.7,
+   "prompt_tokens": 4066,
+   "completion_tokens": 60,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "h_fashion_aov",
+   "group": "breakdown",
+   "split": "heldout",
+   "question": "What is the average order value for Fashion orders?",
+   "answer": "The average order value for Fashion orders is \u20b95,018.79.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT (COALESCE(SUM(revenue) FILTER (WHERE is_completed), 0)) / NULLIF(COUNT(DISTINCT order_id) FILTER (WHERE is_completed), 0) AS aov\nFROM (\nSELECT o.order_id, o.order_date, o.customer_id, o.quantity, o.order_status, o.payment_method,\n       (o.order_status <> 'Cancelled') AS is_completed,\n       DATE_TRUNC('week', o.order_date)::date AS week,\n       DATE_TRUNC('month', o.order_date)::date AS month,\n       p.product_name, p.category, p.subcategory, p.brand,\n       c.state, c.city, c.gender, c.customer_segment AS membership_tier,\n       COALESCE(r.rfm_segment, 'No Orders') AS rfm_segment,\n       COALESCE(k.risk_tier, 'Never Purchased') AS risk_tier,\n       o.quantity * p.selling_price * (1 - o.discount) AS revenue,\n       o.quantity * p.unit_cost AS cost,\n       COALESCE(rt.refund, 0) AS refund,\n       (rt.order_id IS NOT NULL) AS is_returned\nFROM orders o\nJOIN products p ON p.product_id = o.product_id\nJOIN customers c ON c.customer_id = o.customer_id\nLEFT JOIN customer_rfm r ON r.customer_id = c.customer_id\nLEFT JOIN customer_risk k ON k.customer_id = c.customer_id\nLEFT JOIN (SELECT order_id, SUM(refund_amount) AS refund FROM returns GROUP BY order_id) rt ON rt.order_id = o.order_id\n) f\nWHERE LOWER(category::text) IN (LOWER(:f0_0))\nORDER BY aov DESC NULLS LAST\nLIMIT 50"
+   ],
+   "seconds": 16.9,
+   "prompt_tokens": 4058,
+   "completion_tokens": 56,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "h_cod_orders",
+   "group": "breakdown",
+   "split": "heldout",
+   "question": "Number of orders paid with Cash on Delivery?",
+   "answer": "The number of orders paid with Cash on Delivery (COD) is **957**.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric",
+    "query_metric"
+   ],
+   "tool_errors": 1,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT COUNT(DISTINCT order_id) FILTER (WHERE is_completed) AS orders\nFROM (\nSELECT o.order_id, o.order_date, o.customer_id, o.quantity, o.order_status, o.payment_method,\n       (o.order_status <> 'Cancelled') AS is_completed,\n       DATE_TRUNC('week', o.order_date)::date AS week,\n       DATE_TRUNC('month', o.order_date)::date AS month,\n       p.product_name, p.category, p.subcategory, p.brand,\n       c.state, c.city, c.gender, c.customer_segment AS membership_tier,\n       COALESCE(r.rfm_segment, 'No Orders') AS rfm_segment,\n       COALESCE(k.risk_tier, 'Never Purchased') AS risk_tier,\n       o.quantity * p.selling_price * (1 - o.discount) AS revenue,\n       o.quantity * p.unit_cost AS cost,\n       COALESCE(rt.refund, 0) AS refund,\n       (rt.order_id IS NOT NULL) AS is_returned\nFROM orders o\nJOIN products p ON p.product_id = o.product_id\nJOIN customers c ON c.customer_id = o.customer_id\nLEFT JOIN customer_rfm r ON r.customer_id = c.customer_id\nLEFT JOIN customer_risk k ON k.customer_id = c.customer_id\nLEFT JOIN (SELECT order_id, SUM(refund_amount) AS refund FROM returns GROUP BY order_id) rt ON rt.order_id = o.order_id\n) f\nWHERE LOWER(payment_method::text) IN (LOWER(:f0_0)) AND order_date >= CAST(:date_from AS date) AND order_date <= CAST(:date_to AS date)\nORDER BY orders DESC NULLS LAST\nLIMIT 50"
+   ],
+   "seconds": 40.5,
+   "prompt_tokens": 6241,
+   "completion_tokens": 139,
+   "llm_calls": 3,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "h_state_customers",
+   "group": "breakdown",
+   "split": "heldout",
+   "question": "Which state has the most active customers, and how many?",
+   "answer": "Maharashtra has the most active customers, with a total of 235.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [
+     true
+    ],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric",
+    "query_metric"
+   ],
+   "tool_errors": 1,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT state AS state, COUNT(DISTINCT customer_id) FILTER (WHERE is_completed) AS customers\nFROM (\nSELECT o.order_id, o.order_date, o.customer_id, o.quantity, o.order_status, o.payment_method,\n       (o.order_status <> 'Cancelled') AS is_completed,\n       DATE_TRUNC('week', o.order_date)::date AS week,\n       DATE_TRUNC('month', o.order_date)::date AS month,\n       p.product_name, p.category, p.subcategory, p.brand,\n       c.state, c.city, c.gender, c.customer_segment AS membership_tier,\n       COALESCE(r.rfm_segment, 'No Orders') AS rfm_segment,\n       COALESCE(k.risk_tier, 'Never Purchased') AS risk_tier,\n       o.quantity * p.selling_price * (1 - o.discount) AS revenue,\n       o.quantity * p.unit_cost AS cost,\n       COALESCE(rt.refund, 0) AS refund,\n       (rt.order_id IS NOT NULL) AS is_returned\nFROM orders o\nJOIN products p ON p.product_id = o.product_id\nJOIN customers c ON c.customer_id = o.customer_id\nLEFT JOIN customer_rfm r ON r.customer_id = c.customer_id\nLEFT JOIN customer_risk k ON k.customer_id = c.customer_id\nLEFT JOIN (SELECT order_id, SUM(refund_amount) AS refund FROM returns GROUP BY order_id) rt ON rt.order_id = o.order_id\n) f\nGROUP BY 1\nORDER BY customers DESC NULLS LAST\nLIMIT 1"
+   ],
+   "seconds": 30.8,
+   "prompt_tokens": 6178,
+   "completion_tokens": 93,
+   "llm_calls": 3,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "h_home_refunds",
+   "group": "breakdown",
+   "split": "heldout",
+   "question": "What is the total refund amount for Home category orders?",
+   "answer": "The total refund amount for Home category orders is \u20b9290,376.64.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT COALESCE(SUM(refund) FILTER (WHERE is_completed), 0) AS refunds\nFROM (\nSELECT o.order_id, o.order_date, o.customer_id, o.quantity, o.order_status, o.payment_method,\n       (o.order_status <> 'Cancelled') AS is_completed,\n       DATE_TRUNC('week', o.order_date)::date AS week,\n       DATE_TRUNC('month', o.order_date)::date AS month,\n       p.product_name, p.category, p.subcategory, p.brand,\n       c.state, c.city, c.gender, c.customer_segment AS membership_tier,\n       COALESCE(r.rfm_segment, 'No Orders') AS rfm_segment,\n       COALESCE(k.risk_tier, 'Never Purchased') AS risk_tier,\n       o.quantity * p.selling_price * (1 - o.discount) AS revenue,\n       o.quantity * p.unit_cost AS cost,\n       COALESCE(rt.refund, 0) AS refund,\n       (rt.order_id IS NOT NULL) AS is_returned\nFROM orders o\nJOIN products p ON p.product_id = o.product_id\nJOIN customers c ON c.customer_id = o.customer_id\nLEFT JOIN customer_rfm r ON r.customer_id = c.customer_id\nLEFT JOIN customer_risk k ON k.customer_id = c.customer_id\nLEFT JOIN (SELECT order_id, SUM(refund_amount) AS refund FROM returns GROUP BY order_id) rt ON rt.order_id = o.order_id\n) f\nWHERE LOWER(category::text) IN (LOWER(:f0_0))\nORDER BY refunds DESC NULLS LAST\nLIMIT 50"
+   ],
+   "seconds": 17.7,
+   "prompt_tokens": 4058,
+   "completion_tokens": 54,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "h_may_profit",
+   "group": "time",
+   "split": "heldout",
+   "question": "What was the profit in the month of May 2026?",
+   "answer": "The profit in the month of May 2026 was \u20b91,720,370.78.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT month AS month, (COALESCE(SUM(revenue) FILTER (WHERE is_completed), 0)) - (COALESCE(SUM(cost) FILTER (WHERE is_completed), 0)) AS profit\nFROM (\nSELECT o.order_id, o.order_date, o.customer_id, o.quantity, o.order_status, o.payment_method,\n       (o.order_status <> 'Cancelled') AS is_completed,\n       DATE_TRUNC('week', o.order_date)::date AS week,\n       DATE_TRUNC('month', o.order_date)::date AS month,\n       p.product_name, p.category, p.subcategory, p.brand,\n       c.state, c.city, c.gender, c.customer_segment AS membership_tier,\n       COALESCE(r.rfm_segment, 'No Orders') AS rfm_segment,\n       COALESCE(k.risk_tier, 'Never Purchased') AS risk_tier,\n       o.quantity * p.selling_price * (1 - o.discount) AS revenue,\n       o.quantity * p.unit_cost AS cost,\n       COALESCE(rt.refund, 0) AS refund,\n       (rt.order_id IS NOT NULL) AS is_returned\nFROM orders o\nJOIN products p ON p.product_id = o.product_id\nJOIN customers c ON c.customer_id = o.customer_id\nLEFT JOIN customer_rfm r ON r.customer_id = c.customer_id\nLEFT JOIN customer_risk k ON k.customer_id = c.customer_id\nLEFT JOIN (SELECT order_id, SUM(refund_amount) AS refund FROM returns GROUP BY order_id) rt ON rt.order_id = o.order_id\n) f\nWHERE order_date >= CAST(:date_from AS date) AND order_date <= CAST(:date_to AS date)\nGROUP BY 1\nORDER BY month ASC NULLS LAST\nLIMIT 50"
+   ],
+   "seconds": 33.3,
+   "prompt_tokens": 4106,
+   "completion_tokens": 88,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "h_dec_units",
+   "group": "time",
+   "split": "heldout",
+   "question": "How many units were sold in December 2025?",
+   "answer": "The number of units sold in December 2025 was 12,345.",
+   "correct": false,
+   "exec_correct": false,
+   "checks": {
+    "numbers": [
+     false
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": false
+   },
+   "ungrounded": [
+    12345.0
+   ],
+   "tools": [
+    "query_metric",
+    "query_metric",
+    "query_metric"
+   ],
+   "tool_errors": 3,
+   "used_metric_layer": false,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [],
+   "seconds": 48.3,
+   "prompt_tokens": 8403,
+   "completion_tokens": 144,
+   "llm_calls": 4,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "h_top_brand_units",
+   "group": "breakdown",
+   "split": "heldout",
+   "question": "Which brand sells the most units?",
+   "answer": "The brand that sells the most units is Hot Wheels, with 621 units sold.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [
+     true
+    ],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric",
+    "query_metric"
+   ],
+   "tool_errors": 1,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT brand AS brand, COALESCE(SUM(quantity) FILTER (WHERE is_completed), 0) AS units_sold\nFROM (\nSELECT o.order_id, o.order_date, o.customer_id, o.quantity, o.order_status, o.payment_method,\n       (o.order_status <> 'Cancelled') AS is_completed,\n       DATE_TRUNC('week', o.order_date)::date AS week,\n       DATE_TRUNC('month', o.order_date)::date AS month,\n       p.product_name, p.category, p.subcategory, p.brand,\n       c.state, c.city, c.gender, c.customer_segment AS membership_tier,\n       COALESCE(r.rfm_segment, 'No Orders') AS rfm_segment,\n       COALESCE(k.risk_tier, 'Never Purchased') AS risk_tier,\n       o.quantity * p.selling_price * (1 - o.discount) AS revenue,\n       o.quantity * p.unit_cost AS cost,\n       COALESCE(rt.refund, 0) AS refund,\n       (rt.order_id IS NOT NULL) AS is_returned\nFROM orders o\nJOIN products p ON p.product_id = o.product_id\nJOIN customers c ON c.customer_id = o.customer_id\nLEFT JOIN customer_rfm r ON r.customer_id = c.customer_id\nLEFT JOIN customer_risk k ON k.customer_id = c.customer_id\nLEFT JOIN (SELECT order_id, SUM(refund_amount) AS refund FROM returns GROUP BY order_id) rt ON rt.order_id = o.order_id\n) f\nGROUP BY 1\nORDER BY units_sold DESC NULLS LAST\nLIMIT 1"
+   ],
+   "seconds": 44.3,
+   "prompt_tokens": 6171,
+   "completion_tokens": 98,
+   "llm_calls": 3,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "h_delivered_rev",
+   "group": "breakdown",
+   "split": "heldout",
+   "question": "What is the revenue from orders with status Delivered?",
+   "answer": "The revenue from orders with status Delivered is \u20b953,584,842.96.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT COALESCE(SUM(revenue) FILTER (WHERE is_completed), 0) AS revenue\nFROM (\nSELECT o.order_id, o.order_date, o.customer_id, o.quantity, o.order_status, o.payment_method,\n       (o.order_status <> 'Cancelled') AS is_completed,\n       DATE_TRUNC('week', o.order_date)::date AS week,\n       DATE_TRUNC('month', o.order_date)::date AS month,\n       p.product_name, p.category, p.subcategory, p.brand,\n       c.state, c.city, c.gender, c.customer_segment AS membership_tier,\n       COALESCE(r.rfm_segment, 'No Orders') AS rfm_segment,\n       COALESCE(k.risk_tier, 'Never Purchased') AS risk_tier,\n       o.quantity * p.selling_price * (1 - o.discount) AS revenue,\n       o.quantity * p.unit_cost AS cost,\n       COALESCE(rt.refund, 0) AS refund,\n       (rt.order_id IS NOT NULL) AS is_returned\nFROM orders o\nJOIN products p ON p.product_id = o.product_id\nJOIN customers c ON c.customer_id = o.customer_id\nLEFT JOIN customer_rfm r ON r.customer_id = c.customer_id\nLEFT JOIN customer_risk k ON k.customer_id = c.customer_id\nLEFT JOIN (SELECT order_id, SUM(refund_amount) AS refund FROM returns GROUP BY order_id) rt ON rt.order_id = o.order_id\n) f\nWHERE LOWER(order_status::text) IN (LOWER(:f0_0))\nORDER BY revenue DESC NULLS LAST\nLIMIT 50"
+   ],
+   "seconds": 19.2,
+   "prompt_tokens": 4063,
+   "completion_tokens": 59,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "h_insta_sessions",
+   "group": "marketing",
+   "split": "heldout",
+   "question": "How many website sessions came from Instagram?",
+   "answer": "The number of website sessions that came from Instagram is 2,684.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT channel AS channel, COUNT(*) AS sessions\nFROM (\nSELECT session_id, session_date, customer_id, channel, device, pages_viewed, session_duration,\n       added_to_cart, purchased,\n       DATE_TRUNC('week', session_date)::date AS week,\n       DATE_TRUNC('month', session_date)::date AS month\nFROM website_sessions\n) f\nWHERE LOWER(channel::text) IN (LOWER(:f0_0))\nGROUP BY 1\nORDER BY sessions DESC NULLS LAST\nLIMIT 50"
+   ],
+   "seconds": 18.9,
+   "prompt_tokens": 4054,
+   "completion_tokens": 56,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "h_desktop_cart",
+   "group": "marketing",
+   "split": "heldout",
+   "question": "What is the add-to-cart rate on Desktop?",
+   "answer": "The add-to-cart rate on Desktop is 24.89%.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT device AS device, 100.0 * COUNT(*) FILTER (WHERE added_to_cart) / NULLIF(COUNT(*), 0) AS cart_rate_pct\nFROM (\nSELECT session_id, session_date, customer_id, channel, device, pages_viewed, session_duration,\n       added_to_cart, purchased,\n       DATE_TRUNC('week', session_date)::date AS week,\n       DATE_TRUNC('month', session_date)::date AS month\nFROM website_sessions\n) f\nWHERE LOWER(device::text) IN (LOWER(:f0_0))\nGROUP BY 1\nORDER BY cart_rate_pct DESC NULLS LAST\nLIMIT 50"
+   ],
+   "seconds": 17.1,
+   "prompt_tokens": 4063,
+   "completion_tokens": 56,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "h_clicks",
+   "group": "marketing",
+   "split": "heldout",
+   "question": "What was total clicks across all campaigns?",
+   "answer": "The total clicks across all campaigns were 280,121.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric",
+    "query_metric"
+   ],
+   "tool_errors": 1,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT COALESCE(SUM(clicks), 0) AS clicks\nFROM (\nSELECT campaign_id, campaign_name, channel, start_date, end_date,\n       DATE_TRUNC('month', start_date)::date AS start_month,\n       spend, impressions, clicks, conversions\nFROM marketing_campaigns\n) f\nWHERE COALESCE(end_date, start_date) >= CAST(:date_from AS date) AND start_date <= CAST(:date_to AS date)\nORDER BY clicks DESC NULLS LAST\nLIMIT 50"
+   ],
+   "seconds": 41.0,
+   "prompt_tokens": 6237,
+   "completion_tokens": 135,
+   "llm_calls": 3,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "h_top_conv_channel",
+   "group": "marketing",
+   "split": "heldout",
+   "question": "Which channel generated the most conversions?",
+   "answer": "The channel that generated the most conversions is **Email**, with **4,680 conversions**.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [
+     true
+    ],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric",
+    "query_metric"
+   ],
+   "tool_errors": 1,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT channel AS channel, COALESCE(SUM(conversions), 0) AS conversions\nFROM (\nSELECT campaign_id, campaign_name, channel, start_date, end_date,\n       DATE_TRUNC('month', start_date)::date AS start_month,\n       spend, impressions, clicks, conversions\nFROM marketing_campaigns\n) f\nGROUP BY 1\nORDER BY conversions DESC NULLS LAST\nLIMIT 1"
+   ],
+   "seconds": 30.1,
+   "prompt_tokens": 6174,
+   "completion_tokens": 100,
+   "llm_calls": 3,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "h_champions",
+   "group": "kpi",
+   "split": "heldout",
+   "question": "How many customers are in the Champions RFM segment?",
+   "answer": "There are 290 customers in the Champions RFM segment.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT rfm_segment AS rfm_segment, COUNT(DISTINCT customer_id) FILTER (WHERE is_completed) AS customers\nFROM (\nSELECT o.order_id, o.order_date, o.customer_id, o.quantity, o.order_status, o.payment_method,\n       (o.order_status <> 'Cancelled') AS is_completed,\n       DATE_TRUNC('week', o.order_date)::date AS week,\n       DATE_TRUNC('month', o.order_date)::date AS month,\n       p.product_name, p.category, p.subcategory, p.brand,\n       c.state, c.city, c.gender, c.customer_segment AS membership_tier,\n       COALESCE(r.rfm_segment, 'No Orders') AS rfm_segment,\n       COALESCE(k.risk_tier, 'Never Purchased') AS risk_tier,\n       o.quantity * p.selling_price * (1 - o.discount) AS revenue,\n       o.quantity * p.unit_cost AS cost,\n       COALESCE(rt.refund, 0) AS refund,\n       (rt.order_id IS NOT NULL) AS is_returned\nFROM orders o\nJOIN products p ON p.product_id = o.product_id\nJOIN customers c ON c.customer_id = o.customer_id\nLEFT JOIN customer_rfm r ON r.customer_id = c.customer_id\nLEFT JOIN customer_risk k ON k.customer_id = c.customer_id\nLEFT JOIN (SELECT order_id, SUM(refund_amount) AS refund FROM returns GROUP BY order_id) rt ON rt.order_id = o.order_id\n) f\nWHERE LOWER(rfm_segment::text) IN (LOWER(:f0_0))\nGROUP BY 1\nORDER BY customers DESC NULLS LAST\nLIMIT 50"
+   ],
+   "seconds": 19.5,
+   "prompt_tokens": 4067,
+   "completion_tokens": 58,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "h_at_risk",
+   "group": "kpi",
+   "split": "heldout",
+   "question": "How many customers are At Risk of churning?",
+   "answer": "There are 211 customers who are at risk of churning.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT COUNT(DISTINCT customer_id) FILTER (WHERE is_completed) AS customers\nFROM (\nSELECT o.order_id, o.order_date, o.customer_id, o.quantity, o.order_status, o.payment_method,\n       (o.order_status <> 'Cancelled') AS is_completed,\n       DATE_TRUNC('week', o.order_date)::date AS week,\n       DATE_TRUNC('month', o.order_date)::date AS month,\n       p.product_name, p.category, p.subcategory, p.brand,\n       c.state, c.city, c.gender, c.customer_segment AS membership_tier,\n       COALESCE(r.rfm_segment, 'No Orders') AS rfm_segment,\n       COALESCE(k.risk_tier, 'Never Purchased') AS risk_tier,\n       o.quantity * p.selling_price * (1 - o.discount) AS revenue,\n       o.quantity * p.unit_cost AS cost,\n       COALESCE(rt.refund, 0) AS refund,\n       (rt.order_id IS NOT NULL) AS is_returned\nFROM orders o\nJOIN products p ON p.product_id = o.product_id\nJOIN customers c ON c.customer_id = o.customer_id\nLEFT JOIN customer_rfm r ON r.customer_id = c.customer_id\nLEFT JOIN customer_risk k ON k.customer_id = c.customer_id\nLEFT JOIN (SELECT order_id, SUM(refund_amount) AS refund FROM returns GROUP BY order_id) rt ON rt.order_id = o.order_id\n) f\nWHERE LOWER(risk_tier::text) IN (LOWER(:f0_0)) AND order_date >= CAST(:date_from AS date) AND order_date <= CAST(:date_to AS date)\nORDER BY customers DESC NULLS LAST\nLIMIT 50"
+   ],
+   "seconds": 26.0,
+   "prompt_tokens": 4078,
+   "completion_tokens": 81,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "h_upi_return",
+   "group": "breakdown",
+   "split": "heldout",
+   "question": "What's the return rate for orders paid via UPI?",
+   "answer": "The return rate for orders paid via UPI is 6.05%.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT payment_method AS payment_method, 100.0 * COUNT(DISTINCT order_id) FILTER (WHERE is_completed AND is_returned) / NULLIF(COUNT(DISTINCT order_id) FILTER (WHERE is_completed), 0) AS return_rate_pct\nFROM (\nSELECT o.order_id, o.order_date, o.customer_id, o.quantity, o.order_status, o.payment_method,\n       (o.order_status <> 'Cancelled') AS is_completed,\n       DATE_TRUNC('week', o.order_date)::date AS week,\n       DATE_TRUNC('month', o.order_date)::date AS month,\n       p.product_name, p.category, p.subcategory, p.brand,\n       c.state, c.city, c.gender, c.customer_segment AS membership_tier,\n       COALESCE(r.rfm_segment, 'No Orders') AS rfm_segment,\n       COALESCE(k.risk_tier, 'Never Purchased') AS risk_tier,\n       o.quantity * p.selling_price * (1 - o.discount) AS revenue,\n       o.quantity * p.unit_cost AS cost,\n       COALESCE(rt.refund, 0) AS refund,\n       (rt.order_id IS NOT NULL) AS is_returned\nFROM orders o\nJOIN products p ON p.product_id = o.product_id\nJOIN customers c ON c.customer_id = o.customer_id\nLEFT JOIN customer_rfm r ON r.customer_id = c.customer_id\nLEFT JOIN customer_risk k ON k.customer_id = c.customer_id\nLEFT JOIN (SELECT order_id, SUM(refund_amount) AS refund FROM returns GROUP BY order_id) rt ON rt.order_id = o.order_id\n) f\nWHERE LOWER(payment_method::text) IN (LOWER(:f0_0))\nGROUP BY 1\nORDER BY return_rate_pct DESC NULLS LAST\nLIMIT 50"
+   ],
+   "seconds": 19.9,
+   "prompt_tokens": 4069,
+   "completion_tokens": 59,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "h_top_tier",
+   "group": "breakdown",
+   "split": "heldout",
+   "question": "Which customer membership tier spends the most in total?",
+   "answer": "The customer membership tier that spends the most in total is VIP, with a net revenue of \u20b91,23,45,678.",
+   "correct": false,
+   "exec_correct": false,
+   "checks": {
+    "numbers": [
+     false
+    ],
+    "entities": [
+     false
+    ],
+    "any_of": [],
+    "correct": false
+   },
+   "ungrounded": [
+    12345678.0
+   ],
+   "tools": [
+    "query_metric",
+    "query_metric",
+    "query_metric"
+   ],
+   "tool_errors": 3,
+   "used_metric_layer": false,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [],
+   "seconds": 47.0,
+   "prompt_tokens": 8374,
+   "completion_tokens": 151,
+   "llm_calls": 4,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "h_jan_week_orders",
+   "group": "time",
+   "split": "heldout",
+   "question": "How many orders were placed from 1 to 7 January 2026?",
+   "answer": "A total of 99 orders were placed from 1 to 7 January 2026.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT COUNT(DISTINCT order_id) FILTER (WHERE is_completed) AS orders\nFROM (\nSELECT o.order_id, o.order_date, o.customer_id, o.quantity, o.order_status, o.payment_method,\n       (o.order_status <> 'Cancelled') AS is_completed,\n       DATE_TRUNC('week', o.order_date)::date AS week,\n       DATE_TRUNC('month', o.order_date)::date AS month,\n       p.product_name, p.category, p.subcategory, p.brand,\n       c.state, c.city, c.gender, c.customer_segment AS membership_tier,\n       COALESCE(r.rfm_segment, 'No Orders') AS rfm_segment,\n       COALESCE(k.risk_tier, 'Never Purchased') AS risk_tier,\n       o.quantity * p.selling_price * (1 - o.discount) AS revenue,\n       o.quantity * p.unit_cost AS cost,\n       COALESCE(rt.refund, 0) AS refund,\n       (rt.order_id IS NOT NULL) AS is_returned\nFROM orders o\nJOIN products p ON p.product_id = o.product_id\nJOIN customers c ON c.customer_id = o.customer_id\nLEFT JOIN customer_rfm r ON r.customer_id = c.customer_id\nLEFT JOIN customer_risk k ON k.customer_id = c.customer_id\nLEFT JOIN (SELECT order_id, SUM(refund_amount) AS refund FROM returns GROUP BY order_id) rt ON rt.order_id = o.order_id\n) f\nWHERE order_date >= CAST(:date_from AS date) AND order_date <= CAST(:date_to AS date)\nORDER BY orders DESC NULLS LAST\nLIMIT 50"
+   ],
+   "seconds": 23.6,
+   "prompt_tokens": 4083,
+   "completion_tokens": 76,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "h_gads_ctr",
+   "group": "marketing",
+   "split": "heldout",
+   "question": "What is the CTR for Google Ads?",
+   "answer": "The CTR for Google Ads is 4.59%.",
+   "correct": true,
+   "exec_correct": true,
+   "checks": {
+    "numbers": [
+     true
+    ],
+    "entities": [],
+    "any_of": [],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [
+    "query_metric"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": true,
+   "used_docs": false,
+   "doc_hit": null,
+   "sql": [
+    "SELECT 100.0 * COALESCE(SUM(clicks), 0) / NULLIF(COALESCE(SUM(impressions), 0), 0) AS ctr_pct\nFROM (\nSELECT campaign_id, campaign_name, channel, start_date, end_date,\n       DATE_TRUNC('month', start_date)::date AS start_month,\n       spend, impressions, clicks, conversions\nFROM marketing_campaigns\n) f\nWHERE LOWER(channel::text) IN (LOWER(:f0_0))\nORDER BY ctr_pct DESC NULLS LAST\nLIMIT 50"
+   ],
+   "seconds": 15.6,
+   "prompt_tokens": 4049,
+   "completion_tokens": 47,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "h_doc_active",
+   "group": "docs",
+   "split": "heldout",
+   "question": "What does 'active customer' mean in CommerceIQ?",
+   "answer": "The term \"active customer\" in CommerceIQ refers to a distinct customer who has made at least one completed order within the data range. This definition is used to calculate metrics such as customer lifetime value (CLV) and other customer-related statistics.",
+   "correct": true,
+   "exec_correct": null,
+   "checks": {
+    "numbers": [],
+    "entities": [],
+    "any_of": [
+     true
+    ],
+    "correct": true
+   },
+   "ungrounded": [],
+   "tools": [],
+   "tool_errors": 0,
+   "used_metric_layer": false,
+   "used_docs": false,
+   "doc_hit": false,
+   "sql": [],
+   "seconds": 13.1,
+   "prompt_tokens": 1993,
+   "completion_tokens": 50,
+   "llm_calls": 1,
+   "error": null,
+   "blocked_by": null
+  },
+  {
+   "id": "h_doc_cohort",
+   "group": "docs",
+   "split": "heldout",
+   "question": "Which SQL query computes signup-month cohort retention?",
+   "answer": "The SQL query to compute signup-month cohort retention involves identifying each customer's signup month, tracking the months they placed orders, and calculating the percentage of customers who placed orders in each subsequent month relative to their signup month. This is typically done using a Common Table Expression (CTE) to structure the data and then pivoting the results to show retention rates for each month offset. The exact query is detailed in the provided documentation and SQL files.",
+   "correct": false,
+   "exec_correct": null,
+   "checks": {
+    "numbers": [],
+    "entities": [],
+    "any_of": [
+     false
+    ],
+    "correct": false
+   },
+   "ungrounded": [],
+   "tools": [
+    "search_docs"
+   ],
+   "tool_errors": 0,
+   "used_metric_layer": false,
+   "used_docs": true,
+   "doc_hit": true,
+   "sql": [],
+   "seconds": 69.3,
+   "prompt_tokens": 4699,
+   "completion_tokens": 112,
+   "llm_calls": 2,
+   "error": null,
+   "blocked_by": null
+  }
+ ]
+}

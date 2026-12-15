@@ -439,6 +439,32 @@ scale?**
 
 ---
 
+### AI layer (agent, RAG, anomaly watch, MCP)
+
+**Q: Why not just let the LLM write SQL?**
+I measured it. Same 8B local model, same 21 held-out questions: 86% with a governed metric layer vs 38% with raw
+text-to-SQL. The model chooses metrics/dimensions/filters; `metrics.yml` owns the SQL, so definitions match the
+dashboard and the model can't re-create the join fan-out bug this project already found once.
+
+**Q: How do you know the answers are right?**
+Ground truth is computed independently with pandas from the cleaned CSVs (not via SQL or the metric layer), scoring is
+strict (counts exact), and I report a hallucination proxy (numbers in the answer that appear in no tool result). I tuned the
+prompt on 48 dev questions (62% -> 92%), so I headline the 21 held-out questions written beforehand.
+
+**Q: How is it secured?**
+Layers that don't depend on the model: AST validation (one SELECT, table allow-list, PII columns blocked), a read-only
+transaction with timeout and row cap, and a recommended SELECT-only role. The red-team scores outcomes (table checksums, PII,
+canary). It initially failed 2 of 16: a poisoned product name steered the model. I added sanitising of instruction-like data
+cells and re-ran: 16/16.
+
+**Q: Anomaly detection results?**
+Statistical, tested by injecting 18 faults into database clones: 0 false alerts on clean data, 100% correct segment when it
+fires, but only the strong faults are detected (6/18); weekly volumes (~85 orders) are too noisy for small ones. My first
+design produced 31 false alerts from heavy-tailed segment revenue, so revenue is scanned only in total.
+
+**Q: Why an MCP server?**
+Any MCP client can use the guarded warehouse with its own model, so the server needs no LLM or key.
+
 ## 5. Questions to ask the interviewer (optional, if it fits the flow)
 
 - "What does your team's data quality/cleaning process look like today —
@@ -493,3 +519,6 @@ scale?**
   schema has no order-level campaign ID.
 - The churn/risk model is rule-based by design, not because ML wasn't
   considered.
+- AI layer: all numbers come from a free 8B local model on CPU (20-80 s/answer); the samples are small (21 held-out
+  questions, 16 attacks, 18 injected faults) with wide confidence intervals, single run at temperature 0. The anomaly
+  threshold was calibrated on the same clean data, so "0 false alerts" is a calibration target. Say so.
