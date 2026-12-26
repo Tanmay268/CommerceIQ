@@ -1,23 +1,33 @@
-........................................................................ [ 14%]
-........................................................................ [ 28%]
-........................................................................ [ 42%]
-........................................................................ [ 56%]
-........................................................................ [ 70%]
-........................................................................ [ 84%]
-........................................................................ [ 98%]
-........                                                                 [100%]
+........................................................................ [ 12%]
+........................................................................ [ 25%]
+........................................................................ [ 38%]
+........................................................................ [ 51%]
+........................................................................ [ 64%]
+........................................................................ [ 77%]
+........................................................................ [ 90%]
+.....................................................                    [100%]
+============================== warnings summary ===============================
+tests/integration/test_api.py::test_every_endpoint_answers[/api/overview]
+tests/integration/test_api.py::test_overview_revenue_matches_metric_layer
+tests/integration/test_api.py::test_filters_narrow_the_numbers
+tests/integration/test_api.py::test_filters_narrow_the_numbers
+tests/integration/test_api.py::test_no_customer_names_leak
+  D:\Downloads\PROJECTS\Professional\CommerceIQ\venv\Lib\site-packages\statsmodels\tsa\base\tsa_model.py:473: ValueWarning: No frequency information was provided, so inferred frequency MS will be used.
+    self._init_dates(dates, freq)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
 =============================== tests coverage ================================
 _______________ coverage: platform win32, python 3.13.7-final-0 _______________
 
 Name                                      Stmts   Miss Branch BrPart  Cover
 ---------------------------------------------------------------------------
 commerceiq_ai\agent.py                      128      3     30      1    97%
-commerceiq_ai\anomaly.py                    208     21     72      5    89%
-commerceiq_ai\guardrails.py                 107      5     40      2    94%
-commerceiq_ai\llm.py                         76      0     16      2    98%
+commerceiq_ai\anomaly.py                    214     22     74      7    88%
+commerceiq_ai\guardrails.py                 122      5     46      2    95%
+commerceiq_ai\llm.py                         76      2     16      3    95%
 commerceiq_ai\mcp_server.py                  57     12      4      1    75%
-commerceiq_ai\rag.py                        129      4     50      3    96%
-commerceiq_ai\semantic_layer.py             121      2     60      3    97%
+commerceiq_ai\rag.py                        129      7     50      3    93%
+commerceiq_ai\semantic_layer.py             128      2     60      3    97%
 commerceiq_ai\tools.py                       80      4     18      1    95%
 dashboard\Home.py                            55      2      2      1    95%
 dashboard\ai_common.py                       33      1     10      2    93%
@@ -26,9 +36,10 @@ dashboard\pages\2_Product_Analytics.py       45      2      2      1    94%
 dashboard\pages\3_Marketing_Funnel.py        47      2      2      1    94%
 dashboard\pages\4_Ask_CommerceIQ.py          56     35     24      5    35%
 dashboard\pages\5_Anomaly_Watch.py           43     22     10      2    43%
-dashboard\queries.py                         62      4     26      5    90%
+dashboard\queries.py                         62      4     26      4    91%
 evals\golden.py                             148      5      6      2    94%
 evals\scoring.py                             59      2     24      1    96%
+src\bootstrap.py                             22      1     10      1    94%
 src\churn.py                                 42      1     10      1    96%
 src\clean_data.py                           200     21     16      4    88%
 src\db.py                                    27      6      2      1    76%
@@ -40,8 +51,8 @@ src\rfm.py                                   61      1     20      1    98%
 src\run_all.py                               17     10      6      1    35%
 src\run_sql_files.py                         40     19     16      2    52%
 ---------------------------------------------------------------------------
-TOTAL                                      2474    464    528     52    80%
+TOTAL                                      2525    471    546     55    80%
 
 5 files skipped due to complete coverage.
 Coverage JSON written to file D:\Downloads\PROJECTS\Professional\CommerceIQ\reports\coverage.json
-512 passed in 191.87s (0:03:11)
+557 passed, 5 warnings in 109.62s (0:01:49)

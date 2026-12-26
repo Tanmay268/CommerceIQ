@@ -153,8 +153,8 @@ def render(r: dict, df: pd.DataFrame) -> str:
         L.append(f"| {x['scenario']} | {x['severity']} | {x['fraction']} | {'yes' if x['detected'] else '**missed**'} | {x['z'] if x['z'] is not None else '-'} | "
                  f"{'; '.join(x['drivers'][:2]) or '-'} | {'yes' if x['top1'] else 'no'} | {'yes' if x['top3'] else 'no'} |")
     L += ["", "## How to read this", "",
-          "- **Trade-off chosen on purpose: a quiet monitor.** Thresholds were calibrated so the *untouched* data raises zero alerts "
-          "(segment threshold 4.0 is the smallest value that does; 3.5 gives three false alerts). That calibration used the same clean data, "
+          f"- **Trade-off chosen on purpose: a quiet monitor.** Thresholds were calibrated so the *untouched* data raises zero alerts "
+          f"(segment threshold {anomaly.SEG_Z_THRESHOLD} is the first quarter-step that does; 4.0 gives one false alert and 3.5 gives three). That calibration used the same clean data, "
           "so 'zero false alerts' is a calibration target, not an independent measurement; expect a few false alerts on new data.",
           "- **What it can and cannot see.** The data has ~85 orders and ~290 sessions a week, so noise is large relative to small faults: "
           "cancelling 35% of one category's orders (about 7 of 85 weekly orders) is inside normal variation. The *mild* and *medium* rows "

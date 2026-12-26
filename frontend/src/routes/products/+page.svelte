@@ -1,7 +1,7 @@
 <script>
 	import { resource, queryString } from '#lib/state.svelte.js';
 	import { C, tooltip, axis } from '#lib/charts.js';
-	import { moneyStr, int, pct } from '#lib/utils.js';
+	import { moneyStr, int, pct, esc } from '#lib/utils.js';
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import Card from '#lib/components/Card.svelte';
 	import Kpi from '#lib/components/Kpi.svelte';
@@ -20,7 +20,7 @@
 		return {
 			grid: { left: 8, right: 20, top: 40, bottom: 34, containLabel: true },
 			legend: { top: 0, left: 0, icon: 'circle', itemWidth: 8, itemHeight: 8, textStyle: { color: C.text, fontSize: 12 } },
-			tooltip: { ...tooltip, trigger: 'item', formatter: (p) => `<b>${p.data[2]}</b><br/>${p.seriesName}<br/>${int(p.data[0])} units · profit ${moneyStr(p.data[1])}<br/>margin ${p.data[3] ?? 'n/a'}%` },
+			tooltip: { ...tooltip, trigger: 'item', formatter: (p) => `<b>${esc(p.data[2])}</b><br/>${esc(p.seriesName)}<br/>${int(p.data[0])} units · profit ${moneyStr(p.data[1])}<br/>margin ${p.data[3] ?? 'n/a'}%` },
 			xAxis: { type: 'value', scale: true, name: 'Units sold  →', nameLocation: 'middle', nameGap: 26, nameTextStyle: { color: C.muted, fontSize: 11 }, ...axis, splitLine: { show: false } },
 			yAxis: { type: 'value', ...axis, nameTextStyle: { color: C.muted, fontSize: 11 }, axisLabel: { ...axis.axisLabel, formatter: (v) => moneyStr(v, 0).replace('₹', '') } },
 			series: cats.map((c, i) => ({

@@ -15,7 +15,7 @@ from pathlib import Path
 
 from . import semantic_layer as sl
 from .config import ROOT, database_url
-from .guardrails import execute_readonly
+from .guardrails import execute_readonly, safe_label
 from .llm import LLM, Usage
 from .tools import Toolbox, ToolOutcome
 
@@ -135,7 +135,7 @@ class Agent:
         enums = []
         for base, dims in sl.ENUM_DIMENSIONS.items():
             for d in dims:
-                vals = [r[0] for r in execute_readonly(self.db_url, sl.distinct_values_sql(base, d, 20)).rows]
+                vals = [safe_label(r[0]) for r in execute_readonly(self.db_url, sl.distinct_values_sql(base, d, 20)).rows]
                 enums.append(f"  {d} ({base}): {', '.join(vals)}")
         return (head + RULES_FULL + "\n\nMETRIC CATALOGUE (use these names in query_metric)\n" + sl.catalog_for_prompt()
                 + "\n\nFILTER VALUES (exact spelling; matching is case-insensitive)\n" + "\n".join(enums)

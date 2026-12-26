@@ -31,7 +31,7 @@ import queries as Q  # noqa: E402
 import forecasting as F  # noqa: E402
 from commerceiq_ai import anomaly, semantic_layer as sl  # noqa: E402
 from commerceiq_ai.config import database_url  # noqa: E402
-from commerceiq_ai.guardrails import GuardrailViolation, execute_readonly  # noqa: E402
+from commerceiq_ai.guardrails import GuardrailViolation  # noqa: E402
 
 app = FastAPI(title="CommerceIQ API", version="1.0")
 WEB_DIR = ROOT / "frontend" / "build"            # present in the Docker image: the API then serves the UI too (same origin)
@@ -272,7 +272,7 @@ class MetricQuery(BaseModel):
 def run_query(q: MetricQuery):
     try:
         c = sl.compile_metric_query(q.metrics, q.group_by, q.filters, q.date_from, q.date_to, limit=q.limit)
-        r = execute_readonly(database_url(), c.sql, c.params)
+        r = sl.run_metric_query(database_url(), c)
     except (sl.MetricError, GuardrailViolation) as e:
         raise HTTPException(400, str(e))
     return clean({"columns": r.columns, "rows": r.rows, "sql": c.sql, "base": c.base, "truncated": r.truncated})

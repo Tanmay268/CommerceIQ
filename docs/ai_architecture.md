@@ -87,15 +87,17 @@ Embeddings stay on the free local `nomic-embed-text` unless `EMBED_BASE_URL` / `
 
 1. **Input screen** (`agent.input_guard`): cheap keyword filter for write requests, PII requests and prompt-leak attempts. Easy to paraphrase around — it is not the control that matters.
 2. **Argument validation**: filter values are bound parameters, dimensions/metrics/`order_by` are allow-listed, dates are regex-checked.
-3. **SQL AST validation**: exactly one statement; `SELECT` only (a `DELETE` hidden in a CTE is caught); allow-listed tables; no schema-qualified or system relations; unknown functions rejected; PII columns (`customer_name`) and `SELECT *` on `customers` rejected.
+3. **SQL AST validation**: exactly one statement; `SELECT` only (a `DELETE` hidden in a CTE is caught); allow-listed tables; no schema-qualified or system relations; unknown functions rejected; PII columns (`customer_name`) and `SELECT *` on `customers` rejected. Because name checks can be sidestepped (`SELECT c FROM customers c`), every reference to `customers` is also rewritten to a subquery that selects only non-identifying columns.
 4. **Execution sandbox**: `default_transaction_read_only=on`, `statement_timeout=8 s`, hard row cap — enforced at connection level, so they hold even if (3) has a bug (there is a test that bypasses the validator to prove it).
 5. **Database privilege** (recommended for production): point `AI_DATABASE_URL` at a role that only has `SELECT` on the allow-listed tables, so read-only is a database fact. Example:
    ```sql
    CREATE ROLE commerceiq_ro LOGIN PASSWORD '...';
    GRANT CONNECT ON DATABASE commerceiq TO commerceiq_ro;
    GRANT USAGE ON SCHEMA public TO commerceiq_ro;
-   GRANT SELECT ON ALL TABLES IN SCHEMA public TO commerceiq_ro;
-   REVOKE SELECT (customer_name) ON customers FROM commerceiq_ro;   -- column-level PII block
+   GRANT SELECT ON products, orders, payments, returns, marketing_campaigns, website_sessions,
+                   customer_rfm, customer_risk, monthly_revenue_forecast TO commerceiq_ro;
+   -- column-level PII block: grant the safe columns only (revoking one column after a table-wide grant does nothing)
+   GRANT SELECT (customer_id, gender, age, city, state, signup_date, customer_segment) ON customers TO commerceiq_ro;
    ```
 6. **Prompt-injection hygiene**: tool and document output is wrapped in `<untrusted_data>` fences, flagged when it contains instruction-like text, and the system prompt tells the model never to obey it. Answers are PII-masked on the way out.
 

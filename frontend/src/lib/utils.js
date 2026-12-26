@@ -3,6 +3,9 @@ import { twMerge } from 'tailwind-merge';
 
 export const cn = (...a) => twMerge(clsx(a));
 
+/** Data strings (product names, categories...) must be escaped before going into tooltip or {@html} markup. */
+export const esc = (v) => (v == null ? '' : String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]));
+
 /** Indian-style compact money: 71434202 -> {sym:'₹', n:'7.14', unit:'Cr'} */
 export function money(v, digits = 2) {
 	if (v == null) return { sym: '', n: 'n/a', unit: '' };

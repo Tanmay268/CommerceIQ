@@ -8,6 +8,8 @@ from pathlib import Path
 
 import yaml
 
+from .guardrails import QueryResult, execute_readonly
+
 _CATALOG = yaml.safe_load((Path(__file__).parent / "metrics.yml").read_text(encoding="utf-8"))["bases"]
 DEFAULT_LIMIT, MAX_LIMIT = 50, 500
 _TIME_DIMS = {"date", "week", "month", "start_month"}
@@ -24,6 +26,7 @@ class Compiled:
     base: str
     metrics: list
     group_by: list
+    limit: int = DEFAULT_LIMIT
 
 
 def _expand(base: dict, name: str, seen=()) -> str:
@@ -65,7 +68,8 @@ def describe_catalog() -> list:
 
 def compile_metric_query(metrics: list, group_by: list | None = None, filters: dict | None = None,
                          date_from: str | None = None, date_to: str | None = None,
-                         order_by: str | None = None, descending: bool = True, limit: int | None = None) -> Compiled:
+                         order_by: str | None = None, descending: bool = True, limit: int | None = None,
+                         max_limit: int = MAX_LIMIT) -> Compiled:
     if not isinstance(group_by or [], (list, tuple)) or not isinstance(filters or {}, dict):
         raise MetricError("group_by must be a list of dimension names and filters an object of dimension -> values")
     group_by = list(group_by or [])
@@ -134,7 +138,7 @@ def compile_metric_query(metrics: list, group_by: list | None = None, filters: d
         time_dim = next((d for d in group_by if d in _TIME_DIMS), None)
         order_by, descending = (time_dim, False) if time_dim else (metrics[0], True)
     try:
-        limit = max(1, min(int(limit or DEFAULT_LIMIT), MAX_LIMIT))
+        limit = max(1, min(int(limit or DEFAULT_LIMIT), max_limit))
     except (TypeError, ValueError):
         raise MetricError("limit must be an integer")
 
@@ -145,7 +149,15 @@ def compile_metric_query(metrics: list, group_by: list | None = None, filters: d
         sql += "\nGROUP BY " + ", ".join(str(i + 1) for i in range(len(group_by)))
     sql += f"\nORDER BY {order_by} {'DESC' if descending else 'ASC'} NULLS LAST"
     sql += f"\nLIMIT {limit}"
-    return Compiled(sql, params, base_name, list(metrics), group_by)
+    return Compiled(sql, params, base_name, list(metrics), group_by, limit)
+
+
+def run_metric_query(url: str, c: Compiled) -> QueryResult:
+    """Execute a compiled query, reporting honestly when LIMIT cut rows off (one extra row is fetched to find out)."""
+    probe = c.sql.rsplit("LIMIT", 1)[0] + f"LIMIT {c.limit + 1}"
+    res = execute_readonly(url, probe, c.params, max_rows=c.limit)
+    res.sql = c.sql
+    return res
 
 
 def base_of_dimension(dim: str, prefer: str | None = None) -> str:

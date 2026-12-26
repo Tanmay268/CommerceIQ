@@ -1,11 +1,12 @@
 <script>
 	import { resource } from '#lib/state.svelte.js';
+	import { esc } from '#lib/utils.js';
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import State from '#lib/components/State.svelte';
 	import { ArrowRight } from 'lucide-svelte';
 	const res = resource(() => '/api/insights');
 	const items = $derived(res.data?.items ?? []);
-	const md = (t) => t.replace(/\*\*(.+?)\*\*/g, '<b class="text-ink">$1</b>').replace(/`(.+?)`/g, '<code class="rounded bg-slate-100 px-1">$1</code>');
+	const md = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, '<b class="text-ink">$1</b>').replace(/`(.+?)`/g, '<code class="rounded bg-slate-100 px-1">$1</code>');
 </script>
 
 <svelte:head><title>Insights · CommerceIQ</title></svelte:head>

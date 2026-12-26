@@ -6,7 +6,7 @@ import time
 from dataclasses import dataclass, field
 
 from . import semantic_layer as sl
-from .guardrails import GuardrailViolation, QueryResult, execute_readonly, neutralize_cell, wrap_untrusted
+from .guardrails import GuardrailViolation, QueryResult, execute_readonly, neutralize_cell, safe_label, wrap_untrusted
 
 MAX_ROWS_TO_MODEL = 25
 
@@ -111,7 +111,7 @@ class Toolbox:
         c = sl.compile_metric_query(
             metrics, a.get("group_by") or a.get("dimensions"), a.get("filters"), a.get("date_from"), a.get("date_to"),
             a.get("order_by"), a.get("descending", True), a.get("limit"))
-        res = execute_readonly(self.db_url, c.sql, c.params)
+        res = sl.run_metric_query(self.db_url, c)
         text = table_text(res)
         if not res.rows or (len(res.rows) == 1 and all(v in (0, None) for v in res.rows[0][len(c.group_by):])):
             text += "\n" + self._filter_hint(c, a)
@@ -123,7 +123,7 @@ class Toolbox:
         for dim in (a.get("filters") or {}):
             try:
                 r = execute_readonly(self.db_url, sl.distinct_values_sql(c.base, dim, 30))
-                hints.append(f"valid values for '{dim}': {', '.join(str(x[0]) for x in r.rows)}")
+                hints.append(f"valid values for '{dim}': {', '.join(safe_label(x[0]) for x in r.rows)}")
             except Exception:
                 pass
         return "HINT: no data matched. " + ("; ".join(hints) if hints else "Check date range and filters.")

@@ -33,7 +33,7 @@ ORDER BY cac ASC NULLS LAST;
 
 -- Q22. ROAS by channel (proxy: conversions x overall AOV, see attribution note above)
 WITH overall_aov AS (
-    SELECT AVG(o.quantity * p.selling_price * (1 - o.discount)) AS aov
+    SELECT SUM(o.quantity * p.selling_price * (1 - o.discount)) / NULLIF(COUNT(DISTINCT o.order_id), 0) AS aov
     FROM orders o
     JOIN products p ON p.product_id = o.product_id
     WHERE o.order_status <> 'Cancelled'

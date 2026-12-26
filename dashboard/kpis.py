@@ -103,7 +103,8 @@ def product_kpis(stats: pd.DataFrame) -> dict:
 
 
 def marketing_kpis(campaigns: pd.DataFrame, sessions: pd.DataFrame, sales_completed: pd.DataFrame) -> dict:
-    aov = sales_completed["revenue"].mean() if not sales_completed.empty else None
+    orders = sales_completed["order_id"].nunique()
+    aov = sales_completed["revenue"].sum() / orders if orders else None          # per order, not per row
     total_spend = campaigns["spend"].sum()
     total_conversions = campaigns["conversions"].sum()
     total_clicks = campaigns["clicks"].sum()

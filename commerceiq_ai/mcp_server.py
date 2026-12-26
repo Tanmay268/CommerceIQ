@@ -52,7 +52,7 @@ def query_metric(metrics: list[str], group_by: list[str] | None = None, filters:
     Example: metrics=["revenue","return_rate_pct"], group_by=["category"], filters={"state": ["Maharashtra"]}."""
     try:
         c = sl.compile_metric_query(metrics, group_by, filters, date_from, date_to, order_by, descending, limit)
-        out = _result(execute_readonly(_db(), c.sql, c.params))
+        out = _result(sl.run_metric_query(_db(), c))
         out["data_set"] = c.base
         return out
     except (sl.MetricError, GuardrailViolation) as e:

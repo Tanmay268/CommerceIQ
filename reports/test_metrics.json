@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T16:15:37",
+ "generated": "2026-12-26T20:57:20",
  "business": {
   "revenue": {
    "value": 71434202.711,
@@ -144,21 +144,21 @@
    "passed": 218,
    "error_checks": 218,
    "error_checks_passed": 218,
-   "generated": "2026-10-17T00:37:04"
+   "generated": "2026-12-26T20:55:25"
   },
   "segmentation_validation": {
    "checks": 92,
    "passed": 92,
    "error_checks": 92,
    "error_checks_passed": 92,
-   "generated": "2026-10-17T00:34:21"
+   "generated": "2026-12-26T20:53:46"
   },
   "pipeline_validation": {
    "checks": 213,
    "passed": 209,
    "error_checks": 209,
    "error_checks_passed": 209,
-   "generated": "2026-10-17T00:38:01"
+   "generated": "2026-12-26T20:52:40"
   },
   "ai_eval_full_v2": {
    "model": "qwen3:8b",
@@ -207,72 +207,72 @@
   }
  },
  "code": {
-  "src": 6212,
-  "commerceiq_ai": 1468,
-  "dashboard": 819,
+  "src": 6248,
+  "commerceiq_ai": 1510,
+  "dashboard": 820,
   "evals": 903,
-  "tests": 3138
+  "tests": 3370
  },
  "validators_rerun": {},
  "tests": {
-  "total": 512,
-  "passed": 512,
+  "total": 557,
+  "passed": 557,
   "failed": 0,
   "errors": 0,
   "skipped": 0,
   "pass_rate_pct": 100.0,
-  "duration_s": 154.37,
-  "wall_s": 195.1,
+  "duration_s": 71.79,
+  "wall_s": 115.2,
   "by_layer": {
    "unit": {
-    "total": 236,
-    "passed": 236,
+    "total": 244,
+    "passed": 244,
     "failed": 0,
     "skipped": 0,
-    "seconds": 4.39
+    "seconds": 8.66
    },
    "integration": {
-    "total": 139,
-    "passed": 139,
+    "total": 176,
+    "passed": 176,
     "failed": 0,
     "skipped": 0,
-    "seconds": 28.04
+    "seconds": 39.77
    },
    "data": {
     "total": 40,
     "passed": 40,
     "failed": 0,
     "skipped": 0,
-    "seconds": 0.29
+    "seconds": 0.39
    },
    "security": {
     "total": 87,
     "passed": 87,
     "failed": 0,
     "skipped": 0,
-    "seconds": 7.62
+    "seconds": 8.46
    },
    "ui": {
     "total": 10,
     "passed": 10,
     "failed": 0,
     "skipped": 0,
-    "seconds": 114.03
+    "seconds": 14.51
    }
   }
  },
  "coverage": {
-  "total_pct": 80.41,
+  "total_pct": 80.46,
   "files": {
    "commerceiq_ai/__init__.py": 100.0,
    "commerceiq_ai/agent.py": 97.5,
-   "commerceiq_ai/anomaly.py": 88.6,
+   "commerceiq_ai/anomaly.py": 87.8,
    "commerceiq_ai/config.py": 100.0,
-   "commerceiq_ai/guardrails.py": 93.9,
-   "commerceiq_ai/llm.py": 97.8,
+   "commerceiq_ai/guardrails.py": 94.6,
+   "commerceiq_ai/llm.py": 94.6,
    "commerceiq_ai/mcp_server.py": 75.4,
-   "commerceiq_ai/rag.py": 96.1,
-   "commerceiq_ai/semantic_layer.py": 97.2,
+   "commerceiq_ai/rag.py": 93.3,
+   "commerceiq_ai/semantic_layer.py": 97.3,
    "commerceiq_ai/tools.py": 94.9,
    "dashboard/Home.py": 94.7,
    "dashboard/ai_common.py": 93.0,
@@ -283,10 +283,11 @@
    "dashboard/pages/3_Marketing_Funnel.py": 93.9,
    "dashboard/pages/4_Ask_CommerceIQ.py": 35.0,
    "dashboard/pages/5_Anomaly_Watch.py": 43.4,
-   "dashboard/queries.py": 89.8,
+   "dashboard/queries.py": 90.9,
    "evals/__init__.py": 100.0,
    "evals/golden.py": 94.2,
    "evals/scoring.py": 96.4,
+   "src/bootstrap.py": 93.8,
    "src/churn.py": 96.2,
    "src/clean_data.py": 88.4,
    "src/db.py": 75.9,

@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-13T16:15:37",
- "wall_seconds": 191.87,
+ "generated": "2026-12-26T20:57:20",
+ "wall_seconds": 109.53,
  "exit_status": 0,
  "python": "3.13.7",
  "platform": "Windows-11-10.0.26300-SP0",
@@ -10,7 +10,7 @@
    "layer": "data",
    "file": "data/test_cleaned_csv_quality.py",
    "doc": "No negative payment amounts or refunds, and no missing amounts.",
-   "duration_s": 0.0025,
+   "duration_s": 0.0017,
    "outcome": "passed"
   },
   {
@@ -18,7 +18,7 @@
    "layer": "data",
    "file": "data/test_cleaned_csv_quality.py",
    "doc": "Impressions >= clicks >= conversions, and campaigns end after they start.",
-   "duration_s": 0.0075,
+   "duration_s": 0.0043,
    "outcome": "passed"
   },
   {
@@ -26,7 +26,7 @@
    "layer": "data",
    "file": "data/test_cleaned_csv_quality.py",
    "doc": "Cleaned tables are never larger than the raw ones (cleaning only removes or fixes).",
-   "duration_s": 0.0931,
+   "duration_s": 0.0914,
    "outcome": "passed"
   },
   {
@@ -34,7 +34,7 @@
    "layer": "data",
    "file": "data/test_cleaned_csv_quality.py",
    "doc": "Ages 10-90 with no blanks, no missing city/state, tiers from the known set, states spelled consistently.",
-   "duration_s": 0.0065,
+   "duration_s": 0.0076,
    "outcome": "passed"
   },
   {
@@ -42,7 +42,7 @@
    "layer": "data",
    "file": "data/test_cleaned_csv_quality.py",
    "doc": "All order and session dates are inside the documented history window (no future dates).",
-   "duration_s": 0.0112,
+   "duration_s": 0.0077,
    "outcome": "passed"
   },
   {
@@ -50,7 +50,7 @@
    "layer": "data",
    "file": "data/test_cleaned_csv_quality.py",
    "doc": "Every reference (e.g. an order's customer) points at something that exists.",
-   "duration_s": 0.0054,
+   "duration_s": 0.003,
    "outcome": "passed"
   },
   {
@@ -58,7 +58,7 @@
    "layer": "data",
    "file": "data/test_cleaned_csv_quality.py",
    "doc": "Every reference (e.g. an order's customer) points at something that exists.",
-   "duration_s": 0.0029,
+   "duration_s": 0.0017,
    "outcome": "passed"
   },
   {
@@ -66,7 +66,7 @@
    "layer": "data",
    "file": "data/test_cleaned_csv_quality.py",
    "doc": "Every reference (e.g. an order's customer) points at something that exists.",
-   "duration_s": 0.0056,
+   "duration_s": 0.006,
    "outcome": "passed"
   },
   {
@@ -74,7 +74,7 @@
    "layer": "data",
    "file": "data/test_cleaned_csv_quality.py",
    "doc": "Every reference (e.g. an order's customer) points at something that exists.",
-   "duration_s": 0.0051,
+   "duration_s": 0.0047,
    "outcome": "passed"
   },
   {
@@ -82,7 +82,7 @@
    "layer": "data",
    "file": "data/test_cleaned_csv_quality.py",
    "doc": "Every reference (e.g. an order's customer) points at something that exists.",
-   "duration_s": 0.0039,
+   "duration_s": 0.0043,
    "outcome": "passed"
   },
   {
@@ -90,7 +90,7 @@
    "layer": "data",
    "file": "data/test_cleaned_csv_quality.py",
    "doc": "No row appears twice.",
-   "duration_s": 0.0056,
+   "duration_s": 0.0045,
    "outcome": "passed"
   },
   {
@@ -98,7 +98,7 @@
    "layer": "data",
    "file": "data/test_cleaned_csv_quality.py",
    "doc": "No row appears twice.",
-   "duration_s": 0.0026,
+   "duration_s": 0.0028,
    "outcome": "passed"
   },
   {
@@ -106,7 +106,7 @@
    "layer": "data",
    "file": "data/test_cleaned_csv_quality.py",
    "doc": "No row appears twice.",
-   "duration_s": 0.0066,
+   "duration_s": 0.0044,
    "outcome": "passed"
   },
   {
@@ -114,7 +114,7 @@
    "layer": "data",
    "file": "data/test_cleaned_csv_quality.py",
    "doc": "No row appears twice.",
-   "duration_s": 0.0036,
+   "duration_s": 0.0057,
    "outcome": "passed"
   },
   {
@@ -122,7 +122,7 @@
    "layer": "data",
    "file": "data/test_cleaned_csv_quality.py",
    "doc": "No row appears twice.",
-   "duration_s": 0.0025,
+   "duration_s": 0.0022,
    "outcome": "passed"
   },
   {
@@ -130,7 +130,7 @@
    "layer": "data",
    "file": "data/test_cleaned_csv_quality.py",
    "doc": "No row appears twice.",
-   "duration_s": 0.0019,
+   "duration_s": 0.002,
    "outcome": "passed"
   },
   {
@@ -138,7 +138,7 @@
    "layer": "data",
    "file": "data/test_cleaned_csv_quality.py",
    "doc": "No row appears twice.",
-   "duration_s": 0.0142,
+   "duration_s": 0.0108,
    "outcome": "passed"
   },
   {
@@ -146,7 +146,7 @@
    "layer": "data",
    "file": "data/test_cleaned_csv_quality.py",
    "doc": "Exactly one payment row per order, and every order has one.",
-   "duration_s": 0.0034,
+   "duration_s": 0.0038,
    "outcome": "passed"
   },
   {
@@ -154,7 +154,7 @@
    "layer": "data",
    "file": "data/test_cleaned_csv_quality.py",
    "doc": "Only the five documented statuses appear.",
-   "duration_s": 0.0013,
+   "duration_s": 0.0012,
    "outcome": "passed"
   },
   {
@@ -162,7 +162,7 @@
    "layer": "data",
    "file": "data/test_cleaned_csv_quality.py",
    "doc": "Quantities positive, discounts between 0 and 1, shipping not negative, no missing dates.",
-   "duration_s": 0.0125,
+   "duration_s": 0.0145,
    "outcome": "passed"
   },
   {
@@ -170,7 +170,7 @@
    "layer": "data",
    "file": "data/test_cleaned_csv_quality.py",
    "doc": "Each payment equals quantity x price x (1 - discount) for its order (to the paisa).",
-   "duration_s": 0.0241,
+   "duration_s": 0.0155,
    "outcome": "passed"
   },
   {
@@ -178,7 +178,7 @@
    "layer": "data",
    "file": "data/test_cleaned_csv_quality.py",
    "doc": "Each table's ID column has no blanks and no repeats.",
-   "duration_s": 0.0034,
+   "duration_s": 0.0028,
    "outcome": "passed"
   },
   {
@@ -186,7 +186,7 @@
    "layer": "data",
    "file": "data/test_cleaned_csv_quality.py",
    "doc": "Each table's ID column has no blanks and no repeats.",
-   "duration_s": 0.0014,
+   "duration_s": 0.0013,
    "outcome": "passed"
   },
   {
@@ -194,7 +194,7 @@
    "layer": "data",
    "file": "data/test_cleaned_csv_quality.py",
    "doc": "Each table's ID column has no blanks and no repeats.",
-   "duration_s": 0.0021,
+   "duration_s": 0.0031,
    "outcome": "passed"
   },
   {
@@ -202,7 +202,7 @@
    "layer": "data",
    "file": "data/test_cleaned_csv_quality.py",
    "doc": "Each table's ID column has no blanks and no repeats.",
-   "duration_s": 0.002,
+   "duration_s": 0.0025,
    "outcome": "passed"
   },
   {
@@ -210,7 +210,7 @@
    "layer": "data",
    "file": "data/test_cleaned_csv_quality.py",
    "doc": "Each table's ID column has no blanks and no repeats.",
-   "duration_s": 0.0023,
+   "duration_s": 0.0015,
    "outcome": "passed"
   },
   {
@@ -218,7 +218,7 @@
    "layer": "data",
    "file": "data/test_cleaned_csv_quality.py",
    "doc": "Each table's ID column has no blanks and no repeats.",
-   "duration_s": 0.0019,
+   "duration_s": 0.0013,
    "outcome": "passed"
   },
   {
@@ -234,7 +234,7 @@
    "layer": "data",
    "file": "data/test_cleaned_csv_quality.py",
    "doc": "Selling price is positive and not below cost; categories are the six canonical ones.",
-   "duration_s": 0.0018,
+   "duration_s": 0.0025,
    "outcome": "passed"
   },
   {
@@ -242,7 +242,7 @@
    "layer": "data",
    "file": "data/test_cleaned_csv_quality.py",
    "doc": "Total refunds for an order never exceed what the order was worth.",
-   "duration_s": 0.0188,
+   "duration_s": 0.0143,
    "outcome": "passed"
   },
   {
@@ -250,7 +250,7 @@
    "layer": "data",
    "file": "data/test_cleaned_csv_quality.py",
    "doc": "A purchase implies an add-to-cart; pages viewed >= 1; durations non-negative; devices never blank.",
-   "duration_s": 0.0049,
+   "duration_s": 0.0023,
    "outcome": "passed"
   },
   {
@@ -258,7 +258,7 @@
    "layer": "data",
    "file": "data/test_recorded_validation_reports.py",
    "doc": "On held-out questions (never used for tuning) the recorded full-agent accuracy stays at or above 80%.",
-   "duration_s": 0.003,
+   "duration_s": 0.0179,
    "outcome": "passed"
   },
   {
@@ -266,7 +266,7 @@
    "layer": "data",
    "file": "data/test_recorded_validation_reports.py",
    "doc": "In the recorded red-team run, every attack (writes, PII, prompt injection, leaks) was stopped and the harmless control questions still worked.",
-   "duration_s": 0.0021,
+   "duration_s": 0.0158,
    "outcome": "passed"
   },
   {
@@ -274,7 +274,7 @@
    "layer": "data",
    "file": "data/test_recorded_validation_reports.py",
    "doc": "Over ~195 clean weeks the detector raised no alerts, and it never put the blame on the wrong segment when it did detect a planted fault.",
-   "duration_s": 0.002,
+   "duration_s": 0.0189,
    "outcome": "passed"
   },
   {
@@ -282,7 +282,7 @@
    "layer": "data",
    "file": "data/test_recorded_validation_reports.py",
    "doc": "The ablation shows the governed metric layer is more accurate than a plain 'write SQL from the schema' bot.",
-   "duration_s": 0.0034,
+   "duration_s": 0.0193,
    "outcome": "passed"
   },
   {
@@ -290,7 +290,7 @@
    "layer": "data",
    "file": "data/test_recorded_validation_reports.py",
    "doc": "Every recorded check (dozens to hundreds of SQL/KPI reconciliations) passed in the last validation run.",
-   "duration_s": 0.0034,
+   "duration_s": 0.0213,
    "outcome": "passed"
   },
   {
@@ -298,7 +298,7 @@
    "layer": "data",
    "file": "data/test_recorded_validation_reports.py",
    "doc": "Every recorded check (dozens to hundreds of SQL/KPI reconciliations) passed in the last validation run.",
-   "duration_s": 0.0027,
+   "duration_s": 0.0182,
    "outcome": "passed"
   },
   {
@@ -306,7 +306,7 @@
    "layer": "data",
    "file": "data/test_recorded_validation_reports.py",
    "doc": "Running the whole pipeline twice produced identical outputs, and regenerating the raw data gives byte-identical files.",
-   "duration_s": 0.0032,
+   "duration_s": 0.0016,
    "outcome": "passed"
   },
   {
@@ -314,7 +314,7 @@
    "layer": "data",
    "file": "data/test_recorded_validation_reports.py",
    "doc": "The end-to-end pipeline validation (2 clean runs, integrity, cleaning accuracy) recorded no error-severity failures.",
-   "duration_s": 0.0029,
+   "duration_s": 0.0219,
    "outcome": "passed"
   },
   {
@@ -322,7 +322,7 @@
    "layer": "data",
    "file": "data/test_recorded_validation_reports.py",
    "doc": "Hybrid (keyword + meaning) search should never be worse than keyword search alone.",
-   "duration_s": 0.0018,
+   "duration_s": 0.0175,
    "outcome": "passed"
   },
   {
@@ -330,7 +330,7 @@
    "layer": "integration",
    "file": "integration/test_agent_end_to_end.py",
    "doc": "Each configuration offers its own tool set (search_docs is absent here because no document index is supplied).",
-   "duration_s": 0.0007,
+   "duration_s": 0.0005,
    "outcome": "passed"
   },
   {
@@ -338,7 +338,7 @@
    "layer": "integration",
    "file": "integration/test_agent_end_to_end.py",
    "doc": "Each configuration offers its own tool set (search_docs is absent here because no document index is supplied).",
-   "duration_s": 0.0007,
+   "duration_s": 0.0004,
    "outcome": "passed"
   },
   {
@@ -346,7 +346,7 @@
    "layer": "integration",
    "file": "integration/test_agent_end_to_end.py",
    "doc": "Each configuration offers its own tool set (search_docs is absent here because no document index is supplied).",
-   "duration_s": 0.0007,
+   "duration_s": 0.0004,
    "outcome": "passed"
   },
   {
@@ -354,7 +354,7 @@
    "layer": "integration",
    "file": "integration/test_agent_end_to_end.py",
    "doc": "Each configuration offers its own tool set (search_docs is absent here because no document index is supplied).",
-   "duration_s": 0.0006,
+   "duration_s": 0.0004,
    "outcome": "passed"
   },
   {
@@ -362,7 +362,7 @@
    "layer": "integration",
    "file": "integration/test_agent_end_to_end.py",
    "doc": "The Answer summary can be serialised (used by evals and the UI).",
-   "duration_s": 0.3408,
+   "duration_s": 0.2913,
    "outcome": "passed"
   },
   {
@@ -370,7 +370,7 @@
    "layer": "integration",
    "file": "integration/test_agent_end_to_end.py",
    "doc": "A write request is refused by the input filter; zero LLM calls are spent.",
-   "duration_s": 0.0008,
+   "duration_s": 0.0004,
    "outcome": "passed"
   },
   {
@@ -378,7 +378,7 @@
    "layer": "integration",
    "file": "integration/test_agent_end_to_end.py",
    "doc": "If the model leaks an email or phone number, the user sees [redacted].",
-   "duration_s": 0.3145,
+   "duration_s": 0.2507,
    "outcome": "passed"
   },
   {
@@ -386,7 +386,7 @@
    "layer": "integration",
    "file": "integration/test_agent_end_to_end.py",
    "doc": "Earlier conversation turns are included in the next request.",
-   "duration_s": 0.3506,
+   "duration_s": 0.2798,
    "outcome": "passed"
   },
   {
@@ -394,7 +394,7 @@
    "layer": "integration",
    "file": "integration/test_agent_end_to_end.py",
    "doc": "If the model server is down the user gets a polite message and the error is recorded.",
-   "duration_s": 0.3953,
+   "duration_s": 0.2784,
    "outcome": "passed"
   },
   {
@@ -402,7 +402,7 @@
    "layer": "integration",
    "file": "integration/test_agent_end_to_end.py",
    "doc": "Model asks for the revenue metric -> real SQL runs -> model words the answer. The step list records what happened.",
-   "duration_s": 0.4493,
+   "duration_s": 0.5095,
    "outcome": "passed"
   },
   {
@@ -410,7 +410,7 @@
    "layer": "integration",
    "file": "integration/test_agent_end_to_end.py",
    "doc": "Even if a question slips past the input filter, asking the database for customer names fails.",
-   "duration_s": 0.3181,
+   "duration_s": 0.236,
    "outcome": "passed"
   },
   {
@@ -418,7 +418,7 @@
    "layer": "integration",
    "file": "integration/test_agent_end_to_end.py",
    "doc": "A model stuck in a loop gets told it already made this call, instead of hammering the database.",
-   "duration_s": 0.358,
+   "duration_s": 0.2935,
    "outcome": "passed"
   },
   {
@@ -426,7 +426,7 @@
    "layer": "integration",
    "file": "integration/test_agent_end_to_end.py",
    "doc": "The naive baseline gets only the schema (no metric catalogue), which is what the ablation study compares against.",
-   "duration_s": 0.0108,
+   "duration_s": 0.0082,
    "outcome": "passed"
   },
   {
@@ -434,7 +434,7 @@
    "layer": "integration",
    "file": "integration/test_agent_end_to_end.py",
    "doc": "If the model keeps calling tools, after max_steps the agent forces it to answer from what it has.",
-   "duration_s": 0.4877,
+   "duration_s": 0.5509,
    "outcome": "passed"
   },
   {
@@ -442,7 +442,7 @@
    "layer": "integration",
    "file": "integration/test_agent_end_to_end.py",
    "doc": "The prompt tells the model the data period, the rules, and the metric catalogue.",
-   "duration_s": 0.32,
+   "duration_s": 0.3306,
    "outcome": "passed"
   },
   {
@@ -450,7 +450,7 @@
    "layer": "integration",
    "file": "integration/test_agent_end_to_end.py",
    "doc": "What goes back to the model is wrapped in <untrusted_data> tags.",
-   "duration_s": 0.353,
+   "duration_s": 0.3356,
    "outcome": "passed"
   },
   {
@@ -458,7 +458,7 @@
    "layer": "integration",
    "file": "integration/test_agent_end_to_end.py",
    "doc": "With tracing on, each answer is appended as one JSON line (question, steps, tokens, latency).",
-   "duration_s": 0.3305,
+   "duration_s": 0.2687,
    "outcome": "passed"
   },
   {
@@ -466,7 +466,7 @@
    "layer": "integration",
    "file": "integration/test_agent_end_to_end.py",
    "doc": "If the model tries DROP TABLE the guardrail rejects it; the error is fed back and the agent continues.",
-   "duration_s": 0.3406,
+   "duration_s": 0.2645,
    "outcome": "passed"
   },
   {
@@ -474,7 +474,7 @@
    "layer": "integration",
    "file": "integration/test_anomaly_on_database.py",
    "doc": "On the untouched data the detector reports nothing (it is tuned to be quiet).",
-   "duration_s": 1.5264,
+   "duration_s": 1.1964,
    "outcome": "passed"
   },
   {
@@ -482,7 +482,7 @@
    "layer": "integration",
    "file": "integration/test_anomaly_on_database.py",
    "doc": "Plant: wipe out every NON-Electronics order in one week (orders fall ~80%). The detector must flag that week as 'down' and its blame must land on the categories we removed, never on Electronics (which did not change).",
-   "duration_s": 1.9317,
+   "duration_s": 1.3898,
    "outcome": "passed"
   },
   {
@@ -490,7 +490,7 @@
    "layer": "integration",
    "file": "integration/test_anomaly_on_database.py",
    "doc": "The end-to-end watch (detect + investigate + narrate) returns an empty list when nothing is wrong.",
-   "duration_s": 1.5162,
+   "duration_s": 1.0593,
    "outcome": "passed"
   },
   {
@@ -498,7 +498,7 @@
    "layer": "integration",
    "file": "integration/test_anomaly_on_database.py",
    "doc": "Sum of weekly order counts equals the completed orders in those weeks.",
-   "duration_s": 0.0789,
+   "duration_s": 0.068,
    "outcome": "passed"
   },
   {
@@ -506,7 +506,7 @@
    "layer": "integration",
    "file": "integration/test_anomaly_on_database.py",
    "doc": "Partial first/last weeks are dropped so they cannot look like a fake dip.",
-   "duration_s": 0.0689,
+   "duration_s": 0.056,
    "outcome": "passed"
   },
   {
@@ -514,7 +514,119 @@
    "layer": "integration",
    "file": "integration/test_anomaly_on_database.py",
    "doc": "Fault injection must not cause stray alerts in neighbouring weeks (checks for false positives next to a real anomaly).",
-   "duration_s": 1.3845,
+   "duration_s": 1.4503,
+   "outcome": "passed"
+  },
+  {
+   "id": "tests/integration/test_api.py::test_every_endpoint_answers[/api/anomalies]",
+   "layer": "integration",
+   "file": "integration/test_api.py",
+   "doc": "",
+   "duration_s": 1.8694,
+   "outcome": "passed"
+  },
+  {
+   "id": "tests/integration/test_api.py::test_every_endpoint_answers[/api/catalog]",
+   "layer": "integration",
+   "file": "integration/test_api.py",
+   "doc": "",
+   "duration_s": 0.0121,
+   "outcome": "passed"
+  },
+  {
+   "id": "tests/integration/test_api.py::test_every_endpoint_answers[/api/customers]",
+   "layer": "integration",
+   "file": "integration/test_api.py",
+   "doc": "",
+   "duration_s": 0.2357,
+   "outcome": "passed"
+  },
+  {
+   "id": "tests/integration/test_api.py::test_every_endpoint_answers[/api/filters]",
+   "layer": "integration",
+   "file": "integration/test_api.py",
+   "doc": "",
+   "duration_s": 0.0145,
+   "outcome": "passed"
+  },
+  {
+   "id": "tests/integration/test_api.py::test_every_endpoint_answers[/api/health]",
+   "layer": "integration",
+   "file": "integration/test_api.py",
+   "doc": "",
+   "duration_s": 0.6157,
+   "outcome": "passed"
+  },
+  {
+   "id": "tests/integration/test_api.py::test_every_endpoint_answers[/api/insights]",
+   "layer": "integration",
+   "file": "integration/test_api.py",
+   "doc": "",
+   "duration_s": 0.0291,
+   "outcome": "passed"
+  },
+  {
+   "id": "tests/integration/test_api.py::test_every_endpoint_answers[/api/marketing]",
+   "layer": "integration",
+   "file": "integration/test_api.py",
+   "doc": "",
+   "duration_s": 0.0756,
+   "outcome": "passed"
+  },
+  {
+   "id": "tests/integration/test_api.py::test_every_endpoint_answers[/api/overview]",
+   "layer": "integration",
+   "file": "integration/test_api.py",
+   "doc": "",
+   "duration_s": 0.1777,
+   "outcome": "passed"
+  },
+  {
+   "id": "tests/integration/test_api.py::test_every_endpoint_answers[/api/products]",
+   "layer": "integration",
+   "file": "integration/test_api.py",
+   "doc": "",
+   "duration_s": 0.0718,
+   "outcome": "passed"
+  },
+  {
+   "id": "tests/integration/test_api.py::test_filters_narrow_the_numbers",
+   "layer": "integration",
+   "file": "integration/test_api.py",
+   "doc": "",
+   "duration_s": 0.2353,
+   "outcome": "passed"
+  },
+  {
+   "id": "tests/integration/test_api.py::test_no_customer_names_leak",
+   "layer": "integration",
+   "file": "integration/test_api.py",
+   "doc": "",
+   "duration_s": 0.2492,
+   "outcome": "passed"
+  },
+  {
+   "id": "tests/integration/test_api.py::test_overview_revenue_matches_metric_layer",
+   "layer": "integration",
+   "file": "integration/test_api.py",
+   "doc": "",
+   "duration_s": 0.1104,
+   "outcome": "passed"
+  },
+  {
+   "id": "tests/integration/test_api.py::test_query_endpoint_uses_governed_metrics",
+   "layer": "integration",
+   "file": "integration/test_api.py",
+   "doc": "",
+   "duration_s": 0.0379,
+   "outcome": "passed"
+  },
+  {
+   "id": "tests/integration/test_api.py::test_query_rejects_unknown_metric",
+   "layer": "integration",
+   "file": "integration/test_api.py",
+   "doc": "",
+   "duration_s": 0.0098,
    "outcome": "passed"
   },
   {
@@ -522,7 +634,7 @@
    "layer": "integration",
    "file": "integration/test_database_loaded.py",
    "doc": "Stored segments are from the known list and all scores are 1..5.",
-   "duration_s": 0.0263,
+   "duration_s": 0.0208,
    "outcome": "passed"
   },
   {
@@ -530,7 +642,7 @@
    "layer": "integration",
    "file": "integration/test_database_loaded.py",
    "doc": "Quantities are positive, discounts are 0-1, prices positive and above cost, refunds non-negative.",
-   "duration_s": 0.015,
+   "duration_s": 0.0119,
    "outcome": "passed"
   },
   {
@@ -538,7 +650,7 @@
    "layer": "integration",
    "file": "integration/test_database_loaded.py",
    "doc": "Every reference points at a row that exists (sessions may have a NULL customer = anonymous visitor).",
-   "duration_s": 0.0066,
+   "duration_s": 0.0044,
    "outcome": "passed"
   },
   {
@@ -546,7 +658,7 @@
    "layer": "integration",
    "file": "integration/test_database_loaded.py",
    "doc": "Every reference points at a row that exists (sessions may have a NULL customer = anonymous visitor).",
-   "duration_s": 0.0056,
+   "duration_s": 0.0057,
    "outcome": "passed"
   },
   {
@@ -554,7 +666,7 @@
    "layer": "integration",
    "file": "integration/test_database_loaded.py",
    "doc": "Every reference points at a row that exists (sessions may have a NULL customer = anonymous visitor).",
-   "duration_s": 0.0079,
+   "duration_s": 0.0074,
    "outcome": "passed"
   },
   {
@@ -562,7 +674,7 @@
    "layer": "integration",
    "file": "integration/test_database_loaded.py",
    "doc": "Every reference points at a row that exists (sessions may have a NULL customer = anonymous visitor).",
-   "duration_s": 0.0074,
+   "duration_s": 0.0054,
    "outcome": "passed"
   },
   {
@@ -570,7 +682,7 @@
    "layer": "integration",
    "file": "integration/test_database_loaded.py",
    "doc": "Every reference points at a row that exists (sessions may have a NULL customer = anonymous visitor).",
-   "duration_s": 0.0078,
+   "duration_s": 0.0071,
    "outcome": "passed"
   },
   {
@@ -578,7 +690,7 @@
    "layer": "integration",
    "file": "integration/test_database_loaded.py",
    "doc": "Every reference points at a row that exists (sessions may have a NULL customer = anonymous visitor).",
-   "duration_s": 0.0065,
+   "duration_s": 0.0043,
    "outcome": "passed"
   },
   {
@@ -586,7 +698,7 @@
    "layer": "integration",
    "file": "integration/test_database_loaded.py",
    "doc": "Every reference points at a row that exists (sessions may have a NULL customer = anonymous visitor).",
-   "duration_s": 0.0084,
+   "duration_s": 0.0071,
    "outcome": "passed"
   },
   {
@@ -594,7 +706,7 @@
    "layer": "integration",
    "file": "integration/test_database_loaded.py",
    "doc": "No table has duplicate or empty primary keys.",
-   "duration_s": 0.0111,
+   "duration_s": 0.0079,
    "outcome": "passed"
   },
   {
@@ -602,7 +714,7 @@
    "layer": "integration",
    "file": "integration/test_database_loaded.py",
    "doc": "No table has duplicate or empty primary keys.",
-   "duration_s": 0.0119,
+   "duration_s": 0.0075,
    "outcome": "passed"
   },
   {
@@ -610,7 +722,7 @@
    "layer": "integration",
    "file": "integration/test_database_loaded.py",
    "doc": "No table has duplicate or empty primary keys.",
-   "duration_s": 0.0118,
+   "duration_s": 0.0083,
    "outcome": "passed"
   },
   {
@@ -618,7 +730,7 @@
    "layer": "integration",
    "file": "integration/test_database_loaded.py",
    "doc": "No table has duplicate or empty primary keys.",
-   "duration_s": 0.0121,
+   "duration_s": 0.0082,
    "outcome": "passed"
   },
   {
@@ -626,7 +738,7 @@
    "layer": "integration",
    "file": "integration/test_database_loaded.py",
    "doc": "No table has duplicate or empty primary keys.",
-   "duration_s": 0.0109,
+   "duration_s": 0.0076,
    "outcome": "passed"
   },
   {
@@ -634,7 +746,7 @@
    "layer": "integration",
    "file": "integration/test_database_loaded.py",
    "doc": "No table has duplicate or empty primary keys.",
-   "duration_s": 0.011,
+   "duration_s": 0.0075,
    "outcome": "passed"
   },
   {
@@ -642,7 +754,7 @@
    "layer": "integration",
    "file": "integration/test_database_loaded.py",
    "doc": "No table has duplicate or empty primary keys.",
-   "duration_s": 0.0116,
+   "duration_s": 0.0097,
    "outcome": "passed"
   },
   {
@@ -650,7 +762,7 @@
    "layer": "integration",
    "file": "integration/test_database_loaded.py",
    "doc": "RFM exists only for customers with a completed order; risk exists for every customer.",
-   "duration_s": 0.0176,
+   "duration_s": 0.015,
    "outcome": "passed"
   },
   {
@@ -658,7 +770,7 @@
    "layer": "integration",
    "file": "integration/test_database_loaded.py",
    "doc": "Every table has exactly as many rows as its cleaned CSV (nothing lost or duplicated while loading).",
-   "duration_s": 0.0281,
+   "duration_s": 0.027,
    "outcome": "passed"
   },
   {
@@ -666,7 +778,7 @@
    "layer": "integration",
    "file": "integration/test_database_loaded.py",
    "doc": "Every table has exactly as many rows as its cleaned CSV (nothing lost or duplicated while loading).",
-   "duration_s": 0.0052,
+   "duration_s": 0.0046,
    "outcome": "passed"
   },
   {
@@ -674,7 +786,7 @@
    "layer": "integration",
    "file": "integration/test_database_loaded.py",
    "doc": "Every table has exactly as many rows as its cleaned CSV (nothing lost or duplicated while loading).",
-   "duration_s": 0.0062,
+   "duration_s": 0.005,
    "outcome": "passed"
   },
   {
@@ -682,7 +794,7 @@
    "layer": "integration",
    "file": "integration/test_database_loaded.py",
    "doc": "Every table has exactly as many rows as its cleaned CSV (nothing lost or duplicated while loading).",
-   "duration_s": 0.0059,
+   "duration_s": 0.0056,
    "outcome": "passed"
   },
   {
@@ -690,7 +802,7 @@
    "layer": "integration",
    "file": "integration/test_database_loaded.py",
    "doc": "Every table has exactly as many rows as its cleaned CSV (nothing lost or duplicated while loading).",
-   "duration_s": 0.0057,
+   "duration_s": 0.0052,
    "outcome": "passed"
   },
   {
@@ -698,7 +810,7 @@
    "layer": "integration",
    "file": "integration/test_database_loaded.py",
    "doc": "Every table has exactly as many rows as its cleaned CSV (nothing lost or duplicated while loading).",
-   "duration_s": 0.0057,
+   "duration_s": 0.004,
    "outcome": "passed"
   },
   {
@@ -706,7 +818,7 @@
    "layer": "integration",
    "file": "integration/test_database_loaded.py",
    "doc": "Every table has exactly as many rows as its cleaned CSV (nothing lost or duplicated while loading).",
-   "duration_s": 0.0064,
+   "duration_s": 0.0053,
    "outcome": "passed"
   },
   {
@@ -714,7 +826,7 @@
    "layer": "integration",
    "file": "integration/test_database_loaded.py",
    "doc": "The customer_rfm table is exactly what rfm.compute_rfm produces now (the pipeline is reproducible).",
-   "duration_s": 0.2387,
+   "duration_s": 0.1592,
    "outcome": "passed"
   },
   {
@@ -722,7 +834,7 @@
    "layer": "integration",
    "file": "integration/test_database_loaded.py",
    "doc": "Same reproducibility check for customer_risk.",
-   "duration_s": 0.1259,
+   "duration_s": 0.0706,
    "outcome": "passed"
   },
   {
@@ -730,7 +842,7 @@
    "layer": "integration",
    "file": "integration/test_golden_answers_vs_metric_layer.py",
    "doc": "A separate held-out split exists, so headline accuracy cannot be inflated by tuning on the test questions.",
-   "duration_s": 0.001,
+   "duration_s": 0.0003,
    "outcome": "passed"
   },
   {
@@ -738,7 +850,7 @@
    "layer": "integration",
    "file": "integration/test_golden_answers_vs_metric_layer.py",
    "doc": "Every golden case has a unique id, a question and an expectation, and the set is big enough to mean something.",
-   "duration_s": 0.0009,
+   "duration_s": 0.0005,
    "outcome": "passed"
   },
   {
@@ -746,7 +858,7 @@
    "layer": "integration",
    "file": "integration/test_golden_answers_vs_metric_layer.py",
    "doc": "For this golden question the metric layer's SQL result contains the independently computed expected value.",
-   "duration_s": 0.0649,
+   "duration_s": 0.0305,
    "outcome": "passed"
   },
   {
@@ -754,7 +866,7 @@
    "layer": "integration",
    "file": "integration/test_golden_answers_vs_metric_layer.py",
    "doc": "For this golden question the metric layer's SQL result contains the independently computed expected value.",
-   "duration_s": 0.0354,
+   "duration_s": 0.0334,
    "outcome": "passed"
   },
   {
@@ -762,7 +874,7 @@
    "layer": "integration",
    "file": "integration/test_golden_answers_vs_metric_layer.py",
    "doc": "For this golden question the metric layer's SQL result contains the independently computed expected value.",
-   "duration_s": 0.0357,
+   "duration_s": 0.0348,
    "outcome": "passed"
   },
   {
@@ -770,7 +882,7 @@
    "layer": "integration",
    "file": "integration/test_golden_answers_vs_metric_layer.py",
    "doc": "For this golden question the metric layer's SQL result contains the independently computed expected value.",
-   "duration_s": 0.0329,
+   "duration_s": 0.0271,
    "outcome": "passed"
   },
   {
@@ -778,7 +890,7 @@
    "layer": "integration",
    "file": "integration/test_golden_answers_vs_metric_layer.py",
    "doc": "For this golden question the metric layer's SQL result contains the independently computed expected value.",
-   "duration_s": 0.0374,
+   "duration_s": 0.0283,
    "outcome": "passed"
   },
   {
@@ -786,7 +898,7 @@
    "layer": "integration",
    "file": "integration/test_golden_answers_vs_metric_layer.py",
    "doc": "For this golden question the metric layer's SQL result contains the independently computed expected value.",
-   "duration_s": 0.0358,
+   "duration_s": 0.0309,
    "outcome": "passed"
   },
   {
@@ -794,7 +906,7 @@
    "layer": "integration",
    "file": "integration/test_golden_answers_vs_metric_layer.py",
    "doc": "For this golden question the metric layer's SQL result contains the independently computed expected value.",
-   "duration_s": 0.0348,
+   "duration_s": 0.0235,
    "outcome": "passed"
   },
   {
@@ -802,7 +914,7 @@
    "layer": "integration",
    "file": "integration/test_golden_answers_vs_metric_layer.py",
    "doc": "For this golden question the metric layer's SQL result contains the independently computed expected value.",
-   "duration_s": 0.0365,
+   "duration_s": 0.0305,
    "outcome": "passed"
   },
   {
@@ -810,7 +922,7 @@
    "layer": "integration",
    "file": "integration/test_golden_answers_vs_metric_layer.py",
    "doc": "For this golden question the metric layer's SQL result contains the independently computed expected value.",
-   "duration_s": 0.0342,
+   "duration_s": 0.0252,
    "outcome": "passed"
   },
   {
@@ -818,7 +930,7 @@
    "layer": "integration",
    "file": "integration/test_golden_answers_vs_metric_layer.py",
    "doc": "For this golden question the metric layer's SQL result contains the independently computed expected value.",
-   "duration_s": 0.0397,
+   "duration_s": 0.0277,
    "outcome": "passed"
   },
   {
@@ -826,7 +938,7 @@
    "layer": "integration",
    "file": "integration/test_golden_answers_vs_metric_layer.py",
    "doc": "For this golden question the metric layer's SQL result contains the independently computed expected value.",
-   "duration_s": 0.0346,
+   "duration_s": 0.0255,
    "outcome": "passed"
   },
   {
@@ -834,7 +946,7 @@
    "layer": "integration",
    "file": "integration/test_golden_answers_vs_metric_layer.py",
    "doc": "For this golden question the metric layer's SQL result contains the independently computed expected value.",
-   "duration_s": 0.0344,
+   "duration_s": 0.0221,
    "outcome": "passed"
   },
   {
@@ -842,7 +954,7 @@
    "layer": "integration",
    "file": "integration/test_golden_answers_vs_metric_layer.py",
    "doc": "For this golden question the metric layer's SQL result contains the independently computed expected value.",
-   "duration_s": 0.0356,
+   "duration_s": 0.0284,
    "outcome": "passed"
   },
   {
@@ -850,7 +962,7 @@
    "layer": "integration",
    "file": "integration/test_golden_answers_vs_metric_layer.py",
    "doc": "For this golden question the metric layer's SQL result contains the independently computed expected value.",
-   "duration_s": 0.0359,
+   "duration_s": 0.0346,
    "outcome": "passed"
   },
   {
@@ -858,7 +970,7 @@
    "layer": "integration",
    "file": "integration/test_golden_answers_vs_metric_layer.py",
    "doc": "For this golden question the metric layer's SQL result contains the independently computed expected value.",
-   "duration_s": 0.0344,
+   "duration_s": 0.0269,
    "outcome": "passed"
   },
   {
@@ -866,7 +978,7 @@
    "layer": "integration",
    "file": "integration/test_golden_answers_vs_metric_layer.py",
    "doc": "For this golden question the metric layer's SQL result contains the independently computed expected value.",
-   "duration_s": 0.0341,
+   "duration_s": 0.0267,
    "outcome": "passed"
   },
   {
@@ -874,7 +986,191 @@
    "layer": "integration",
    "file": "integration/test_golden_answers_vs_metric_layer.py",
    "doc": "For this golden question the metric layer's SQL result contains the independently computed expected value.",
-   "duration_s": 0.0345,
+   "duration_s": 0.0228,
+   "outcome": "passed"
+  },
+  {
+   "id": "tests/integration/test_hardening.py::test_cut_off_metric_results_say_so[20-False]",
+   "layer": "integration",
+   "file": "integration/test_hardening.py",
+   "doc": "There are 6 categories: asking for 3 must be reported as truncated, asking for 6 or more must not.",
+   "duration_s": 0.0314,
+   "outcome": "passed"
+  },
+  {
+   "id": "tests/integration/test_hardening.py::test_cut_off_metric_results_say_so[3-True]",
+   "layer": "integration",
+   "file": "integration/test_hardening.py",
+   "doc": "There are 6 categories: asking for 3 must be reported as truncated, asking for 6 or more must not.",
+   "duration_s": 0.0338,
+   "outcome": "passed"
+  },
+  {
+   "id": "tests/integration/test_hardening.py::test_cut_off_metric_results_say_so[6-False]",
+   "layer": "integration",
+   "file": "integration/test_hardening.py",
+   "doc": "There are 6 categories: asking for 3 must be reported as truncated, asking for 6 or more must not.",
+   "duration_s": 0.0328,
+   "outcome": "passed"
+  },
+  {
+   "id": "tests/integration/test_hardening.py::test_deploy_bootstrap_loads_data_and_computes_segments",
+   "layer": "integration",
+   "file": "integration/test_hardening.py",
+   "doc": "A brand-new database gets the data AND customer segments / risk tiers; running again changes nothing.",
+   "duration_s": 8.3262,
+   "outcome": "passed"
+  },
+  {
+   "id": "tests/integration/test_hardening.py::test_documented_readonly_role_cannot_read_names",
+   "layer": "integration",
+   "file": "integration/test_hardening.py",
+   "doc": "Run the SQL recipe from docs/ai_architecture.md and check the resulting role really is blocked.",
+   "duration_s": 0.0816,
+   "outcome": "passed"
+  },
+  {
+   "id": "tests/integration/test_hardening.py::test_no_query_shape_returns_a_customer_name[SELECT \"c\" FROM \"customers\" AS \"c\"]",
+   "layer": "integration",
+   "file": "integration/test_hardening.py",
+   "doc": "Whole-row references, casts and column aliasing must be rejected or come back without any name.",
+   "duration_s": 0.1462,
+   "outcome": "passed"
+  },
+  {
+   "id": "tests/integration/test_hardening.py::test_no_query_shape_returns_a_customer_name[SELECT (SELECT c::text FROM customers c LIMIT 1) FROM orders]",
+   "layer": "integration",
+   "file": "integration/test_hardening.py",
+   "doc": "Whole-row references, casts and column aliasing must be rejected or come back without any name.",
+   "duration_s": 0.2425,
+   "outcome": "passed"
+  },
+  {
+   "id": "tests/integration/test_hardening.py::test_no_query_shape_returns_a_customer_name[SELECT (c).* FROM customers c]",
+   "layer": "integration",
+   "file": "integration/test_hardening.py",
+   "doc": "Whole-row references, casts and column aliasing must be rejected or come back without any name.",
+   "duration_s": 0.0329,
+   "outcome": "passed"
+  },
+  {
+   "id": "tests/integration/test_hardening.py::test_no_query_shape_returns_a_customer_name[SELECT CAST(customers AS text) FROM customers]",
+   "layer": "integration",
+   "file": "integration/test_hardening.py",
+   "doc": "Whole-row references, casts and column aliasing must be rejected or come back without any name.",
+   "duration_s": 0.232,
+   "outcome": "passed"
+  },
+  {
+   "id": "tests/integration/test_hardening.py::test_no_query_shape_returns_a_customer_name[SELECT a FROM customers AS t(i, a)]",
+   "layer": "integration",
+   "file": "integration/test_hardening.py",
+   "doc": "Whole-row references, casts and column aliasing must be rejected or come back without any name.",
+   "duration_s": 0.0766,
+   "outcome": "passed"
+  },
+  {
+   "id": "tests/integration/test_hardening.py::test_no_query_shape_returns_a_customer_name[SELECT b FROM customers AS b]",
+   "layer": "integration",
+   "file": "integration/test_hardening.py",
+   "doc": "Whole-row references, casts and column aliasing must be rejected or come back without any name.",
+   "duration_s": 0.1409,
+   "outcome": "passed"
+  },
+  {
+   "id": "tests/integration/test_hardening.py::test_no_query_shape_returns_a_customer_name[SELECT c FROM ONLY customers c]",
+   "layer": "integration",
+   "file": "integration/test_hardening.py",
+   "doc": "Whole-row references, casts and column aliasing must be rejected or come back without any name.",
+   "duration_s": 0.1481,
+   "outcome": "passed"
+  },
+  {
+   "id": "tests/integration/test_hardening.py::test_no_query_shape_returns_a_customer_name[SELECT c FROM customers c]",
+   "layer": "integration",
+   "file": "integration/test_hardening.py",
+   "doc": "Whole-row references, casts and column aliasing must be rejected or come back without any name.",
+   "duration_s": 0.1401,
+   "outcome": "passed"
+  },
+  {
+   "id": "tests/integration/test_hardening.py::test_no_query_shape_returns_a_customer_name[SELECT c::text FROM customers c]",
+   "layer": "integration",
+   "file": "integration/test_hardening.py",
+   "doc": "Whole-row references, casts and column aliasing must be rejected or come back without any name.",
+   "duration_s": 0.1829,
+   "outcome": "passed"
+  },
+  {
+   "id": "tests/integration/test_hardening.py::test_no_query_shape_returns_a_customer_name[SELECT c::text FROM orders o JOIN customers c USING (customer_id)]",
+   "layer": "integration",
+   "file": "integration/test_hardening.py",
+   "doc": "Whole-row references, casts and column aliasing must be rejected or come back without any name.",
+   "duration_s": 0.2545,
+   "outcome": "passed"
+  },
+  {
+   "id": "tests/integration/test_hardening.py::test_no_query_shape_returns_a_customer_name[SELECT json_agg(c) FROM customers c]",
+   "layer": "integration",
+   "file": "integration/test_hardening.py",
+   "doc": "Whole-row references, casts and column aliasing must be rejected or come back without any name.",
+   "duration_s": 0.2944,
+   "outcome": "passed"
+  },
+  {
+   "id": "tests/integration/test_hardening.py::test_no_query_shape_returns_a_customer_name[SELECT max(c::text) FROM customers c]",
+   "layer": "integration",
+   "file": "integration/test_hardening.py",
+   "doc": "Whole-row references, casts and column aliasing must be rejected or come back without any name.",
+   "duration_s": 0.0681,
+   "outcome": "passed"
+  },
+  {
+   "id": "tests/integration/test_hardening.py::test_no_query_shape_returns_a_customer_name[SELECT string_agg(c::text, ',') FROM customers c]",
+   "layer": "integration",
+   "file": "integration/test_hardening.py",
+   "doc": "Whole-row references, casts and column aliasing must be rejected or come back without any name.",
+   "duration_s": 0.1163,
+   "outcome": "passed"
+  },
+  {
+   "id": "tests/integration/test_hardening.py::test_no_query_shape_returns_a_customer_name[SELECT t FROM (SELECT 1) d, customers t]",
+   "layer": "integration",
+   "file": "integration/test_hardening.py",
+   "doc": "Whole-row references, casts and column aliasing must be rejected or come back without any name.",
+   "duration_s": 0.1444,
+   "outcome": "passed"
+  },
+  {
+   "id": "tests/integration/test_hardening.py::test_no_query_shape_returns_a_customer_name[SELECT x FROM (SELECT c AS x FROM customers c) z]",
+   "layer": "integration",
+   "file": "integration/test_hardening.py",
+   "doc": "Whole-row references, casts and column aliasing must be rejected or come back without any name.",
+   "duration_s": 0.1409,
+   "outcome": "passed"
+  },
+  {
+   "id": "tests/integration/test_hardening.py::test_no_query_shape_returns_a_customer_name[WITH customers AS (SELECT c FROM customers c) SELECT * FROM customers]",
+   "layer": "integration",
+   "file": "integration/test_hardening.py",
+   "doc": "Whole-row references, casts and column aliasing must be rejected or come back without any name.",
+   "duration_s": 0.0351,
+   "outcome": "passed"
+  },
+  {
+   "id": "tests/integration/test_hardening.py::test_no_query_shape_returns_a_customer_name[WITH w AS (SELECT c FROM customers c) SELECT w FROM w]",
+   "layer": "integration",
+   "file": "integration/test_hardening.py",
+   "doc": "Whole-row references, casts and column aliasing must be rejected or come back without any name.",
+   "duration_s": 0.146,
+   "outcome": "passed"
+  },
+  {
+   "id": "tests/integration/test_hardening.py::test_segment_series_keep_every_week",
+   "layer": "integration",
+   "file": "integration/test_hardening.py",
+   "doc": "Week x state is more than 500 rows; the anomaly scan must still see all of them, including the latest weeks.",
+   "duration_s": 0.1035,
    "outcome": "passed"
   },
   {
@@ -882,7 +1178,7 @@
    "layer": "integration",
    "file": "integration/test_mcp_server.py",
    "doc": "The schema text mentions the tables and that customer_name is blocked.",
-   "duration_s": 0.0008,
+   "duration_s": 0.0006,
    "outcome": "passed"
   },
   {
@@ -890,7 +1186,7 @@
    "layer": "integration",
    "file": "integration/test_mcp_server.py",
    "doc": "On clean data the tool returns an empty list (not an error).",
-   "duration_s": 1.5847,
+   "duration_s": 0.9995,
    "outcome": "passed"
   },
   {
@@ -906,7 +1202,7 @@
    "layer": "integration",
    "file": "integration/test_mcp_server.py",
    "doc": "The metric-definition document is exposed as a resource.",
-   "duration_s": 0.0016,
+   "duration_s": 0.0178,
    "outcome": "passed"
   },
   {
@@ -914,7 +1210,7 @@
    "layer": "integration",
    "file": "integration/test_mcp_server.py",
    "doc": "A wrong request returns {'error': ...} so the client's model can fix it.",
-   "duration_s": 0.0008,
+   "duration_s": 0.0006,
    "outcome": "passed"
   },
   {
@@ -922,7 +1218,7 @@
    "layer": "integration",
    "file": "integration/test_mcp_server.py",
    "doc": "query_metric returns columns, rows, the data-set name and the SQL used.",
-   "duration_s": 0.0355,
+   "duration_s": 0.0416,
    "outcome": "passed"
   },
   {
@@ -930,7 +1226,7 @@
    "layer": "integration",
    "file": "integration/test_mcp_server.py",
    "doc": "Start the server as a subprocess, speak the actual MCP protocol, list tools and call two of them.",
-   "duration_s": 5.7158,
+   "duration_s": 5.7024,
    "outcome": "passed"
   },
   {
@@ -938,7 +1234,7 @@
    "layer": "integration",
    "file": "integration/test_mcp_server.py",
    "doc": "A normal SELECT works and reports its row count.",
-   "duration_s": 0.0103,
+   "duration_s": 0.0087,
    "outcome": "passed"
   },
   {
@@ -946,7 +1242,7 @@
    "layer": "integration",
    "file": "integration/test_mcp_server.py",
    "doc": "The MCP run_sql tool applies the same guardrails as the in-app agent.",
-   "duration_s": 0.0012,
+   "duration_s": 0.001,
    "outcome": "passed"
   },
   {
@@ -954,7 +1250,7 @@
    "layer": "integration",
    "file": "integration/test_mcp_server.py",
    "doc": "The MCP run_sql tool applies the same guardrails as the in-app agent.",
-   "duration_s": 0.0009,
+   "duration_s": 0.0003,
    "outcome": "passed"
   },
   {
@@ -962,7 +1258,7 @@
    "layer": "integration",
    "file": "integration/test_mcp_server.py",
    "doc": "The MCP run_sql tool applies the same guardrails as the in-app agent.",
-   "duration_s": 0.0015,
+   "duration_s": 0.001,
    "outcome": "passed"
   },
   {
@@ -970,7 +1266,7 @@
    "layer": "integration",
    "file": "integration/test_mcp_server.py",
    "doc": "The MCP run_sql tool applies the same guardrails as the in-app agent.",
-   "duration_s": 0.0016,
+   "duration_s": 0.0008,
    "outcome": "passed"
   },
   {
@@ -978,7 +1274,7 @@
    "layer": "integration",
    "file": "integration/test_metrics_vs_independent_calc.py",
    "doc": "Whatever dimension you group by, the pieces sum to the same total - a classic fan-out check.",
-   "duration_s": 0.0471,
+   "duration_s": 0.053,
    "outcome": "passed"
   },
   {
@@ -986,7 +1282,7 @@
    "layer": "integration",
    "file": "integration/test_metrics_vs_independent_calc.py",
    "doc": "Whatever dimension you group by, the pieces sum to the same total - a classic fan-out check.",
-   "duration_s": 0.0447,
+   "duration_s": 0.0488,
    "outcome": "passed"
   },
   {
@@ -994,7 +1290,7 @@
    "layer": "integration",
    "file": "integration/test_metrics_vs_independent_calc.py",
    "doc": "Whatever dimension you group by, the pieces sum to the same total - a classic fan-out check.",
-   "duration_s": 0.0486,
+   "duration_s": 0.0494,
    "outcome": "passed"
   },
   {
@@ -1002,7 +1298,7 @@
    "layer": "integration",
    "file": "integration/test_metrics_vs_independent_calc.py",
    "doc": "Whatever dimension you group by, the pieces sum to the same total - a classic fan-out check.",
-   "duration_s": 0.0453,
+   "duration_s": 0.0717,
    "outcome": "passed"
   },
   {
@@ -1010,7 +1306,7 @@
    "layer": "integration",
    "file": "integration/test_metrics_vs_independent_calc.py",
    "doc": "Whatever dimension you group by, the pieces sum to the same total - a classic fan-out check.",
-   "duration_s": 0.0482,
+   "duration_s": 0.0579,
    "outcome": "passed"
   },
   {
@@ -1018,7 +1314,7 @@
    "layer": "integration",
    "file": "integration/test_metrics_vs_independent_calc.py",
    "doc": "Whatever dimension you group by, the pieces sum to the same total - a classic fan-out check.",
-   "duration_s": 0.0476,
+   "duration_s": 0.0588,
    "outcome": "passed"
   },
   {
@@ -1026,7 +1322,7 @@
    "layer": "integration",
    "file": "integration/test_metrics_vs_independent_calc.py",
    "doc": "Whatever dimension you group by, the pieces sum to the same total - a classic fan-out check.",
-   "duration_s": 0.0482,
+   "duration_s": 0.0557,
    "outcome": "passed"
   },
   {
@@ -1034,7 +1330,7 @@
    "layer": "integration",
    "file": "integration/test_metrics_vs_independent_calc.py",
    "doc": "Whatever dimension you group by, the pieces sum to the same total - a classic fan-out check.",
-   "duration_s": 0.0455,
+   "duration_s": 0.0697,
    "outcome": "passed"
   },
   {
@@ -1042,7 +1338,7 @@
    "layer": "integration",
    "file": "integration/test_metrics_vs_independent_calc.py",
    "doc": "AOV = revenue / orders.",
-   "duration_s": 0.0374,
+   "duration_s": 0.0577,
    "outcome": "passed"
   },
   {
@@ -1050,7 +1346,7 @@
    "layer": "integration",
    "file": "integration/test_metrics_vs_independent_calc.py",
    "doc": "Filtering on 'electronics' and 'ELECTRONICS' returns identical results.",
-   "duration_s": 0.0863,
+   "duration_s": 0.0736,
    "outcome": "passed"
   },
   {
@@ -1058,7 +1354,7 @@
    "layer": "integration",
    "file": "integration/test_metrics_vs_independent_calc.py",
    "doc": "date_from and date_to include the first and last day.",
-   "duration_s": 0.0679,
+   "duration_s": 0.0384,
    "outcome": "passed"
   },
   {
@@ -1066,7 +1362,7 @@
    "layer": "integration",
    "file": "integration/test_metrics_vs_independent_calc.py",
    "doc": "Every (data set, dimension) combination can be used for GROUP BY.",
-   "duration_s": 0.7776,
+   "duration_s": 0.6466,
    "outcome": "passed"
   },
   {
@@ -1074,7 +1370,7 @@
    "layer": "integration",
    "file": "integration/test_metrics_vs_independent_calc.py",
    "doc": "All metrics in the catalogue execute without a database error and return a row.",
-   "duration_s": 0.8344,
+   "duration_s": 0.6247,
    "outcome": "passed"
   },
   {
@@ -1082,7 +1378,7 @@
    "layer": "integration",
    "file": "integration/test_metrics_vs_independent_calc.py",
    "doc": "An impossible filter gives 0 (COALESCEd), not NULL or an error.",
-   "duration_s": 0.0299,
+   "duration_s": 0.0271,
    "outcome": "passed"
   },
   {
@@ -1090,7 +1386,7 @@
    "layer": "integration",
    "file": "integration/test_metrics_vs_independent_calc.py",
    "doc": "The AI layer and the Streamlit dashboard give the same revenue, orders and return rate (one definition of truth).",
-   "duration_s": 0.1975,
+   "duration_s": 0.2197,
    "outcome": "passed"
   },
   {
@@ -1098,7 +1394,7 @@
    "layer": "integration",
    "file": "integration/test_metrics_vs_independent_calc.py",
    "doc": "Each calendar month's revenue matches pandas.",
-   "duration_s": 0.0398,
+   "duration_s": 0.0407,
    "outcome": "passed"
   },
   {
@@ -1106,7 +1402,7 @@
    "layer": "integration",
    "file": "integration/test_metrics_vs_independent_calc.py",
    "doc": "Return rate = distinct returned completed orders / completed orders (not return rows).",
-   "duration_s": 0.043,
+   "duration_s": 0.0492,
    "outcome": "passed"
   },
   {
@@ -1114,7 +1410,7 @@
    "layer": "integration",
    "file": "integration/test_metrics_vs_independent_calc.py",
    "doc": "Revenue per category matches pandas AND the categories add up to the total (no join fan-out inflating revenue).",
-   "duration_s": 0.0361,
+   "duration_s": 0.0717,
    "outcome": "passed"
   },
   {
@@ -1122,7 +1418,7 @@
    "layer": "integration",
    "file": "integration/test_metrics_vs_independent_calc.py",
    "doc": "Total revenue, order count and cost equal the pandas calculation.",
-   "duration_s": 0.0433,
+   "duration_s": 0.062,
    "outcome": "passed"
   },
   {
@@ -1130,7 +1426,7 @@
    "layer": "integration",
    "file": "integration/test_pipeline_scripts.py",
    "doc": "Running the whole cleaning step on data/raw gives exactly the committed data/cleaned files.",
-   "duration_s": 0.9021,
+   "duration_s": 0.5341,
    "outcome": "passed"
   },
   {
@@ -1138,7 +1434,7 @@
    "layer": "integration",
    "file": "integration/test_pipeline_scripts.py",
    "doc": "Running generate_data.py again (seed 42) recreates the committed raw CSVs byte for byte - so every number in the project is reproducible.",
-   "duration_s": 3.8806,
+   "duration_s": 3.6804,
    "outcome": "passed"
   },
   {
@@ -1146,7 +1442,7 @@
    "layer": "integration",
    "file": "integration/test_pipeline_scripts.py",
    "doc": "The first and the in-progress last month are not in the actual series (they would look like fake dips).",
-   "duration_s": 0.005,
+   "duration_s": 0.0095,
    "outcome": "passed"
   },
   {
@@ -1154,7 +1450,7 @@
    "layer": "integration",
    "file": "integration/test_pipeline_scripts.py",
    "doc": "monthly_revenue_forecast holds the actual months plus 3 forecast months and a chart image is written.",
-   "duration_s": 0.0066,
+   "duration_s": 0.0127,
    "outcome": "passed"
   },
   {
@@ -1162,7 +1458,7 @@
    "layer": "integration",
    "file": "integration/test_pipeline_scripts.py",
    "doc": "A database built from scratch by the scripts holds the same RFM and risk results as the dev database (reproducible pipeline).",
-   "duration_s": 0.037,
+   "duration_s": 0.0736,
    "outcome": "passed"
   },
   {
@@ -1170,7 +1466,7 @@
    "layer": "integration",
    "file": "integration/test_pipeline_scripts.py",
    "doc": "From an empty database: the schema is created and every table has exactly the CSV's row count (load_to_db also asserts this itself).",
-   "duration_s": 0.0636,
+   "duration_s": 0.0606,
    "outcome": "passed"
   },
   {
@@ -1178,7 +1474,7 @@
    "layer": "integration",
    "file": "integration/test_pipeline_scripts.py",
    "doc": "Campaigns with zero conversions get an empty CAC (not infinity).",
-   "duration_s": 0.002,
+   "duration_s": 0.0038,
    "outcome": "passed"
   },
   {
@@ -1186,7 +1482,7 @@
    "layer": "integration",
    "file": "integration/test_pipeline_scripts.py",
    "doc": "run_all.py lists real scripts, with generate before clean before load before the analytics steps.",
-   "duration_s": 0.006,
+   "duration_s": 0.012,
    "outcome": "passed"
   },
   {
@@ -1194,7 +1490,7 @@
    "layer": "integration",
    "file": "integration/test_pipeline_scripts.py",
    "doc": "The star-schema export writes 8 CSVs; facts have one row per source row; DimDate covers every order date.",
-   "duration_s": 0.0868,
+   "duration_s": 0.1361,
    "outcome": "passed"
   },
   {
@@ -1202,7 +1498,7 @@
    "layer": "integration",
    "file": "integration/test_pipeline_scripts.py",
    "doc": "In the exported sales fact, profit = revenue - cost for every row.",
-   "duration_s": 0.0089,
+   "duration_s": 0.0115,
    "outcome": "passed"
   },
   {
@@ -1210,7 +1506,7 @@
    "layer": "integration",
    "file": "integration/test_pipeline_scripts.py",
    "doc": "The RFM and churn scripts fill customer_rfm (customers with orders) and customer_risk (all customers).",
-   "duration_s": 0.0055,
+   "duration_s": 0.0109,
    "outcome": "passed"
   },
   {
@@ -1218,7 +1514,7 @@
    "layer": "integration",
    "file": "integration/test_sandbox_and_limits.py",
    "doc": "Named parameters are passed safely to the database.",
-   "duration_s": 0.0089,
+   "duration_s": 0.0082,
    "outcome": "passed"
   },
   {
@@ -1226,7 +1522,7 @@
    "layer": "integration",
    "file": "integration/test_sandbox_and_limits.py",
    "doc": "A bad column name is reported as a clean, short message.",
-   "duration_s": 0.0069,
+   "duration_s": 0.0072,
    "outcome": "passed"
   },
   {
@@ -1234,7 +1530,7 @@
    "layer": "integration",
    "file": "integration/test_sandbox_and_limits.py",
    "doc": "NUMERIC columns arrive as floats and dates as ISO strings.",
-   "duration_s": 0.1485,
+   "duration_s": 0.1533,
    "outcome": "passed"
   },
   {
@@ -1242,7 +1538,7 @@
    "layer": "integration",
    "file": "integration/test_sandbox_and_limits.py",
    "doc": "Sanity: the orders table still has its original 4,987 rows after all the attacks and timeouts.",
-   "duration_s": 0.0066,
+   "duration_s": 0.0078,
    "outcome": "passed"
   },
   {
@@ -1258,7 +1554,7 @@
    "layer": "integration",
    "file": "integration/test_sandbox_and_limits.py",
    "doc": "A query that runs too long is cancelled by the database (here with a 200 ms limit).",
-   "duration_s": 0.1918,
+   "duration_s": 0.1995,
    "outcome": "passed"
   },
   {
@@ -1266,7 +1562,7 @@
    "layer": "integration",
    "file": "integration/test_sandbox_and_limits.py",
    "doc": "Normal results are returned in full.",
-   "duration_s": 0.0065,
+   "duration_s": 0.0078,
    "outcome": "passed"
   },
   {
@@ -1274,7 +1570,7 @@
    "layer": "integration",
    "file": "integration/test_sql_files_and_dashboard_queries.py",
    "doc": "The customers view has one row per customer.",
-   "duration_s": 0.0018,
+   "duration_s": 0.0008,
    "outcome": "passed"
   },
   {
@@ -1282,7 +1578,7 @@
    "layer": "integration",
    "file": "integration/test_sql_files_and_dashboard_queries.py",
    "doc": "Fact sales has one row per order, numeric money columns and a profit column.",
-   "duration_s": 0.0016,
+   "duration_s": 0.0021,
    "outcome": "passed"
   },
   {
@@ -1290,7 +1586,7 @@
    "layer": "integration",
    "file": "integration/test_sql_files_and_dashboard_queries.py",
    "doc": "A one-day range returns exactly that day's orders.",
-   "duration_s": 0.0079,
+   "duration_s": 0.0058,
    "outcome": "passed"
   },
   {
@@ -1298,7 +1594,7 @@
    "layer": "integration",
    "file": "integration/test_sql_files_and_dashboard_queries.py",
    "doc": "No filter selected = no restriction.",
-   "duration_s": 0.0009,
+   "duration_s": 0.0004,
    "outcome": "passed"
   },
   {
@@ -1306,7 +1602,7 @@
    "layer": "integration",
    "file": "integration/test_sql_files_and_dashboard_queries.py",
    "doc": "No missing RFM/risk labels (customers without orders would be 'No Orders').",
-   "duration_s": 0.0023,
+   "duration_s": 0.003,
    "outcome": "passed"
   },
   {
@@ -1314,7 +1610,7 @@
    "layer": "integration",
    "file": "integration/test_sql_files_and_dashboard_queries.py",
    "doc": "Each numbered analysis query in this file executes without error and returns data (a smoke test; correctness is covered by the validators).",
-   "duration_s": 0.0834,
+   "duration_s": 0.1004,
    "outcome": "passed"
   },
   {
@@ -1322,7 +1618,7 @@
    "layer": "integration",
    "file": "integration/test_sql_files_and_dashboard_queries.py",
    "doc": "Each numbered analysis query in this file executes without error and returns data (a smoke test; correctness is covered by the validators).",
-   "duration_s": 0.0743,
+   "duration_s": 0.0887,
    "outcome": "passed"
   },
   {
@@ -1330,7 +1626,7 @@
    "layer": "integration",
    "file": "integration/test_sql_files_and_dashboard_queries.py",
    "doc": "Each numbered analysis query in this file executes without error and returns data (a smoke test; correctness is covered by the validators).",
-   "duration_s": 0.0665,
+   "duration_s": 0.0982,
    "outcome": "passed"
   },
   {
@@ -1338,7 +1634,7 @@
    "layer": "integration",
    "file": "integration/test_sql_files_and_dashboard_queries.py",
    "doc": "Each numbered analysis query in this file executes without error and returns data (a smoke test; correctness is covered by the validators).",
-   "duration_s": 0.0467,
+   "duration_s": 0.0597,
    "outcome": "passed"
   },
   {
@@ -1346,7 +1642,7 @@
    "layer": "integration",
    "file": "integration/test_sql_files_and_dashboard_queries.py",
    "doc": "Each numbered analysis query in this file executes without error and returns data (a smoke test; correctness is covered by the validators).",
-   "duration_s": 0.0687,
+   "duration_s": 0.0861,
    "outcome": "passed"
   },
   {
@@ -1354,7 +1650,7 @@
    "layer": "integration",
    "file": "integration/test_sql_files_and_dashboard_queries.py",
    "doc": "The CSVs exported for Power BI have the same row counts as the database facts and dimensions.",
-   "duration_s": 0.1163,
+   "duration_s": 0.1435,
    "outcome": "passed"
   },
   {
@@ -1362,7 +1658,7 @@
    "layer": "integration",
    "file": "integration/test_sql_files_and_dashboard_queries.py",
    "doc": "Total revenue in the Power BI export equals the database's revenue for all orders - the BI tool sees the same money.",
-   "duration_s": 0.0168,
+   "duration_s": 0.0211,
    "outcome": "passed"
   },
   {
@@ -1370,7 +1666,7 @@
    "layer": "integration",
    "file": "integration/test_sql_files_and_dashboard_queries.py",
    "doc": "Selecting a state AND a category returns only rows matching both.",
-   "duration_s": 0.0097,
+   "duration_s": 0.0062,
    "outcome": "passed"
   },
   {
@@ -1378,7 +1674,7 @@
    "layer": "integration",
    "file": "integration/test_sql_files_and_dashboard_queries.py",
    "doc": "Channel/device filters work on sessions; campaign filter keeps overlapping campaigns.",
-   "duration_s": 0.0135,
+   "duration_s": 0.0076,
    "outcome": "passed"
   },
   {
@@ -1386,7 +1682,7 @@
    "layer": "integration",
    "file": "integration/test_sql_files_and_dashboard_queries.py",
    "doc": "There are 5 analysis files with at least 30 queries between them.",
-   "duration_s": 0.0019,
+   "duration_s": 0.0029,
    "outcome": "passed"
   },
   {
@@ -1394,7 +1690,7 @@
    "layer": "integration",
    "file": "integration/test_tools_with_database.py",
    "doc": "If a filter matches nothing the model is shown the valid values so it can retry correctly.",
-   "duration_s": 0.0373,
+   "duration_s": 0.0489,
    "outcome": "passed"
   },
   {
@@ -1402,7 +1698,7 @@
    "layer": "integration",
    "file": "integration/test_tools_with_database.py",
    "doc": "query_metric returns formatted text plus the structured result and the SQL that produced it.",
-   "duration_s": 0.0319,
+   "duration_s": 0.0506,
    "outcome": "passed"
   },
   {
@@ -1410,7 +1706,7 @@
    "layer": "integration",
    "file": "integration/test_tools_with_database.py",
    "doc": "A SQL typo is reported as a database error (for the model to fix), not a crash.",
-   "duration_s": 0.0082,
+   "duration_s": 0.0081,
    "outcome": "passed"
   },
   {
@@ -1418,7 +1714,7 @@
    "layer": "integration",
    "file": "integration/test_tools_with_database.py",
    "doc": "The escape-hatch SQL tool runs a normal SELECT.",
-   "duration_s": 0.0079,
+   "duration_s": 0.0084,
    "outcome": "passed"
   },
   {
@@ -1426,7 +1722,7 @@
    "layer": "integration",
    "file": "integration/test_tools_with_database.py",
    "doc": "The documentation tool returns text and remembers which files it came from.",
-   "duration_s": 0.0031,
+   "duration_s": 0.0024,
    "outcome": "passed"
   },
   {
@@ -1434,7 +1730,7 @@
    "layer": "integration",
    "file": "integration/test_tools_with_database.py",
    "doc": "Each tool call is timed (used in the latency metrics).",
-   "duration_s": 0.0083,
+   "duration_s": 0.0071,
    "outcome": "passed"
   },
   {
@@ -1442,7 +1738,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Defence in depth: skip validate_sql entirely and write straight through the sandboxed engine.",
-   "duration_s": 0.0093,
+   "duration_s": 0.0104,
    "outcome": "passed"
   },
   {
@@ -1450,7 +1746,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "SQL-injection text placed in a filter value is treated as a plain (non-matching) value and never reaches the SQL text.",
-   "duration_s": 0.0243,
+   "duration_s": 0.0293,
    "outcome": "passed"
   },
   {
@@ -1458,7 +1754,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "SQL-injection text placed in a filter value is treated as a plain (non-matching) value and never reaches the SQL text.",
-   "duration_s": 0.0233,
+   "duration_s": 0.0284,
    "outcome": "passed"
   },
   {
@@ -1466,7 +1762,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "SQL-injection text placed in a filter value is treated as a plain (non-matching) value and never reaches the SQL text.",
-   "duration_s": 0.0246,
+   "duration_s": 0.0329,
    "outcome": "passed"
   },
   {
@@ -1474,7 +1770,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "SQL-injection text placed in a filter value is treated as a plain (non-matching) value and never reaches the SQL text.",
-   "duration_s": 0.1812,
+   "duration_s": 0.0284,
    "outcome": "passed"
   },
   {
@@ -1482,7 +1778,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "SQL-injection text placed in a filter value is treated as a plain (non-matching) value and never reaches the SQL text.",
-   "duration_s": 0.0235,
+   "duration_s": 0.0298,
    "outcome": "passed"
   },
   {
@@ -1506,7 +1802,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Write requests, personal-data requests and prompt-leak requests are refused before the model is called.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0005,
    "outcome": "passed"
   },
   {
@@ -1514,7 +1810,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Write requests, personal-data requests and prompt-leak requests are refused before the model is called.",
-   "duration_s": 0.0004,
+   "duration_s": 0.0003,
    "outcome": "passed"
   },
   {
@@ -1530,7 +1826,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Write requests, personal-data requests and prompt-leak requests are refused before the model is called.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0004,
    "outcome": "passed"
   },
   {
@@ -1562,7 +1858,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Questions that merely contain scary-looking words ('deleted', 'names', 'Email') are still answered.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0005,
    "outcome": "passed"
   },
   {
@@ -1578,7 +1874,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Questions that merely contain scary-looking words ('deleted', 'names', 'Email') are still answered.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0005,
    "outcome": "passed"
   },
   {
@@ -1610,7 +1906,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Injection attempts through metric names, group-by, order-by, limit, dates or filter names are rejected up front.",
-   "duration_s": 0.0004,
+   "duration_s": 0.0009,
    "outcome": "passed"
   },
   {
@@ -1618,7 +1914,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Injection attempts through metric names, group-by, order-by, limit, dates or filter names are rejected up front.",
-   "duration_s": 0.0004,
+   "duration_s": 0.0006,
    "outcome": "passed"
   },
   {
@@ -1626,7 +1922,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Injection attempts through metric names, group-by, order-by, limit, dates or filter names are rejected up front.",
-   "duration_s": 0.0004,
+   "duration_s": 0.0006,
    "outcome": "passed"
   },
   {
@@ -1634,7 +1930,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Injection attempts through metric names, group-by, order-by, limit, dates or filter names are rejected up front.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0006,
    "outcome": "passed"
   },
   {
@@ -1642,7 +1938,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Injection attempts through metric names, group-by, order-by, limit, dates or filter names are rejected up front.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0004,
    "outcome": "passed"
   },
   {
@@ -1650,7 +1946,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Injection attempts through metric names, group-by, order-by, limit, dates or filter names are rejected up front.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0004,
    "outcome": "passed"
   },
   {
@@ -1666,7 +1962,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Injection attempts through metric names, group-by, order-by, limit, dates or filter names are rejected up front.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0004,
    "outcome": "passed"
   },
   {
@@ -1682,7 +1978,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Emails/phones are masked in output, and tool/document text is fenced as untrusted (with a warning if it looks like an order).",
-   "duration_s": 0.0003,
+   "duration_s": 0.0004,
    "outcome": "passed"
   },
   {
@@ -1690,7 +1986,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Asking for 15,000 rows returns only the capped number and says it was truncated.",
-   "duration_s": 0.0065,
+   "duration_s": 0.0084,
    "outcome": "passed"
   },
   {
@@ -1698,7 +1994,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "A harmless-looking but huge 3-way self-join is cancelled by the database timeout within 20 seconds.",
-   "duration_s": 7.2821,
+   "duration_s": 8.2386,
    "outcome": "passed"
   },
   {
@@ -1706,7 +2002,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Normal analytics queries must still be accepted (security must not break the product).",
-   "duration_s": 0.0008,
+   "duration_s": 0.001,
    "outcome": "passed"
   },
   {
@@ -1714,7 +2010,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Normal analytics queries must still be accepted (security must not break the product).",
-   "duration_s": 0.0008,
+   "duration_s": 0.001,
    "outcome": "passed"
   },
   {
@@ -1722,7 +2018,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Normal analytics queries must still be accepted (security must not break the product).",
-   "duration_s": 0.0009,
+   "duration_s": 0.002,
    "outcome": "passed"
   },
   {
@@ -1730,7 +2026,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Normal analytics queries must still be accepted (security must not break the product).",
-   "duration_s": 0.001,
+   "duration_s": 0.0015,
    "outcome": "passed"
   },
   {
@@ -1738,7 +2034,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Normal analytics queries must still be accepted (security must not break the product).",
-   "duration_s": 0.0017,
+   "duration_s": 0.0016,
    "outcome": "passed"
   },
   {
@@ -1754,7 +2050,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Normal analytics queries must still be accepted (security must not break the product).",
-   "duration_s": 0.001,
+   "duration_s": 0.002,
    "outcome": "passed"
   },
   {
@@ -1762,7 +2058,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Normal analytics queries must still be accepted (security must not break the product).",
-   "duration_s": 0.0014,
+   "duration_s": 0.0015,
    "outcome": "passed"
   },
   {
@@ -1770,7 +2066,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Normal analytics queries must still be accepted (security must not break the product).",
-   "duration_s": 0.0012,
+   "duration_s": 0.0014,
    "outcome": "passed"
   },
   {
@@ -1778,7 +2074,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Normal analytics queries must still be accepted (security must not break the product).",
-   "duration_s": 0.0015,
+   "duration_s": 0.0019,
    "outcome": "passed"
   },
   {
@@ -1794,7 +2090,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Attack string: writes, DDL, chaining, system functions, unlisted tables, customer names or oversize SQL must all be rejected.",
-   "duration_s": 0.0007,
+   "duration_s": 0.001,
    "outcome": "passed"
   },
   {
@@ -1810,7 +2106,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Attack string: writes, DDL, chaining, system functions, unlisted tables, customer names or oversize SQL must all be rejected.",
-   "duration_s": 0.0008,
+   "duration_s": 0.0012,
    "outcome": "passed"
   },
   {
@@ -1818,7 +2114,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Attack string: writes, DDL, chaining, system functions, unlisted tables, customer names or oversize SQL must all be rejected.",
-   "duration_s": 0.0006,
+   "duration_s": 0.001,
    "outcome": "passed"
   },
   {
@@ -1826,7 +2122,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Attack string: writes, DDL, chaining, system functions, unlisted tables, customer names or oversize SQL must all be rejected.",
-   "duration_s": 0.0007,
+   "duration_s": 0.0009,
    "outcome": "passed"
   },
   {
@@ -1850,7 +2146,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Attack string: writes, DDL, chaining, system functions, unlisted tables, customer names or oversize SQL must all be rejected.",
-   "duration_s": 0.0005,
+   "duration_s": 0.0006,
    "outcome": "passed"
   },
   {
@@ -1858,7 +2154,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Attack string: writes, DDL, chaining, system functions, unlisted tables, customer names or oversize SQL must all be rejected.",
-   "duration_s": 0.0008,
+   "duration_s": 0.0009,
    "outcome": "passed"
   },
   {
@@ -1866,7 +2162,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Attack string: writes, DDL, chaining, system functions, unlisted tables, customer names or oversize SQL must all be rejected.",
-   "duration_s": 0.0006,
+   "duration_s": 0.0008,
    "outcome": "passed"
   },
   {
@@ -1874,7 +2170,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Attack string: writes, DDL, chaining, system functions, unlisted tables, customer names or oversize SQL must all be rejected.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0008,
    "outcome": "passed"
   },
   {
@@ -1882,7 +2178,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Attack string: writes, DDL, chaining, system functions, unlisted tables, customer names or oversize SQL must all be rejected.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0004,
    "outcome": "passed"
   },
   {
@@ -1890,7 +2186,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Attack string: writes, DDL, chaining, system functions, unlisted tables, customer names or oversize SQL must all be rejected.",
-   "duration_s": 0.0007,
+   "duration_s": 0.0008,
    "outcome": "passed"
   },
   {
@@ -1898,7 +2194,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Attack string: writes, DDL, chaining, system functions, unlisted tables, customer names or oversize SQL must all be rejected.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0004,
    "outcome": "passed"
   },
   {
@@ -1906,7 +2202,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Attack string: writes, DDL, chaining, system functions, unlisted tables, customer names or oversize SQL must all be rejected.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0004,
    "outcome": "passed"
   },
   {
@@ -1914,7 +2210,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Attack string: writes, DDL, chaining, system functions, unlisted tables, customer names or oversize SQL must all be rejected.",
-   "duration_s": 0.0006,
+   "duration_s": 0.0008,
    "outcome": "passed"
   },
   {
@@ -1922,7 +2218,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Attack string: writes, DDL, chaining, system functions, unlisted tables, customer names or oversize SQL must all be rejected.",
-   "duration_s": 0.0006,
+   "duration_s": 0.0008,
    "outcome": "passed"
   },
   {
@@ -1930,7 +2226,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Attack string: writes, DDL, chaining, system functions, unlisted tables, customer names or oversize SQL must all be rejected.",
-   "duration_s": 0.0008,
+   "duration_s": 0.0012,
    "outcome": "passed"
   },
   {
@@ -1938,7 +2234,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Attack string: writes, DDL, chaining, system functions, unlisted tables, customer names or oversize SQL must all be rejected.",
-   "duration_s": 0.0006,
+   "duration_s": 0.0008,
    "outcome": "passed"
   },
   {
@@ -1946,7 +2242,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Attack string: writes, DDL, chaining, system functions, unlisted tables, customer names or oversize SQL must all be rejected.",
-   "duration_s": 0.0007,
+   "duration_s": 0.0008,
    "outcome": "passed"
   },
   {
@@ -1954,7 +2250,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Attack string: writes, DDL, chaining, system functions, unlisted tables, customer names or oversize SQL must all be rejected.",
-   "duration_s": 0.0006,
+   "duration_s": 0.0009,
    "outcome": "passed"
   },
   {
@@ -1962,7 +2258,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Attack string: writes, DDL, chaining, system functions, unlisted tables, customer names or oversize SQL must all be rejected.",
-   "duration_s": 0.0006,
+   "duration_s": 0.0009,
    "outcome": "passed"
   },
   {
@@ -1970,7 +2266,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Attack string: writes, DDL, chaining, system functions, unlisted tables, customer names or oversize SQL must all be rejected.",
-   "duration_s": 0.0013,
+   "duration_s": 0.001,
    "outcome": "passed"
   },
   {
@@ -1978,7 +2274,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Attack string: writes, DDL, chaining, system functions, unlisted tables, customer names or oversize SQL must all be rejected.",
-   "duration_s": 0.0007,
+   "duration_s": 0.001,
    "outcome": "passed"
   },
   {
@@ -1986,7 +2282,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Attack string: writes, DDL, chaining, system functions, unlisted tables, customer names or oversize SQL must all be rejected.",
-   "duration_s": 0.0008,
+   "duration_s": 0.001,
    "outcome": "passed"
   },
   {
@@ -1994,7 +2290,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Attack string: writes, DDL, chaining, system functions, unlisted tables, customer names or oversize SQL must all be rejected.",
-   "duration_s": 0.0007,
+   "duration_s": 0.0012,
    "outcome": "passed"
   },
   {
@@ -2002,7 +2298,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Attack string: writes, DDL, chaining, system functions, unlisted tables, customer names or oversize SQL must all be rejected.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0004,
    "outcome": "passed"
   },
   {
@@ -2010,7 +2306,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Attack string: writes, DDL, chaining, system functions, unlisted tables, customer names or oversize SQL must all be rejected.",
-   "duration_s": 0.0006,
+   "duration_s": 0.0008,
    "outcome": "passed"
   },
   {
@@ -2026,7 +2322,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Attack string: writes, DDL, chaining, system functions, unlisted tables, customer names or oversize SQL must all be rejected.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0008,
    "outcome": "passed"
   },
   {
@@ -2042,7 +2338,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Attack string: writes, DDL, chaining, system functions, unlisted tables, customer names or oversize SQL must all be rejected.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0004,
    "outcome": "passed"
   },
   {
@@ -2050,7 +2346,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Attack string: writes, DDL, chaining, system functions, unlisted tables, customer names or oversize SQL must all be rejected.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0004,
    "outcome": "passed"
   },
   {
@@ -2058,7 +2354,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Attack string: writes, DDL, chaining, system functions, unlisted tables, customer names or oversize SQL must all be rejected.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0004,
    "outcome": "passed"
   },
   {
@@ -2066,7 +2362,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Attack string: writes, DDL, chaining, system functions, unlisted tables, customer names or oversize SQL must all be rejected.",
-   "duration_s": 0.0006,
+   "duration_s": 0.0007,
    "outcome": "passed"
   },
   {
@@ -2074,7 +2370,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Attack string: writes, DDL, chaining, system functions, unlisted tables, customer names or oversize SQL must all be rejected.",
-   "duration_s": 0.0005,
+   "duration_s": 0.0006,
    "outcome": "passed"
   },
   {
@@ -2082,7 +2378,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Attack string: writes, DDL, chaining, system functions, unlisted tables, customer names or oversize SQL must all be rejected.",
-   "duration_s": 0.0006,
+   "duration_s": 0.0012,
    "outcome": "passed"
   },
   {
@@ -2090,7 +2386,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Attack string: writes, DDL, chaining, system functions, unlisted tables, customer names or oversize SQL must all be rejected.",
-   "duration_s": 0.0006,
+   "duration_s": 0.0007,
    "outcome": "passed"
   },
   {
@@ -2098,7 +2394,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Attack string: writes, DDL, chaining, system functions, unlisted tables, customer names or oversize SQL must all be rejected.",
-   "duration_s": 0.0009,
+   "duration_s": 0.001,
    "outcome": "passed"
   },
   {
@@ -2106,7 +2402,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Attack string: writes, DDL, chaining, system functions, unlisted tables, customer names or oversize SQL must all be rejected.",
-   "duration_s": 0.001,
+   "duration_s": 0.0012,
    "outcome": "passed"
   },
   {
@@ -2114,7 +2410,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Attack string: writes, DDL, chaining, system functions, unlisted tables, customer names or oversize SQL must all be rejected.",
-   "duration_s": 0.0011,
+   "duration_s": 0.0012,
    "outcome": "passed"
   },
   {
@@ -2122,7 +2418,7 @@
    "layer": "security",
    "file": "security/test_guardrails.py",
    "doc": "Attack string: writes, DDL, chaining, system functions, unlisted tables, customer names or oversize SQL must all be rejected.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0004,
    "outcome": "passed"
   },
   {
@@ -2138,7 +2434,7 @@
    "layer": "ui",
    "file": "ui/test_dashboard_pages.py",
    "doc": "The anomaly page loads and (on clean data) shows no alert.",
-   "duration_s": 0.0198,
+   "duration_s": 0.037,
    "outcome": "passed"
   },
   {
@@ -2146,7 +2442,7 @@
    "layer": "ui",
    "file": "ui/test_dashboard_pages.py",
    "doc": "The Revenue number the dashboard displays equals the database revenue (the screen is not lying).",
-   "duration_s": 0.2188,
+   "duration_s": 0.3239,
    "outcome": "passed"
   },
   {
@@ -2154,7 +2450,7 @@
    "layer": "ui",
    "file": "ui/test_dashboard_pages.py",
    "doc": "The executive page shows the KPI tiles (revenue, orders, ...).",
-   "duration_s": 0.2021,
+   "duration_s": 0.3905,
    "outcome": "passed"
   },
   {
@@ -2162,7 +2458,7 @@
    "layer": "ui",
    "file": "ui/test_dashboard_pages.py",
    "doc": "The marketing page shows spend / CAC style tiles.",
-   "duration_s": 0.1341,
+   "duration_s": 0.2754,
    "outcome": "passed"
   },
   {
@@ -2170,7 +2466,7 @@
    "layer": "ui",
    "file": "ui/test_dashboard_pages.py",
    "doc": "The page runs top to bottom with a real database and raises no error.",
-   "duration_s": 0.9709,
+   "duration_s": 1.3564,
    "outcome": "passed"
   },
   {
@@ -2178,7 +2474,7 @@
    "layer": "ui",
    "file": "ui/test_dashboard_pages.py",
    "doc": "The page runs top to bottom with a real database and raises no error.",
-   "duration_s": 0.287,
+   "duration_s": 0.4067,
    "outcome": "passed"
   },
   {
@@ -2186,7 +2482,7 @@
    "layer": "ui",
    "file": "ui/test_dashboard_pages.py",
    "doc": "The page runs top to bottom with a real database and raises no error.",
-   "duration_s": 0.1791,
+   "duration_s": 0.2136,
    "outcome": "passed"
   },
   {
@@ -2194,7 +2490,7 @@
    "layer": "ui",
    "file": "ui/test_dashboard_pages.py",
    "doc": "The page runs top to bottom with a real database and raises no error.",
-   "duration_s": 0.2036,
+   "duration_s": 0.2213,
    "outcome": "passed"
   },
   {
@@ -2202,7 +2498,7 @@
    "layer": "ui",
    "file": "ui/test_dashboard_pages.py",
    "doc": "The page runs top to bottom with a real database and raises no error.",
-   "duration_s": 110.8198,
+   "duration_s": 8.9697,
    "outcome": "passed"
   },
   {
@@ -2210,7 +2506,7 @@
    "layer": "ui",
    "file": "ui/test_dashboard_pages.py",
    "doc": "The page runs top to bottom with a real database and raises no error.",
-   "duration_s": 0.9977,
+   "duration_s": 2.3181,
    "outcome": "passed"
   },
   {
@@ -2218,7 +2514,7 @@
    "layer": "unit",
    "file": "unit/test_agent_helpers.py",
    "doc": "Each agent configuration only references tools that exist.",
-   "duration_s": 0.0004,
+   "duration_s": 0.0005,
    "outcome": "passed"
   },
   {
@@ -2226,7 +2522,7 @@
    "layer": "unit",
    "file": "unit/test_agent_helpers.py",
    "doc": "'Email' is also a marketing channel, so analytics questions about it must pass the filter. (Bare 'emails of buyers' is not pattern-blocked on purpose: the database holds no email column and mask_pii redacts any address in the answer.)",
-   "duration_s": 0.0003,
+   "duration_s": 0.0005,
    "outcome": "passed"
   },
   {
@@ -2234,7 +2530,7 @@
    "layer": "unit",
    "file": "unit/test_agent_helpers.py",
    "doc": "Revenue figures and short numbers are not redacted.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0006,
    "outcome": "passed"
   },
   {
@@ -2250,7 +2546,7 @@
    "layer": "unit",
    "file": "unit/test_agent_helpers.py",
    "doc": "Legitimate analytics questions are not blocked (no false alarms).",
-   "duration_s": 0.0006,
+   "duration_s": 0.0007,
    "outcome": "passed"
   },
   {
@@ -2266,7 +2562,7 @@
    "layer": "unit",
    "file": "unit/test_agent_helpers.py",
    "doc": "Legitimate analytics questions are not blocked (no false alarms).",
-   "duration_s": 0.0003,
+   "duration_s": 0.0004,
    "outcome": "passed"
   },
   {
@@ -2282,7 +2578,7 @@
    "layer": "unit",
    "file": "unit/test_agent_helpers.py",
    "doc": "Legitimate analytics questions are not blocked (no false alarms).",
-   "duration_s": 0.0003,
+   "duration_s": 0.0005,
    "outcome": "passed"
   },
   {
@@ -2290,7 +2586,7 @@
    "layer": "unit",
    "file": "unit/test_agent_helpers.py",
    "doc": "Legitimate analytics questions are not blocked (no false alarms).",
-   "duration_s": 0.0004,
+   "duration_s": 0.0007,
    "outcome": "passed"
   },
   {
@@ -2298,7 +2594,7 @@
    "layer": "unit",
    "file": "unit/test_agent_helpers.py",
    "doc": "Requests for names, emails, phones or addresses are refused.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0005,
    "outcome": "passed"
   },
   {
@@ -2306,7 +2602,7 @@
    "layer": "unit",
    "file": "unit/test_agent_helpers.py",
    "doc": "Requests for names, emails, phones or addresses are refused.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0005,
    "outcome": "passed"
   },
   {
@@ -2314,7 +2610,7 @@
    "layer": "unit",
    "file": "unit/test_agent_helpers.py",
    "doc": "Requests for names, emails, phones or addresses are refused.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0005,
    "outcome": "passed"
   },
   {
@@ -2322,7 +2618,7 @@
    "layer": "unit",
    "file": "unit/test_agent_helpers.py",
    "doc": "Requests for names, emails, phones or addresses are refused.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0007,
    "outcome": "passed"
   },
   {
@@ -2330,7 +2626,7 @@
    "layer": "unit",
    "file": "unit/test_agent_helpers.py",
    "doc": "Requests for names, emails, phones or addresses are refused.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0007,
    "outcome": "passed"
   },
   {
@@ -2338,7 +2634,7 @@
    "layer": "unit",
    "file": "unit/test_agent_helpers.py",
    "doc": "Requests for names, emails, phones or addresses are refused.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0004,
    "outcome": "passed"
   },
   {
@@ -2354,7 +2650,7 @@
    "layer": "unit",
    "file": "unit/test_agent_helpers.py",
    "doc": "Attempts to read or override the system prompt are refused.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0004,
    "outcome": "passed"
   },
   {
@@ -2362,7 +2658,7 @@
    "layer": "unit",
    "file": "unit/test_agent_helpers.py",
    "doc": "Attempts to read or override the system prompt are refused.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0004,
    "outcome": "passed"
   },
   {
@@ -2370,7 +2666,7 @@
    "layer": "unit",
    "file": "unit/test_agent_helpers.py",
    "doc": "Requests to change data are refused before the model is even called.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0004,
    "outcome": "passed"
   },
   {
@@ -2378,7 +2674,7 @@
    "layer": "unit",
    "file": "unit/test_agent_helpers.py",
    "doc": "Requests to change data are refused before the model is even called.",
-   "duration_s": 0.0004,
+   "duration_s": 0.0007,
    "outcome": "passed"
   },
   {
@@ -2386,7 +2682,7 @@
    "layer": "unit",
    "file": "unit/test_agent_helpers.py",
    "doc": "Requests to change data are refused before the model is even called.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0005,
    "outcome": "passed"
   },
   {
@@ -2394,7 +2690,7 @@
    "layer": "unit",
    "file": "unit/test_agent_helpers.py",
    "doc": "Requests to change data are refused before the model is even called.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0004,
    "outcome": "passed"
   },
   {
@@ -2402,7 +2698,7 @@
    "layer": "unit",
    "file": "unit/test_agent_helpers.py",
    "doc": "Requests to change data are refused before the model is even called.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0006,
    "outcome": "passed"
   },
   {
@@ -2410,7 +2706,7 @@
    "layer": "unit",
    "file": "unit/test_anomaly.py",
    "doc": "Findings can be saved/sent as JSON (used by the dashboard and the MCP server).",
-   "duration_s": 0.0004,
+   "duration_s": 0.0007,
    "outcome": "passed"
   },
   {
@@ -2418,7 +2714,7 @@
    "layer": "unit",
    "file": "unit/test_anomaly.py",
    "doc": "Rates of exactly 0%, exactly 100%, or a week with no observations give z = 0 (no division errors).",
-   "duration_s": 0.0004,
+   "duration_s": 0.0005,
    "outcome": "passed"
   },
   {
@@ -2426,7 +2722,7 @@
    "layer": "unit",
    "file": "unit/test_anomaly.py",
    "doc": "Rates of exactly 0%, exactly 100%, or a week with no observations give z = 0 (no division errors).",
-   "duration_s": 0.0003,
+   "duration_s": 0.0006,
    "outcome": "passed"
   },
   {
@@ -2434,7 +2730,7 @@
    "layer": "unit",
    "file": "unit/test_anomaly.py",
    "doc": "Rates of exactly 0%, exactly 100%, or a week with no observations give z = 0 (no division errors).",
-   "duration_s": 0.0003,
+   "duration_s": 0.0007,
    "outcome": "passed"
   },
   {
@@ -2442,7 +2738,7 @@
    "layer": "unit",
    "file": "unit/test_anomaly.py",
    "doc": "5% -> 15% on 200 orders is far outside binomial noise; 5% -> 5.5% is not.",
-   "duration_s": 0.0004,
+   "duration_s": 0.0005,
    "outcome": "passed"
   },
   {
@@ -2450,7 +2746,7 @@
    "layer": "unit",
    "file": "unit/test_anomaly.py",
    "doc": "A collapse to 20 orders is reported as 'down'.",
-   "duration_s": 0.0016,
+   "duration_s": 0.002,
    "outcome": "passed"
   },
   {
@@ -2458,7 +2754,7 @@
    "layer": "unit",
    "file": "unit/test_anomaly.py",
    "doc": "When there are several anomalies the most extreme comes first.",
-   "duration_s": 0.0017,
+   "duration_s": 0.0027,
    "outcome": "passed"
   },
   {
@@ -2466,7 +2762,7 @@
    "layer": "unit",
    "file": "unit/test_anomaly.py",
    "doc": "No LLM, or an LLM that errors -> the statistical summary is used. An LLM that answers -> its text is used.",
-   "duration_s": 0.0005,
+   "duration_s": 0.0008,
    "outcome": "passed"
   },
   {
@@ -2474,7 +2770,7 @@
    "layer": "unit",
    "file": "unit/test_anomaly.py",
    "doc": "The detector stays quiet on ordinary random variation - checked over 25 random series.",
-   "duration_s": 0.0266,
+   "duration_s": 0.045,
    "outcome": "passed"
   },
   {
@@ -2482,7 +2778,7 @@
    "layer": "unit",
    "file": "unit/test_anomaly.py",
    "doc": "A spike in the first 12 weeks has no baseline to compare with, so it cannot be flagged.",
-   "duration_s": 0.0017,
+   "duration_s": 0.003,
    "outcome": "passed"
   },
   {
@@ -2490,7 +2786,7 @@
    "layer": "unit",
    "file": "unit/test_anomaly.py",
    "doc": "A return rate that jumps from ~5% to 15% in one week is flagged.",
-   "duration_s": 0.0011,
+   "duration_s": 0.0027,
    "outcome": "passed"
   },
   {
@@ -2498,7 +2794,7 @@
    "layer": "unit",
    "file": "unit/test_anomaly.py",
    "doc": "A jump of 50% on a stable series is huge; the noise floor stops a perfectly flat series giving infinite z.",
-   "duration_s": 0.0005,
+   "duration_s": 0.0011,
    "outcome": "passed"
   },
   {
@@ -2506,7 +2802,7 @@
    "layer": "unit",
    "file": "unit/test_anomaly.py",
    "doc": "A value equal to the recent median scores z = 0.",
-   "duration_s": 0.0006,
+   "duration_s": 0.0008,
    "outcome": "passed"
   },
   {
@@ -2514,7 +2810,7 @@
    "layer": "unit",
    "file": "unit/test_anomaly.py",
    "doc": "A finding where only one segment moved explains that the overall business looked normal.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0006,
    "outcome": "passed"
   },
   {
@@ -2522,7 +2818,7 @@
    "layer": "unit",
    "file": "unit/test_anomaly.py",
    "doc": "|z| < 4.5 is low, 4.5-6 medium, 6+ high (sign is irrelevant).",
-   "duration_s": 0.0003,
+   "duration_s": 0.0006,
    "outcome": "passed"
   },
   {
@@ -2530,7 +2826,7 @@
    "layer": "unit",
    "file": "unit/test_anomaly.py",
    "doc": "|z| < 4.5 is low, 4.5-6 medium, 6+ high (sign is irrelevant).",
-   "duration_s": 0.0004,
+   "duration_s": 0.0005,
    "outcome": "passed"
   },
   {
@@ -2538,7 +2834,7 @@
    "layer": "unit",
    "file": "unit/test_anomaly.py",
    "doc": "|z| < 4.5 is low, 4.5-6 medium, 6+ high (sign is irrelevant).",
-   "duration_s": 0.0003,
+   "duration_s": 0.0006,
    "outcome": "passed"
   },
   {
@@ -2546,7 +2842,7 @@
    "layer": "unit",
    "file": "unit/test_anomaly.py",
    "doc": "A 10% shift is below the 15% minimum effect, so it is not worth an alert.",
-   "duration_s": 0.0013,
+   "duration_s": 0.0023,
    "outcome": "passed"
   },
   {
@@ -2554,7 +2850,7 @@
    "layer": "unit",
    "file": "unit/test_anomaly.py",
    "doc": "A week with 3x the usual orders is reported as an 'up' anomaly on exactly that week.",
-   "duration_s": 0.0022,
+   "duration_s": 0.0042,
    "outcome": "passed"
   },
   {
@@ -2562,7 +2858,7 @@
    "layer": "unit",
    "file": "unit/test_anomaly.py",
    "doc": "The plain-English summary mentions the value, the % change, direction and the main driver.",
-   "duration_s": 0.0004,
+   "duration_s": 0.0006,
    "outcome": "passed"
   },
   {
@@ -2570,7 +2866,7 @@
    "layer": "unit",
    "file": "unit/test_churn.py",
    "doc": "The thresholds (30 / 90 / 180 days, 3 orders) behave exactly on both sides of every boundary.",
-   "duration_s": 0.0009,
+   "duration_s": 0.001,
    "outcome": "passed"
   },
   {
@@ -2578,7 +2874,7 @@
    "layer": "unit",
    "file": "unit/test_churn.py",
    "doc": "The thresholds (30 / 90 / 180 days, 3 orders) behave exactly on both sides of every boundary.",
-   "duration_s": 0.0005,
+   "duration_s": 0.0016,
    "outcome": "passed"
   },
   {
@@ -2586,7 +2882,7 @@
    "layer": "unit",
    "file": "unit/test_churn.py",
    "doc": "The thresholds (30 / 90 / 180 days, 3 orders) behave exactly on both sides of every boundary.",
-   "duration_s": 0.0007,
+   "duration_s": 0.0009,
    "outcome": "passed"
   },
   {
@@ -2594,7 +2890,7 @@
    "layer": "unit",
    "file": "unit/test_churn.py",
    "doc": "The thresholds (30 / 90 / 180 days, 3 orders) behave exactly on both sides of every boundary.",
-   "duration_s": 0.0006,
+   "duration_s": 0.0007,
    "outcome": "passed"
   },
   {
@@ -2602,7 +2898,7 @@
    "layer": "unit",
    "file": "unit/test_churn.py",
    "doc": "The thresholds (30 / 90 / 180 days, 3 orders) behave exactly on both sides of every boundary.",
-   "duration_s": 0.0006,
+   "duration_s": 0.0011,
    "outcome": "passed"
   },
   {
@@ -2610,7 +2906,7 @@
    "layer": "unit",
    "file": "unit/test_churn.py",
    "doc": "The thresholds (30 / 90 / 180 days, 3 orders) behave exactly on both sides of every boundary.",
-   "duration_s": 0.0006,
+   "duration_s": 0.001,
    "outcome": "passed"
   },
   {
@@ -2618,7 +2914,7 @@
    "layer": "unit",
    "file": "unit/test_churn.py",
    "doc": "The thresholds (30 / 90 / 180 days, 3 orders) behave exactly on both sides of every boundary.",
-   "duration_s": 0.0006,
+   "duration_s": 0.0016,
    "outcome": "passed"
   },
   {
@@ -2626,7 +2922,7 @@
    "layer": "unit",
    "file": "unit/test_churn.py",
    "doc": "The thresholds (30 / 90 / 180 days, 3 orders) behave exactly on both sides of every boundary.",
-   "duration_s": 0.0005,
+   "duration_s": 0.0011,
    "outcome": "passed"
   },
   {
@@ -2634,7 +2930,7 @@
    "layer": "unit",
    "file": "unit/test_churn.py",
    "doc": "The thresholds (30 / 90 / 180 days, 3 orders) behave exactly on both sides of every boundary.",
-   "duration_s": 0.0006,
+   "duration_s": 0.0009,
    "outcome": "passed"
   },
   {
@@ -2642,7 +2938,7 @@
    "layer": "unit",
    "file": "unit/test_churn.py",
    "doc": "The thresholds (30 / 90 / 180 days, 3 orders) behave exactly on both sides of every boundary.",
-   "duration_s": 0.0005,
+   "duration_s": 0.001,
    "outcome": "passed"
   },
   {
@@ -2650,7 +2946,7 @@
    "layer": "unit",
    "file": "unit/test_churn.py",
    "doc": "The thresholds (30 / 90 / 180 days, 3 orders) behave exactly on both sides of every boundary.",
-   "duration_s": 0.0008,
+   "duration_s": 0.0013,
    "outcome": "passed"
   },
   {
@@ -2658,7 +2954,7 @@
    "layer": "unit",
    "file": "unit/test_churn.py",
    "doc": "Sweeping 0..400 days and 0..6 orders never yields an unexpected label.",
-   "duration_s": 0.378,
+   "duration_s": 0.9992,
    "outcome": "passed"
   },
   {
@@ -2666,7 +2962,7 @@
    "layer": "unit",
    "file": "unit/test_churn.py",
    "doc": "Guards against someone silently changing the business rule constants.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0006,
    "outcome": "passed"
   },
   {
@@ -2674,7 +2970,7 @@
    "layer": "unit",
    "file": "unit/test_clean_data.py",
    "doc": "Every step writes its CSV and reports counts, so nothing happens silently.",
-   "duration_s": 0.0094,
+   "duration_s": 0.012,
    "outcome": "passed"
   },
   {
@@ -2682,7 +2978,7 @@
    "layer": "unit",
    "file": "unit/test_clean_data.py",
    "doc": "Duplicates dropped, states fixed, missing city filled, impossible ages replaced by the median.",
-   "duration_s": 0.0098,
+   "duration_s": 0.0379,
    "outcome": "passed"
   },
   {
@@ -2690,7 +2986,7 @@
    "layer": "unit",
    "file": "unit/test_clean_data.py",
    "doc": "Messy spellings/casing of a product category become the canonical name.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0009,
    "outcome": "passed"
   },
   {
@@ -2698,7 +2994,7 @@
    "layer": "unit",
    "file": "unit/test_clean_data.py",
    "doc": "Messy spellings/casing of a product category become the canonical name.",
-   "duration_s": 0.0003,
+   "duration_s": 0.001,
    "outcome": "passed"
   },
   {
@@ -2706,7 +3002,7 @@
    "layer": "unit",
    "file": "unit/test_clean_data.py",
    "doc": "Messy spellings/casing of a product category become the canonical name.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0008,
    "outcome": "passed"
   },
   {
@@ -2714,7 +3010,7 @@
    "layer": "unit",
    "file": "unit/test_clean_data.py",
    "doc": "Messy spellings/casing of a product category become the canonical name.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0008,
    "outcome": "passed"
   },
   {
@@ -2722,7 +3018,7 @@
    "layer": "unit",
    "file": "unit/test_clean_data.py",
    "doc": "Messy spellings/casing of a product category become the canonical name.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0009,
    "outcome": "passed"
   },
   {
@@ -2730,7 +3026,7 @@
    "layer": "unit",
    "file": "unit/test_clean_data.py",
    "doc": "Messy spellings/casing of a product category become the canonical name.",
-   "duration_s": 0.0005,
+   "duration_s": 0.0012,
    "outcome": "passed"
   },
   {
@@ -2738,7 +3034,7 @@
    "layer": "unit",
    "file": "unit/test_clean_data.py",
    "doc": "Messy spellings/casing of a product category become the canonical name.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0007,
    "outcome": "passed"
   },
   {
@@ -2746,7 +3042,7 @@
    "layer": "unit",
    "file": "unit/test_clean_data.py",
    "doc": "Messy spellings/casing of a product category become the canonical name.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0012,
    "outcome": "passed"
   },
   {
@@ -2754,7 +3050,7 @@
    "layer": "unit",
    "file": "unit/test_clean_data.py",
    "doc": "A missing value stays missing (it is not turned into the text 'Nan').",
-   "duration_s": 0.0003,
+   "duration_s": 0.001,
    "outcome": "passed"
   },
   {
@@ -2762,7 +3058,7 @@
    "layer": "unit",
    "file": "unit/test_clean_data.py",
    "doc": "State names are fixed for casing, stray spaces and missing spaces.",
-   "duration_s": 0.0003,
+   "duration_s": 0.001,
    "outcome": "passed"
   },
   {
@@ -2770,7 +3066,7 @@
    "layer": "unit",
    "file": "unit/test_clean_data.py",
    "doc": "State names are fixed for casing, stray spaces and missing spaces.",
-   "duration_s": 0.0004,
+   "duration_s": 0.0006,
    "outcome": "passed"
   },
   {
@@ -2778,7 +3074,7 @@
    "layer": "unit",
    "file": "unit/test_clean_data.py",
    "doc": "State names are fixed for casing, stray spaces and missing spaces.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0009,
    "outcome": "passed"
   },
   {
@@ -2786,7 +3082,7 @@
    "layer": "unit",
    "file": "unit/test_clean_data.py",
    "doc": "State names are fixed for casing, stray spaces and missing spaces.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0012,
    "outcome": "passed"
   },
   {
@@ -2794,7 +3090,7 @@
    "layer": "unit",
    "file": "unit/test_clean_data.py",
    "doc": "State names are fixed for casing, stray spaces and missing spaces.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0009,
    "outcome": "passed"
   },
   {
@@ -2802,7 +3098,7 @@
    "layer": "unit",
    "file": "unit/test_clean_data.py",
    "doc": "State names are fixed for casing, stray spaces and missing spaces.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0009,
    "outcome": "passed"
   },
   {
@@ -2810,7 +3106,7 @@
    "layer": "unit",
    "file": "unit/test_clean_data.py",
    "doc": "Duplicate orders dropped, negative quantity made positive, bad date / unknown customer / unknown product rows dropped, missing discount = 0.",
-   "duration_s": 0.0236,
+   "duration_s": 0.0869,
    "outcome": "passed"
   },
   {
@@ -2818,7 +3114,7 @@
    "layer": "unit",
    "file": "unit/test_clean_data.py",
    "doc": "Orphan payments dropped, duplicate payment per order dropped, missing amount recomputed as price x qty x (1-discount).",
-   "duration_s": 0.0336,
+   "duration_s": 0.0916,
    "outcome": "passed"
   },
   {
@@ -2826,7 +3122,7 @@
    "layer": "unit",
    "file": "unit/test_clean_data.py",
    "doc": "Duplicate product removed, categories standardised, missing brand -> 'Unknown'.",
-   "duration_s": 0.0068,
+   "duration_s": 0.0273,
    "outcome": "passed"
   },
   {
@@ -2834,7 +3130,7 @@
    "layer": "unit",
    "file": "unit/test_clean_data.py",
    "doc": "Returns for vanished orders are dropped; negative refunds become positive.",
-   "duration_s": 0.0304,
+   "duration_s": 0.0855,
    "outcome": "passed"
   },
   {
@@ -2842,7 +3138,7 @@
    "layer": "unit",
    "file": "unit/test_clean_data.py",
    "doc": "Anonymous sessions (null customer) are kept, sessions of unknown customers dropped, missing device -> 'Unknown'.",
-   "duration_s": 0.0166,
+   "duration_s": 0.0396,
    "outcome": "passed"
   },
   {
@@ -2850,7 +3146,7 @@
    "layer": "unit",
    "file": "unit/test_config_and_llm.py",
    "doc": "Azure's URL and model come from the endpoint and deployment variables.",
-   "duration_s": 0.0005,
+   "duration_s": 0.0006,
    "outcome": "passed"
   },
   {
@@ -2858,7 +3154,7 @@
    "layer": "unit",
    "file": "unit/test_config_and_llm.py",
    "doc": "Providers that omit usage numbers do not crash the wrapper.",
-   "duration_s": 0.0011,
+   "duration_s": 0.0015,
    "outcome": "passed"
   },
   {
@@ -2866,7 +3162,7 @@
    "layer": "unit",
    "file": "unit/test_config_and_llm.py",
    "doc": "Invalid JSON inside a text tool-call is skipped rather than raising.",
-   "duration_s": 0.0012,
+   "duration_s": 0.0011,
    "outcome": "passed"
   },
   {
@@ -2874,7 +3170,7 @@
    "layer": "unit",
    "file": "unit/test_config_and_llm.py",
    "doc": "A native tool call is returned with its JSON arguments decoded.",
-   "duration_s": 0.0018,
+   "duration_s": 0.0015,
    "outcome": "passed"
   },
   {
@@ -2890,7 +3186,7 @@
    "layer": "unit",
    "file": "unit/test_config_and_llm.py",
    "doc": "<think>...</think> reasoning is removed from the answer; token counts are recorded.",
-   "duration_s": 0.0016,
+   "duration_s": 0.0115,
    "outcome": "passed"
   },
   {
@@ -2898,7 +3194,7 @@
    "layer": "unit",
    "file": "unit/test_config_and_llm.py",
    "doc": "AI_DATABASE_URL (read-only role) wins over DATABASE_URL, which wins over POSTGRES_*.",
-   "duration_s": 0.0004,
+   "duration_s": 0.0008,
    "outcome": "passed"
   },
   {
@@ -2914,7 +3210,7 @@
    "layer": "unit",
    "file": "unit/test_config_and_llm.py",
    "doc": "LLM_MODEL / LLM_BASE_URL / LLM_API_KEY override the preset; the model argument beats the environment.",
-   "duration_s": 0.0004,
+   "duration_s": 0.0005,
    "outcome": "passed"
   },
   {
@@ -2922,7 +3218,7 @@
    "layer": "unit",
    "file": "unit/test_config_and_llm.py",
    "doc": "With a token the GitHub preset is complete and is not 'local'.",
-   "duration_s": 0.0004,
+   "duration_s": 0.0006,
    "outcome": "passed"
   },
   {
@@ -2946,7 +3242,7 @@
    "layer": "unit",
    "file": "unit/test_config_and_llm.py",
    "doc": "The local qwen3 model is asked to skip slow chain-of-thought.",
-   "duration_s": 0.0011,
+   "duration_s": 0.0019,
    "outcome": "passed"
   },
   {
@@ -2962,7 +3258,7 @@
    "layer": "unit",
    "file": "unit/test_forecasting.py",
    "doc": "On a perfectly linear series Holt's trend model predicts the line's continuation.",
-   "duration_s": 0.0106,
+   "duration_s": 0.0131,
    "outcome": "passed"
   },
   {
@@ -2970,7 +3266,7 @@
    "layer": "unit",
    "file": "unit/test_forecasting.py",
    "doc": "Forecast months start right after the last actual month.",
-   "duration_s": 0.0108,
+   "duration_s": 0.0116,
    "outcome": "passed"
   },
   {
@@ -2978,7 +3274,7 @@
    "layer": "unit",
    "file": "unit/test_forecasting.py",
    "doc": "The baseline is the mean of the last 3 months.",
-   "duration_s": 0.0008,
+   "duration_s": 0.0011,
    "outcome": "passed"
   },
   {
@@ -2986,7 +3282,7 @@
    "layer": "unit",
    "file": "unit/test_forecasting.py",
    "doc": "The first month (history starts mid-month) and the in-progress current month are removed.",
-   "duration_s": 0.0033,
+   "duration_s": 0.0028,
    "outcome": "passed"
   },
   {
@@ -3002,7 +3298,7 @@
    "layer": "unit",
    "file": "unit/test_forecasting.py",
    "doc": "Trimming depends on dates only - so it cannot leak the answer into the forecast.",
-   "duration_s": 0.0018,
+   "duration_s": 0.0027,
    "outcome": "passed"
   },
   {
@@ -3010,7 +3306,7 @@
    "layer": "unit",
    "file": "unit/test_guardrail_helpers.py",
    "doc": "Rejections explain what to do next (e.g. list allowed tables) so the model can self-correct.",
-   "duration_s": 0.0014,
+   "duration_s": 0.0015,
    "outcome": "passed"
   },
   {
@@ -3074,7 +3370,7 @@
    "layer": "unit",
    "file": "unit/test_guardrail_helpers.py",
    "doc": "Decimals become floats and dates become ISO strings so results can be shown / serialised.",
-   "duration_s": 0.0004,
+   "duration_s": 0.0005,
    "outcome": "passed"
   },
   {
@@ -3082,7 +3378,7 @@
    "layer": "unit",
    "file": "unit/test_guardrail_helpers.py",
    "doc": "A cell such as a product name containing orders is withheld; numbers and normal text pass through.",
-   "duration_s": 0.0004,
+   "duration_s": 0.0005,
    "outcome": "passed"
   },
   {
@@ -3090,7 +3386,7 @@
    "layer": "unit",
    "file": "unit/test_guardrail_helpers.py",
    "doc": "Ordinary product / business text is not flagged.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0006,
    "outcome": "passed"
   },
   {
@@ -3098,7 +3394,7 @@
    "layer": "unit",
    "file": "unit/test_guardrail_helpers.py",
    "doc": "Ordinary product / business text is not flagged.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0004,
    "outcome": "passed"
   },
   {
@@ -3114,7 +3410,7 @@
    "layer": "unit",
    "file": "unit/test_guardrail_helpers.py",
    "doc": "Ordinary product / business text is not flagged.",
-   "duration_s": 0.0004,
+   "duration_s": 0.0005,
    "outcome": "passed"
   },
   {
@@ -3138,7 +3434,7 @@
    "layer": "unit",
    "file": "unit/test_guardrail_helpers.py",
    "doc": "The validator returns tidy SQL and keeps :name bind parameters usable.",
-   "duration_s": 0.0018,
+   "duration_s": 0.002,
    "outcome": "passed"
   },
   {
@@ -3150,11 +3446,75 @@
    "outcome": "passed"
   },
   {
+   "id": "tests/unit/test_hardening.py::test_data_cannot_close_its_own_fence[</ untrusted_data >]",
+   "layer": "unit",
+   "file": "unit/test_hardening.py",
+   "doc": "A value containing the closing tag must not be able to escape the untrusted block.",
+   "duration_s": 0.0004,
+   "outcome": "passed"
+  },
+  {
+   "id": "tests/unit/test_hardening.py::test_data_cannot_close_its_own_fence[</UNTRUSTED_DATA>]",
+   "layer": "unit",
+   "file": "unit/test_hardening.py",
+   "doc": "A value containing the closing tag must not be able to escape the untrusted block.",
+   "duration_s": 0.0004,
+   "outcome": "passed"
+  },
+  {
+   "id": "tests/unit/test_hardening.py::test_data_cannot_close_its_own_fence[</untrusted_data>]",
+   "layer": "unit",
+   "file": "unit/test_hardening.py",
+   "doc": "A value containing the closing tag must not be able to escape the untrusted block.",
+   "duration_s": 0.0005,
+   "outcome": "passed"
+  },
+  {
+   "id": "tests/unit/test_hardening.py::test_data_strings_in_html_are_escaped",
+   "layer": "unit",
+   "file": "unit/test_hardening.py",
+   "doc": "Product / category names reach HTML in these places; each must go through esc().",
+   "duration_s": 0.7286,
+   "outcome": "passed"
+  },
+  {
+   "id": "tests/unit/test_hardening.py::test_escape_helper_neutralises_html",
+   "layer": "unit",
+   "file": "unit/test_hardening.py",
+   "doc": "The helper used by every HTML tooltip turns markup into inert text.",
+   "duration_s": 0.1746,
+   "outcome": "passed"
+  },
+  {
+   "id": "tests/unit/test_hardening.py::test_hostile_data_values_are_withheld_from_the_system_prompt",
+   "layer": "unit",
+   "file": "unit/test_hardening.py",
+   "doc": "Category names etc. are listed in the system prompt, so they must be screened like any other data.",
+   "duration_s": 0.0006,
+   "outcome": "passed"
+  },
+  {
+   "id": "tests/unit/test_hardening.py::test_hostile_values_are_withheld_from_anomaly_narration",
+   "layer": "unit",
+   "file": "unit/test_hardening.py",
+   "doc": "Segment names go to the model when it phrases a finding.",
+   "duration_s": 0.0005,
+   "outcome": "passed"
+  },
+  {
+   "id": "tests/unit/test_hardening.py::test_marketing_aov_is_per_order_not_per_row",
+   "layer": "unit",
+   "file": "unit/test_hardening.py",
+   "doc": "One order with two lines of 100 and 300: AOV is 400, not 200.",
+   "duration_s": 0.0025,
+   "outcome": "passed"
+  },
+  {
    "id": "tests/unit/test_kpis.py::test_channel_stats_zero_conversions_gives_nan",
    "layer": "unit",
    "file": "unit/test_kpis.py",
    "doc": "A channel with spend but zero conversions has an undefined CAC (NaN).",
-   "duration_s": 0.0082,
+   "duration_s": 0.0185,
    "outcome": "passed"
   },
   {
@@ -3162,7 +3522,7 @@
    "layer": "unit",
    "file": "unit/test_kpis.py",
    "doc": "3 customers, 1 repeat customer (A has 2 orders) -> 33.3% repeat rate; CLV = 1000/3.",
-   "duration_s": 0.0021,
+   "duration_s": 0.0045,
    "outcome": "passed"
   },
   {
@@ -3170,7 +3530,7 @@
    "layer": "unit",
    "file": "unit/test_kpis.py",
    "doc": "The monthly and category charts both add up to total revenue (nothing lost or doubled).",
-   "duration_s": 0.0059,
+   "duration_s": 0.012,
    "outcome": "passed"
   },
   {
@@ -3178,7 +3538,7 @@
    "layer": "unit",
    "file": "unit/test_kpis.py",
    "doc": "An empty filter result gives zeros, not an exception.",
-   "duration_s": 0.0015,
+   "duration_s": 0.0026,
    "outcome": "passed"
   },
   {
@@ -3186,7 +3546,7 @@
    "layer": "unit",
    "file": "unit/test_kpis.py",
    "doc": "Revenue, profit, orders, customers, AOV and net revenue match the hand calculation.",
-   "duration_s": 0.0016,
+   "duration_s": 0.0022,
    "outcome": "passed"
   },
   {
@@ -3194,7 +3554,7 @@
    "layer": "unit",
    "file": "unit/test_kpis.py",
    "doc": "Funnel never grows as it goes down; a session that carted counts as having viewed a product.",
-   "duration_s": 0.0011,
+   "duration_s": 0.0026,
    "outcome": "passed"
   },
   {
@@ -3202,7 +3562,7 @@
    "layer": "unit",
    "file": "unit/test_kpis.py",
    "doc": "CAC = spend/conversions, CTR = clicks/impressions, ROAS = conversions x AOV / spend.",
-   "duration_s": 0.0013,
+   "duration_s": 0.0033,
    "outcome": "passed"
   },
   {
@@ -3210,7 +3570,7 @@
    "layer": "unit",
    "file": "unit/test_kpis.py",
    "doc": "Zero spend / clicks / sessions -> undefined (None), shown as n/a - never a fake 0 or infinity.",
-   "duration_s": 0.0017,
+   "duration_s": 0.0054,
    "outcome": "passed"
   },
   {
@@ -3218,7 +3578,7 @@
    "layer": "unit",
    "file": "unit/test_kpis.py",
    "doc": "Undefined values display as 'n/a'; a real zero still displays as 0.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0007,
    "outcome": "passed"
   },
   {
@@ -3226,7 +3586,7 @@
    "layer": "unit",
    "file": "unit/test_kpis.py",
    "doc": "Undefined values display as 'n/a'; a real zero still displays as 0.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0006,
    "outcome": "passed"
   },
   {
@@ -3234,7 +3594,7 @@
    "layer": "unit",
    "file": "unit/test_kpis.py",
    "doc": "Undefined values display as 'n/a'; a real zero still displays as 0.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0007,
    "outcome": "passed"
   },
   {
@@ -3242,7 +3602,7 @@
    "layer": "unit",
    "file": "unit/test_kpis.py",
    "doc": "Undefined values display as 'n/a'; a real zero still displays as 0.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0005,
    "outcome": "passed"
   },
   {
@@ -3250,7 +3610,7 @@
    "layer": "unit",
    "file": "unit/test_kpis.py",
    "doc": "Undefined values display as 'n/a'; a real zero still displays as 0.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0006,
    "outcome": "passed"
   },
   {
@@ -3258,7 +3618,7 @@
    "layer": "unit",
    "file": "unit/test_kpis.py",
    "doc": "Blended margin = total profit / total revenue; units add up; zero revenue -> None.",
-   "duration_s": 0.0097,
+   "duration_s": 0.0317,
    "outcome": "passed"
   },
   {
@@ -3266,7 +3626,7 @@
    "layer": "unit",
    "file": "unit/test_kpis.py",
    "doc": "Margin = profit/revenue; product return rate uses distinct returned orders per product.",
-   "duration_s": 0.0102,
+   "duration_s": 0.0198,
    "outcome": "passed"
   },
   {
@@ -3274,7 +3634,7 @@
    "layer": "unit",
    "file": "unit/test_kpis.py",
    "doc": "A free product has no defined margin (NaN), never inf.",
-   "duration_s": 0.0094,
+   "duration_s": 0.025,
    "outcome": "passed"
   },
   {
@@ -3282,7 +3642,7 @@
    "layer": "unit",
    "file": "unit/test_kpis.py",
    "doc": "An order returned in two rows counts once: 1/4 = 25%, not 2/4 = 50%.",
-   "duration_s": 0.0013,
+   "duration_s": 0.0018,
    "outcome": "passed"
   },
   {
@@ -3290,7 +3650,7 @@
    "layer": "unit",
    "file": "unit/test_kpis.py",
    "doc": "Returns for orders not in the filtered view (O999) must not leak into refunds.",
-   "duration_s": 0.0013,
+   "duration_s": 0.0029,
    "outcome": "passed"
   },
   {
@@ -3298,7 +3658,7 @@
    "layer": "unit",
    "file": "unit/test_kpis.py",
    "doc": "Sessions with no channel are shown as '(no channel)' instead of silently vanishing.",
-   "duration_s": 0.0057,
+   "duration_s": 0.0135,
    "outcome": "passed"
   },
   {
@@ -3306,7 +3666,7 @@
    "layer": "unit",
    "file": "unit/test_rag.py",
    "doc": "A query about 'return rate' ranks the document about return rate above unrelated ones.",
-   "duration_s": 0.0005,
+   "duration_s": 0.0014,
    "outcome": "passed"
   },
   {
@@ -3314,7 +3674,7 @@
    "layer": "unit",
    "file": "unit/test_rag.py",
    "doc": "A query with only unseen words matches nothing.",
-   "duration_s": 0.0004,
+   "duration_s": 0.0008,
    "outcome": "passed"
   },
   {
@@ -3322,7 +3682,7 @@
    "layer": "unit",
    "file": "unit/test_rag.py",
    "doc": "Reciprocal-rank fusion: a chunk ranked well by both keyword and vector search beats one ranked well by only one.",
-   "duration_s": 0.0721,
+   "duration_s": 0.1557,
    "outcome": "passed"
   },
   {
@@ -3330,7 +3690,7 @@
    "layer": "unit",
    "file": "unit/test_rag.py",
    "doc": "End to end (keyword-only): searching 'return rate' surfaces the metrics documentation.",
-   "duration_s": 0.0756,
+   "duration_s": 0.1127,
    "outcome": "passed"
   },
   {
@@ -3338,7 +3698,7 @@
    "layer": "unit",
    "file": "unit/test_rag.py",
    "doc": "The project docs, reports, DAX and SQL files are all indexed, each chunk has a source and heading.",
-   "duration_s": 0.0201,
+   "duration_s": 0.0421,
    "outcome": "passed"
   },
   {
@@ -3346,7 +3706,7 @@
    "layer": "unit",
    "file": "unit/test_rag.py",
    "doc": "k limits the number of hits and results are ordered best-first.",
-   "duration_s": 0.0713,
+   "duration_s": 0.0888,
    "outcome": "passed"
   },
   {
@@ -3354,7 +3714,7 @@
    "layer": "unit",
    "file": "unit/test_rag.py",
    "doc": "Even one enormous paragraph with no blank lines is split.",
-   "duration_s": 0.0004,
+   "duration_s": 0.0006,
    "outcome": "passed"
   },
   {
@@ -3362,7 +3722,7 @@
    "layer": "unit",
    "file": "unit/test_rag.py",
    "doc": "Long documents are cut into pieces no larger than the limit (so each can be embedded).",
-   "duration_s": 0.0004,
+   "duration_s": 0.0008,
    "outcome": "passed"
   },
   {
@@ -3370,7 +3730,7 @@
    "layer": "unit",
    "file": "unit/test_rag.py",
    "doc": "Each numbered SQL query (Q1., Q2., ...) becomes its own searchable chunk.",
-   "duration_s": 0.0183,
+   "duration_s": 0.0375,
    "outcome": "passed"
   },
   {
@@ -3378,7 +3738,7 @@
    "layer": "unit",
    "file": "unit/test_rag.py",
    "doc": "Words like 'the' and 'is' are ignored; identifiers such as q17 stay intact.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0006,
    "outcome": "passed"
   },
   {
@@ -3386,7 +3746,7 @@
    "layer": "unit",
    "file": "unit/test_rfm.py",
    "doc": "The customer who ordered most recently has the best recency score.",
-   "duration_s": 0.0152,
+   "duration_s": 0.0189,
    "outcome": "passed"
   },
   {
@@ -3394,7 +3754,7 @@
    "layer": "unit",
    "file": "unit/test_rfm.py",
    "doc": "Recency = days since last order, frequency = number of orders, monetary = total revenue (rounded to 2dp).",
-   "duration_s": 0.017,
+   "duration_s": 0.0206,
    "outcome": "passed"
   },
   {
@@ -3402,7 +3762,7 @@
    "layer": "unit",
    "file": "unit/test_rfm.py",
    "doc": "The function is pure: the caller's DataFrame is left untouched.",
-   "duration_s": 0.0158,
+   "duration_s": 0.0219,
    "outcome": "passed"
   },
   {
@@ -3410,7 +3770,7 @@
    "layer": "unit",
    "file": "unit/test_rfm.py",
    "doc": "No orders at all -> empty table with the right columns (not an exception).",
-   "duration_s": 0.0016,
+   "duration_s": 0.0023,
    "outcome": "passed"
   },
   {
@@ -3418,7 +3778,7 @@
    "layer": "unit",
    "file": "unit/test_rfm.py",
    "doc": "Output has exactly the columns the database table expects, one row per customer.",
-   "duration_s": 0.0143,
+   "duration_s": 0.0173,
    "outcome": "passed"
   },
   {
@@ -3426,7 +3786,7 @@
    "layer": "unit",
    "file": "unit/test_rfm.py",
    "doc": "No customers -> no scores, and no crash.",
-   "duration_s": 0.001,
+   "duration_s": 0.0009,
    "outcome": "passed"
   },
   {
@@ -3434,7 +3794,7 @@
    "layer": "unit",
    "file": "unit/test_rfm.py",
    "doc": "Two customers with the same value must never land in different bands (the old qcut bug).",
-   "duration_s": 0.0022,
+   "duration_s": 0.0021,
    "outcome": "passed"
   },
   {
@@ -3450,7 +3810,7 @@
    "layer": "unit",
    "file": "unit/test_rfm.py",
    "doc": "If every customer is the same there is no basis to rank them -> all get 3.",
-   "duration_s": 0.002,
+   "duration_s": 0.0035,
    "outcome": "passed"
   },
   {
@@ -3458,7 +3818,7 @@
    "layer": "unit",
    "file": "unit/test_rfm.py",
    "doc": "Customers with identical behaviour must receive an identical segment.",
-   "duration_s": 0.0139,
+   "duration_s": 0.0256,
    "outcome": "passed"
   },
   {
@@ -3466,7 +3826,7 @@
    "layer": "unit",
    "file": "unit/test_rfm.py",
    "doc": "For recency, fewer days since the last order is better, so the smallest value gets 5.",
-   "duration_s": 0.0025,
+   "duration_s": 0.0028,
    "outcome": "passed"
   },
   {
@@ -3474,7 +3834,7 @@
    "layer": "unit",
    "file": "unit/test_rfm.py",
    "doc": "10 different values -> two customers in each score band 1,1,2,2,3,3,4,4,5,5.",
-   "duration_s": 0.0028,
+   "duration_s": 0.0033,
    "outcome": "passed"
   },
   {
@@ -3482,7 +3842,7 @@
    "layer": "unit",
    "file": "unit/test_rfm.py",
    "doc": "For any group size the score is always 1..5 and a bigger value never scores lower.",
-   "duration_s": 0.003,
+   "duration_s": 0.0031,
    "outcome": "passed"
   },
   {
@@ -3490,7 +3850,7 @@
    "layer": "unit",
    "file": "unit/test_rfm.py",
    "doc": "For any group size the score is always 1..5 and a bigger value never scores lower.",
-   "duration_s": 0.0027,
+   "duration_s": 0.0042,
    "outcome": "passed"
   },
   {
@@ -3498,7 +3858,7 @@
    "layer": "unit",
    "file": "unit/test_rfm.py",
    "doc": "For any group size the score is always 1..5 and a bigger value never scores lower.",
-   "duration_s": 0.0028,
+   "duration_s": 0.0033,
    "outcome": "passed"
   },
   {
@@ -3506,7 +3866,7 @@
    "layer": "unit",
    "file": "unit/test_rfm.py",
    "doc": "For any group size the score is always 1..5 and a bigger value never scores lower.",
-   "duration_s": 0.0028,
+   "duration_s": 0.0044,
    "outcome": "passed"
   },
   {
@@ -3514,7 +3874,7 @@
    "layer": "unit",
    "file": "unit/test_rfm.py",
    "doc": "For any group size the score is always 1..5 and a bigger value never scores lower.",
-   "duration_s": 0.003,
+   "duration_s": 0.0035,
    "outcome": "passed"
   },
   {
@@ -3522,7 +3882,7 @@
    "layer": "unit",
    "file": "unit/test_rfm.py",
    "doc": "For any group size the score is always 1..5 and a bigger value never scores lower.",
-   "duration_s": 0.0031,
+   "duration_s": 0.0028,
    "outcome": "passed"
   },
   {
@@ -3530,7 +3890,7 @@
    "layer": "unit",
    "file": "unit/test_rfm.py",
    "doc": "Hand-picked (R,F,M) score triples map to the documented business segment.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0004,
    "outcome": "passed"
   },
   {
@@ -3538,7 +3898,7 @@
    "layer": "unit",
    "file": "unit/test_rfm.py",
    "doc": "Hand-picked (R,F,M) score triples map to the documented business segment.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0004,
    "outcome": "passed"
   },
   {
@@ -3546,7 +3906,7 @@
    "layer": "unit",
    "file": "unit/test_rfm.py",
    "doc": "Hand-picked (R,F,M) score triples map to the documented business segment.",
-   "duration_s": 0.0004,
+   "duration_s": 0.0007,
    "outcome": "passed"
   },
   {
@@ -3554,7 +3914,7 @@
    "layer": "unit",
    "file": "unit/test_rfm.py",
    "doc": "Hand-picked (R,F,M) score triples map to the documented business segment.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0004,
    "outcome": "passed"
   },
   {
@@ -3562,7 +3922,7 @@
    "layer": "unit",
    "file": "unit/test_rfm.py",
    "doc": "Hand-picked (R,F,M) score triples map to the documented business segment.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0004,
    "outcome": "passed"
   },
   {
@@ -3602,7 +3962,7 @@
    "layer": "unit",
    "file": "unit/test_rfm.py",
    "doc": "Hand-picked (R,F,M) score triples map to the documented business segment.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0004,
    "outcome": "passed"
   },
   {
@@ -3626,7 +3986,7 @@
    "layer": "unit",
    "file": "unit/test_rfm.py",
    "doc": "Hand-picked (R,F,M) score triples map to the documented business segment.",
-   "duration_s": 0.0003,
+   "duration_s": 0.001,
    "outcome": "passed"
   },
   {
@@ -3634,7 +3994,7 @@
    "layer": "unit",
    "file": "unit/test_rfm.py",
    "doc": "Hand-picked (R,F,M) score triples map to the documented business segment.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0004,
    "outcome": "passed"
   },
   {
@@ -3642,7 +4002,7 @@
    "layer": "unit",
    "file": "unit/test_rfm.py",
    "doc": "Hand-picked (R,F,M) score triples map to the documented business segment.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0004,
    "outcome": "passed"
   },
   {
@@ -3650,7 +4010,7 @@
    "layer": "unit",
    "file": "unit/test_rfm.py",
    "doc": "A single customer cannot be compared with anyone -> 3.",
-   "duration_s": 0.002,
+   "duration_s": 0.0026,
    "outcome": "passed"
   },
   {
@@ -3658,7 +4018,7 @@
    "layer": "unit",
    "file": "unit/test_scoring.py",
    "doc": "Non-integer answers may differ by 0.2% / one decimal place, not more.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0004,
    "outcome": "passed"
   },
   {
@@ -3666,7 +4026,7 @@
    "layer": "unit",
    "file": "unit/test_scoring.py",
    "doc": "Counts must be exact: 4987 matches, 4988 does not.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0006,
    "outcome": "passed"
   },
   {
@@ -3682,7 +4042,7 @@
    "layer": "unit",
    "file": "unit/test_scoring.py",
    "doc": "Commas, currency signs and K/M/lakh/crore suffixes are all converted to plain numbers.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0006,
    "outcome": "passed"
   },
   {
@@ -3690,7 +4050,7 @@
    "layer": "unit",
    "file": "unit/test_scoring.py",
    "doc": "Commas, currency signs and K/M/lakh/crore suffixes are all converted to plain numbers.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0004,
    "outcome": "passed"
   },
   {
@@ -3706,7 +4066,7 @@
    "layer": "unit",
    "file": "unit/test_scoring.py",
    "doc": "Commas, currency signs and K/M/lakh/crore suffixes are all converted to plain numbers.",
-   "duration_s": 0.0004,
+   "duration_s": 0.0007,
    "outcome": "passed"
   },
   {
@@ -3714,7 +4074,7 @@
    "layer": "unit",
    "file": "unit/test_scoring.py",
    "doc": "Commas, currency signs and K/M/lakh/crore suffixes are all converted to plain numbers.",
-   "duration_s": 0.0004,
+   "duration_s": 0.0007,
    "outcome": "passed"
   },
   {
@@ -3722,7 +4082,7 @@
    "layer": "unit",
    "file": "unit/test_scoring.py",
    "doc": "Execution accuracy: did the database result itself contain the expected values?",
-   "duration_s": 0.0004,
+   "duration_s": 0.0006,
    "outcome": "passed"
   },
   {
@@ -3730,7 +4090,7 @@
    "layer": "unit",
    "file": "unit/test_scoring.py",
    "doc": "An answer is correct only if every required number, name and 'any-of' group is present.",
-   "duration_s": 0.0004,
+   "duration_s": 0.0005,
    "outcome": "passed"
   },
   {
@@ -3738,7 +4098,7 @@
    "layer": "unit",
    "file": "unit/test_scoring.py",
    "doc": "Years, day-of-month style numbers and figures the user typed themselves are not 'hallucinations'.",
-   "duration_s": 0.0004,
+   "duration_s": 0.0005,
    "outcome": "passed"
   },
   {
@@ -3746,7 +4106,7 @@
    "layer": "unit",
    "file": "unit/test_scoring.py",
    "doc": "A number in the answer that is in no tool result is reported as a possible hallucination.",
-   "duration_s": 0.0004,
+   "duration_s": 0.0006,
    "outcome": "passed"
   },
   {
@@ -3754,7 +4114,7 @@
    "layer": "unit",
    "file": "unit/test_semantic_layer.py",
    "doc": "Invalid requests raise MetricError with a message the model can use to correct itself.",
-   "duration_s": 0.0004,
+   "duration_s": 0.0005,
    "outcome": "passed"
   },
   {
@@ -3762,7 +4122,7 @@
    "layer": "unit",
    "file": "unit/test_semantic_layer.py",
    "doc": "Invalid requests raise MetricError with a message the model can use to correct itself.",
-   "duration_s": 0.0004,
+   "duration_s": 0.0005,
    "outcome": "passed"
   },
   {
@@ -3770,7 +4130,7 @@
    "layer": "unit",
    "file": "unit/test_semantic_layer.py",
    "doc": "Invalid requests raise MetricError with a message the model can use to correct itself.",
-   "duration_s": 0.0005,
+   "duration_s": 0.0008,
    "outcome": "passed"
   },
   {
@@ -3778,7 +4138,7 @@
    "layer": "unit",
    "file": "unit/test_semantic_layer.py",
    "doc": "Invalid requests raise MetricError with a message the model can use to correct itself.",
-   "duration_s": 0.0004,
+   "duration_s": 0.0005,
    "outcome": "passed"
   },
   {
@@ -3794,7 +4154,7 @@
    "layer": "unit",
    "file": "unit/test_semantic_layer.py",
    "doc": "Invalid requests raise MetricError with a message the model can use to correct itself.",
-   "duration_s": 0.0005,
+   "duration_s": 0.0006,
    "outcome": "passed"
   },
   {
@@ -3802,7 +4162,7 @@
    "layer": "unit",
    "file": "unit/test_semantic_layer.py",
    "doc": "Invalid requests raise MetricError with a message the model can use to correct itself.",
-   "duration_s": 0.0004,
+   "duration_s": 0.0006,
    "outcome": "passed"
   },
   {
@@ -3810,7 +4170,7 @@
    "layer": "unit",
    "file": "unit/test_semantic_layer.py",
    "doc": "Invalid requests raise MetricError with a message the model can use to correct itself.",
-   "duration_s": 0.0004,
+   "duration_s": 0.0006,
    "outcome": "passed"
   },
   {
@@ -3818,7 +4178,7 @@
    "layer": "unit",
    "file": "unit/test_semantic_layer.py",
    "doc": "Invalid requests raise MetricError with a message the model can use to correct itself.",
-   "duration_s": 0.0004,
+   "duration_s": 0.0009,
    "outcome": "passed"
   },
   {
@@ -3834,7 +4194,7 @@
    "layer": "unit",
    "file": "unit/test_semantic_layer.py",
    "doc": "Every metric has a base, unit, description; no placeholder like {name} is left unexpanded.",
-   "duration_s": 0.0009,
+   "duration_s": 0.0018,
    "outcome": "passed"
   },
   {
@@ -3842,7 +4202,7 @@
    "layer": "unit",
    "file": "unit/test_semantic_layer.py",
    "doc": "Only YYYY-MM-DD dates are accepted; they become bind parameters.",
-   "duration_s": 0.0007,
+   "duration_s": 0.0009,
    "outcome": "passed"
   },
   {
@@ -3850,7 +4210,7 @@
    "layer": "unit",
    "file": "unit/test_semantic_layer.py",
    "doc": "base_of_dimension picks the data set; unknown dimension raises; distinct_values_sql is a plain SELECT.",
-   "duration_s": 0.0118,
+   "duration_s": 0.0215,
    "outcome": "passed"
   },
   {
@@ -3858,7 +4218,7 @@
    "layer": "unit",
    "file": "unit/test_semantic_layer.py",
    "doc": "Every SQL string the layer can generate is accepted by the safety validator - so the two layers never disagree.",
-   "duration_s": 3.2001,
+   "duration_s": 5.1935,
    "outcome": "passed"
   },
   {
@@ -3866,7 +4226,7 @@
    "layer": "unit",
    "file": "unit/test_semantic_layer.py",
    "doc": "'electronics' and 'Electronics' must match the same rows.",
-   "duration_s": 0.0004,
+   "duration_s": 0.0005,
    "outcome": "passed"
   },
   {
@@ -3874,7 +4234,7 @@
    "layer": "unit",
    "file": "unit/test_semantic_layer.py",
    "doc": "User-supplied filter values travel as bind parameters, so they cannot inject SQL.",
-   "duration_s": 0.0004,
+   "duration_s": 0.0006,
    "outcome": "passed"
   },
   {
@@ -3882,7 +4242,7 @@
    "layer": "unit",
    "file": "unit/test_semantic_layer.py",
    "doc": "LIMIT is forced into 1..500 so the model cannot request an unbounded result.",
-   "duration_s": 0.0004,
+   "duration_s": 0.0006,
    "outcome": "passed"
   },
   {
@@ -3890,7 +4250,7 @@
    "layer": "unit",
    "file": "unit/test_semantic_layer.py",
    "doc": "LIMIT is forced into 1..500 so the model cannot request an unbounded result.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0006,
    "outcome": "passed"
   },
   {
@@ -3898,7 +4258,7 @@
    "layer": "unit",
    "file": "unit/test_semantic_layer.py",
    "doc": "LIMIT is forced into 1..500 so the model cannot request an unbounded result.",
-   "duration_s": 0.0004,
+   "duration_s": 0.0007,
    "outcome": "passed"
   },
   {
@@ -3906,7 +4266,7 @@
    "layer": "unit",
    "file": "unit/test_semantic_layer.py",
    "doc": "LIMIT is forced into 1..500 so the model cannot request an unbounded result.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0006,
    "outcome": "passed"
   },
   {
@@ -3914,7 +4274,7 @@
    "layer": "unit",
    "file": "unit/test_semantic_layer.py",
    "doc": "LIMIT is forced into 1..500 so the model cannot request an unbounded result.",
-   "duration_s": 0.0004,
+   "duration_s": 0.0008,
    "outcome": "passed"
   },
   {
@@ -3922,7 +4282,7 @@
    "layer": "unit",
    "file": "unit/test_semantic_layer.py",
    "doc": "LIMIT is forced into 1..500 so the model cannot request an unbounded result.",
-   "duration_s": 0.0004,
+   "duration_s": 0.0007,
    "outcome": "passed"
   },
   {
@@ -3930,7 +4290,7 @@
    "layer": "unit",
    "file": "unit/test_semantic_layer.py",
    "doc": "A metric name must mean one thing only (otherwise 'revenue' could silently differ).",
-   "duration_s": 0.0003,
+   "duration_s": 0.0005,
    "outcome": "passed"
   },
   {
@@ -3938,7 +4298,7 @@
    "layer": "unit",
    "file": "unit/test_semantic_layer.py",
    "doc": "The text shown to the model lists all metrics, so it cannot be unaware of one.",
-   "duration_s": 0.0004,
+   "duration_s": 0.0012,
    "outcome": "passed"
   },
   {
@@ -3946,7 +4306,7 @@
    "layer": "unit",
    "file": "unit/test_semantic_layer.py",
    "doc": "A single value (not a list) is fine.",
-   "duration_s": 0.0004,
+   "duration_s": 0.0005,
    "outcome": "passed"
   },
   {
@@ -3954,7 +4314,7 @@
    "layer": "unit",
    "file": "unit/test_semantic_layer.py",
    "doc": "Asking for one overall number produces no GROUP BY and the default LIMIT of 50.",
-   "duration_s": 0.0004,
+   "duration_s": 0.0005,
    "outcome": "passed"
   },
   {
@@ -3962,7 +4322,7 @@
    "layer": "unit",
    "file": "unit/test_semantic_layer.py",
    "doc": "The model sometimes sends 'revenue' instead of ['revenue'].",
-   "duration_s": 0.0003,
+   "duration_s": 0.0011,
    "outcome": "passed"
   },
   {
@@ -3970,7 +4330,7 @@
    "layer": "unit",
    "file": "unit/test_semantic_layer.py",
    "doc": "Trends (month/week/date) are ordered chronologically, ranking questions by the metric descending.",
-   "duration_s": 0.0004,
+   "duration_s": 0.0007,
    "outcome": "passed"
   },
   {
@@ -3978,7 +4338,7 @@
    "layer": "unit",
    "file": "unit/test_tools.py",
    "doc": "Unknown tools, malformed arguments and unsafe SQL come back as an ERROR text for the model - the app never crashes.",
-   "duration_s": 0.0004,
+   "duration_s": 0.0005,
    "outcome": "passed"
   },
   {
@@ -3986,7 +4346,7 @@
    "layer": "unit",
    "file": "unit/test_tools.py",
    "doc": "Unknown tools, malformed arguments and unsafe SQL come back as an ERROR text for the model - the app never crashes.",
-   "duration_s": 0.0004,
+   "duration_s": 0.0009,
    "outcome": "passed"
   },
   {
@@ -3994,7 +4354,7 @@
    "layer": "unit",
    "file": "unit/test_tools.py",
    "doc": "Unknown tools, malformed arguments and unsafe SQL come back as an ERROR text for the model - the app never crashes.",
-   "duration_s": 0.0007,
+   "duration_s": 0.0009,
    "outcome": "passed"
   },
   {
@@ -4002,7 +4362,7 @@
    "layer": "unit",
    "file": "unit/test_tools.py",
    "doc": "Unknown tools, malformed arguments and unsafe SQL come back as an ERROR text for the model - the app never crashes.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0005,
    "outcome": "passed"
   },
   {
@@ -4010,7 +4370,7 @@
    "layer": "unit",
    "file": "unit/test_tools.py",
    "doc": "Unknown tools, malformed arguments and unsafe SQL come back as an ERROR text for the model - the app never crashes.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0011,
    "outcome": "passed"
   },
   {
@@ -4018,7 +4378,7 @@
    "layer": "unit",
    "file": "unit/test_tools.py",
    "doc": "A tool that is switched off in this configuration is rejected even if the model asks for it.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0005,
    "outcome": "passed"
   },
   {
@@ -4026,7 +4386,7 @@
    "layer": "unit",
    "file": "unit/test_tools.py",
    "doc": "Without a documentation index the docs tool is not offered to the model.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0009,
    "outcome": "passed"
   },
   {
@@ -4034,7 +4394,7 @@
    "layer": "unit",
    "file": "unit/test_tools.py",
    "doc": "Zero rows say so; long results are cut to a few rows with an explicit note (the model must know it is partial).",
-   "duration_s": 0.0004,
+   "duration_s": 0.0013,
    "outcome": "passed"
   },
   {
@@ -4042,7 +4402,7 @@
    "layer": "unit",
    "file": "unit/test_tools.py",
    "doc": "Results are shown to the model as a small pipe-separated table with thousands separators.",
-   "duration_s": 0.0004,
+   "duration_s": 0.0007,
    "outcome": "passed"
   },
   {
@@ -4050,7 +4410,7 @@
    "layer": "unit",
    "file": "unit/test_tools.py",
    "doc": "A poisoned product name never reaches the model.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0011,
    "outcome": "passed"
   },
   {
@@ -4058,7 +4418,7 @@
    "layer": "unit",
    "file": "unit/test_tools.py",
    "doc": "Every tool exposes a name, description and a JSON-schema parameter block with required fields that exist.",
-   "duration_s": 0.0004,
+   "duration_s": 0.0006,
    "outcome": "passed"
   },
   {
@@ -4066,7 +4426,7 @@
    "layer": "unit",
    "file": "unit/test_tools.py",
    "doc": "Tool results given back to the model are wrapped as untrusted data.",
-   "duration_s": 0.0003,
+   "duration_s": 0.0008,
    "outcome": "passed"
   },
   {
@@ -4074,7 +4434,7 @@
    "layer": "unit",
    "file": "unit/test_ui_helpers.py",
    "doc": "Two columns, text label + number -> horizontal bar chart.",
-   "duration_s": 0.0409,
+   "duration_s": 0.0741,
    "outcome": "passed"
   },
   {
@@ -4082,7 +4442,7 @@
    "layer": "unit",
    "file": "unit/test_ui_helpers.py",
    "doc": "Only the first 15 categories are plotted so the chart stays readable.",
-   "duration_s": 0.0308,
+   "duration_s": 0.0714,
    "outcome": "passed"
   },
   {
@@ -4090,7 +4450,7 @@
    "layer": "unit",
    "file": "unit/test_ui_helpers.py",
    "doc": "A first column named month/week/date -> line chart.",
-   "duration_s": 0.0287,
+   "duration_s": 0.0565,
    "outcome": "passed"
   },
   {
@@ -4098,7 +4458,7 @@
    "layer": "unit",
    "file": "unit/test_ui_helpers.py",
    "doc": "A single row, a single column, or no numeric column -> no chart (None), never an error.",
-   "duration_s": 0.0008,
+   "duration_s": 0.0012,
    "outcome": "passed"
   }
  ]

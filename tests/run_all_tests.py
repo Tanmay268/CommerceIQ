@@ -84,7 +84,7 @@ def business_metrics():
     s = t["website_sessions"]
     m = {
         "revenue": c["revenue"].sum(), "orders": len(c), "profit": (c["revenue"] - c["cost"]).sum(),
-        "margin_pct": (c["revenue"].sum() - c["cost"].sum()) / c["revenue"].sum() * 100, "aov": c["revenue"].mean(),
+        "margin_pct": (c["revenue"].sum() - c["cost"].sum()) / c["revenue"].sum() * 100, "aov": c["revenue"].sum() / c["order_id"].nunique(),
         "return_rate_pct": returned / len(c) * 100, "refunds": refunds, "net_revenue": c["revenue"].sum() - refunds,
         "customers": c["customer_id"].nunique(), "cancelled_orders": int((o["order_status"] == "Cancelled").sum()),
         "units_sold": int(c["quantity"].sum()), "session_conv_rate_pct": s["purchased"].mean() * 100,

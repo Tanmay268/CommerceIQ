@@ -14,12 +14,13 @@ from dataclasses import dataclass, field
 import numpy as np
 import pandas as pd
 
-from .guardrails import execute_readonly
-from .semantic_layer import compile_metric_query
+from .guardrails import GuardrailViolation, execute_readonly, safe_label
+from .semantic_layer import compile_metric_query, run_metric_query
 
 LOOKBACK = 12
+SERIES_MAX_ROWS = 200_000
 Z_THRESHOLD = 3.5            # whole-business series
-SEG_Z_THRESHOLD = 4.0        # segment-level scan: ~40 segment series per metric; smallest value giving zero alerts on the untouched data
+SEG_Z_THRESHOLD = 4.25       # segment-level scan: ~40 segment series per metric; first quarter-step with zero alerts on the untouched data
 SEG_MIN_EFFECT = 0.30
 SEG_STD_WEIGHT = 0.8        # lower-bound a segment's noise scale by 0.8 x the window's standard deviation
 SEG_MIN_MATERIALITY = 0.03   # the segment's change must be >= 3% of the metric's baseline (additive) ...
@@ -98,10 +99,13 @@ class Finding:
 
 # --------------------------------------------------------------------------- data
 def _weekly(url: str, metrics: list, dim: str | None = None) -> pd.DataFrame:
-    c = compile_metric_query(metrics, ["week"] + ([dim] if dim else []), limit=500) if not dim else \
-        compile_metric_query(metrics, ["week", dim], limit=500)
-    # the layer caps rows at 500; weeks x segments stays well under that for this dataset
-    df = pd.DataFrame(execute_readonly(url, c.sql, c.params, max_rows=5000).as_dicts())
+    # A series needs EVERY week x segment row: the model-facing row cap would silently drop the latest weeks,
+    # which the detector would then read as zeros. Refuse to analyse a cut-off series.
+    c = compile_metric_query(metrics, ["week"] + ([dim] if dim else []), limit=SERIES_MAX_ROWS, max_limit=SERIES_MAX_ROWS)
+    res = run_metric_query(url, c)
+    if res.truncated:
+        raise GuardrailViolation(f"More than {SERIES_MAX_ROWS} week x {dim} rows; anomaly scan would be incomplete.")
+    df = pd.DataFrame(res.as_dicts())
     df["week"] = pd.to_datetime(df["week"])
     for m in metrics:
         df[m] = df[m].astype(float)
@@ -290,8 +294,10 @@ def narrate(f: Finding, llm=None) -> str:
     base = f.summary()
     if llm is None:
         return base
+    payload = f.as_dict()
+    payload["drivers"] = [{**d, "value": safe_label(d["value"])} for d in payload["drivers"]]
     try:
-        comp = llm.chat([{"role": "user", "content": NARRATE_PROMPT + json.dumps(f.as_dict(), default=str)}], max_tokens=160)
+        comp = llm.chat([{"role": "user", "content": NARRATE_PROMPT + json.dumps(payload, default=str)}], max_tokens=160)
         return comp.content or base
     except Exception:
         return base

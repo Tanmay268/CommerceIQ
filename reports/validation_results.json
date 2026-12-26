@@ -1,9 +1,9 @@
 {
- "generated": "2026-10-17T00:38:01",
+ "generated": "2026-12-26T20:52:40",
  "runs": [
   {
    "run": 1,
-   "elapsed_s": 23.4,
+   "elapsed_s": 57.5,
    "db": {
     "customers": {
      "rows": 2000,
@@ -116,7 +116,7 @@
   },
   {
    "run": 2,
-   "elapsed_s": 23.0,
+   "elapsed_s": 43.6,
    "db": {
     "customers": {
      "rows": 2000,
@@ -2124,5 +2124,5 @@
    "severity": "error"
   }
  ],
- "elapsed_total_s": 55
+ "elapsed_total_s": 116
 }

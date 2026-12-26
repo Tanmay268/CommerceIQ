@@ -52,7 +52,7 @@
    "drivers": [
     "category=Electronics (z -2.3)",
     "payment_method=Credit Card (z -0.9)",
-    "payment_method=COD (z -0.6)"
+    "state=Kerala (z -0.8)"
    ]
   },
   {
@@ -141,8 +141,8 @@
    "top3": true,
    "drivers": [
     "category=Fashion (z +6.7)",
-    "membership_tier=Regular (z +3.5)",
-    "membership_tier=VIP (z +2.9)"
+    "state=Tamil Nadu (z +6.3)",
+    "state=Kerala (z +3.6)"
    ]
   },
   {
